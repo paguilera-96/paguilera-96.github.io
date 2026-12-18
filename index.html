@@ -507,7 +507,6 @@ a.wk-gh:hover{background:rgba(34,211,238,.16);border-color:#22d3ee}
 .wk-priv::before{content:"🔒 ";}
 
 #hexbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-#rawc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 ::selection{background:rgba(34,211,238,.3);color:#fff}
 .heroin h1 .l:last-child{width:fit-content;background:linear-gradient(90deg,#67e8f9,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .bio{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 36px 18px;position:relative;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.25)}
@@ -1114,41 +1113,6 @@ function req(){if(!raf)raf=requestAnimationFrame(loop)}
 addEventListener('resize',size);addEventListener('scroll',()=>{if(still)req()},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){nextPop=performance.now()+1500;req()}});
 size()})();
-</script>
-<script>(()=>{const h=document.querySelector('.hero'),net=document.getElementById('net');if(!h)return;
-const cv=document.createElement('canvas');cv.id='rawc';cv.setAttribute('aria-hidden','true');net?net.after(cv):h.prepend(cv);
-const cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,LH=18;
-const NODES=[[.05,.12],[.065,.21],[.05,.3]];
-const REC=['{"evt":"click","uid":48213}','2026-12-18T09:14:02Z INFO ingest','id,amount,currency,ts','4821,19.90,CHF,1734512042','SELECT * FROM raw.events','kafka orders p3 off=912340','{"sku":"A-77","qty":2}','"ts": 1734512042881','NULL, NULL, "n/a"','POST /v1/orders 201 18ms','{"lat":46.20,"lon":6.14}','ERR schema drift: col_7','user_id;country;plan','90211;CH;pro','{"vaccine":"MR","doses":4800}','WARN late batch 03:00Z','<row id="88" status="ok"/>','dt=2026-12-18/part-0042','{"temp":21.4,"unit":"C"}','ERR null key: order_id','GET /metrics 200 4ms','{"agent":"triage","run":731}','INSERT INTO stg.orders …','{"tb":55,"unit":"day"}'];
-let W=0,H=0,dpr=1,x0=0,x1=0,y0=0,y1=0,on=false,cw=6.3,ncol=20,lines=[],parts=[],last=0,vis=true,k=0;
-function size(){const r=h.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;
- const padL=parseFloat(getComputedStyle(h).paddingLeft)||0;x0=34;x1=padL-40;y0=H*.37;y1=H*.9;on=innerWidth>=1000&&x1-x0>=150;
- cx.font='10.5px "JetBrains Mono",ui-monospace,monospace';cw=cx.measureText('M').width||6.3;ncol=Math.floor((x1-x0)/cw);
- if(on&&!lines.length)for(let y=y1;y>y0+LH;y-=LH)lines.unshift(mk(y));}
-function mk(y){const t=REC[k++%REC.length];return{t:t.length>ncol?t.slice(0,ncol-1)+'…':t,y,err:t.startsWith('ERR'),warn:t.startsWith('WARN')}}
-function fly(l){const nd=NODES[l.err?2:Math.floor(Math.random()*3)],tx=nd[0]*W,ty=nd[1]*H,now=performance.now();
- [...l.t].forEach((ch,i)=>{if(ch===' ')return;const sx=x0+i*cw,sy=l.y;parts.push({ch,sx,sy,tx:tx+(Math.random()-.5)*10,ty:ty+(Math.random()-.5)*10,
-  cx1:sx+(Math.random()-.3)*70,cy1:sy-40-Math.random()*90,t:now+i*22+Math.random()*60,d:1500+Math.random()*900,err:l.err,w:Math.random()*6.28})})}
-const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
-function draw(now,dt){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);if(!on)return;
- cx.font='10.5px "JetBrains Mono",ui-monospace,monospace';cx.textBaseline='middle';
- if(!still){for(const l of lines)l.y-=dt*.0095;
-  while(lines.length&&lines[0].y<y0+4){fly(lines.shift())}
-  const lastY=lines.length?lines[lines.length-1].y:y0;if(lastY<y1-LH)lines.push(mk(lastY+LH))}
- for(const l of lines){const a=Math.min(1,(l.y-y0)/46,(y1+LH-l.y)/40);if(a<=0)continue;
-  cx.fillStyle=l.err?`rgba(255,77,109,${(.42*a).toFixed(3)})`:l.warn?`rgba(251,191,36,${(.34*a).toFixed(3)})`:`rgba(159,176,195,${(.27*a).toFixed(3)})`;cx.fillText(l.t,x0,l.y)}
- parts=parts.filter(p=>now-p.t<p.d);
- for(const p of parts){const u=(now-p.t)/p.d;if(u<0){cx.fillStyle=`rgba(159,176,195,.36)`;cx.fillText(p.ch,p.sx,p.sy);continue}
-  const e=ease(u),om=1-e,x=om*om*p.sx+2*om*e*p.cx1+e*e*p.tx+Math.sin(p.w+u*9)*3*(1-u),y=om*om*p.sy+2*om*e*p.cy1+e*e*p.ty;
-  const dx=2*om*(p.cx1-p.sx)+2*e*(p.tx-p.cx1),dy=2*om*(p.cy1-p.sy)+2*e*(p.ty-p.cy1),an=Math.atan2(dy,dx);
-  const fade=Math.min(1,(1-u)/.25),morph=Math.min(1,u/.16),c=p.err?'255,77,109':'103,232,249';
-  if(morph<1){cx.fillStyle=`rgba(159,176,195,${(.4*(1-morph)).toFixed(3)})`;cx.fillText(p.ch,x,y)}
-  cx.save();cx.translate(x,y);cx.rotate(an);cx.strokeStyle=`rgba(${c},${(.8*morph*fade).toFixed(3)})`;cx.lineWidth=1.3;cx.beginPath();cx.moveTo(-3,0);cx.lineTo(3,0);cx.stroke();cx.restore()}}
-function loop(now){if(!vis)return;const dt=Math.min(60,now-(last||now));last=now;draw(now,dt);if(!still)requestAnimationFrame(loop)}
-addEventListener('resize',()=>{lines=[];parts=[];size();if(still)draw(performance.now(),0)});
-size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{lines=[];size()});
-new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=0;requestAnimationFrame(loop)}vis=v},{threshold:0}).observe(h);
-requestAnimationFrame(loop)})();
 </script>
 </body>
 </html>
