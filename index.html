@@ -514,6 +514,7 @@ a.wk-gh:hover{background:rgba(34,211,238,.16);border-color:#22d3ee}
 @media (max-width:600px){.bio{padding:22px 20px 10px}}
 #canopy{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none}
 #starling{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hbfx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1131,40 +1132,74 @@ function drawCanopy(){const ch=Math.round(H*.26);can.style.height=ch+'px';can.wi
  for(const l of L){const r=rng(l.seed);cc.beginPath();let x=-40;while(x<W+60){const w=l.wmin+r()*(l.wmax-l.wmin),hg=ch*(l.hmin+r()*(l.hmax-l.hmin));crown(cc,x+w/2,ch+2,w,hg,r,r()<.22);x+=w*(.55+r()*.3)}cc.rect(0,ch*.82,W,ch*.2);cc.fillStyle=l.col;cc.fill()}
  // ground haze: fade the top of the silhouettes
  cc.globalCompositeOperation='destination-in';const g=cc.createLinearGradient(0,0,0,ch);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.45,'rgba(0,0,0,.55)');g.addColorStop(.8,'rgba(0,0,0,1)');cc.fillStyle=g;cc.fillRect(0,0,W,ch);cc.globalCompositeOperation='source-over'}
-// hummingbird facing right: body [x,y] (x forward +), wing points [x,y,span]
-const BODY={bk:[1.2,.38],bt:[.56,.33],bb:[.56,.25],hd:[.43,.46],cr:[.27,.43],th:[.44,.18],ch:[.27,.0],be:[.07,-.26],ve:[-.12,-.46],ba:[.1,.3],ru:[-.12,.02],tb:[-.2,-.4],t1:[-.5,-.82],t2:[-.33,-.92],t3:[-.16,-.9]};
-const EB=[['bk','bt'],['bk','bb'],['bt','bb'],['bt','hd'],['hd','cr'],['cr','ba'],['ba','ru'],['ru','tb'],['bb','th'],['th','ch'],['ch','be'],['be','ve'],['ve','tb'],['tb','t1'],['tb','t2'],['tb','t3'],['t1','t2'],['t2','t3'],['hd','th'],['cr','ch'],['ba','ch'],['ru','be']];
-const WING={r1:[.14,.3,.05],r2:[-.04,.2,.05],le:[.16,.33,.5],tp:[.04,.34,1.05],te:[-.08,.26,.6]};
-const EW=[['r1','le'],['le','tp'],['tp','te'],['te','r2'],['r1','r2'],['le','te']];
-let hx=0,hy=0,fx=0,fy=0,dart=null,nextDart=3;
-function proj(p,psi,phi){const [x,y,z]=p;const X=x*Math.cos(psi)+z*Math.sin(psi),Z=-x*Math.sin(psi)+z*Math.cos(psi),Y=y*Math.cos(phi)-Z*Math.sin(phi);return[X,-Y,Z]}
-function wingPts(t,side,P0){const w=t*2*Math.PI*7.2,al=Math.sin(w)*1.05,out={};
- for(const k in WING){const [x,y,s]=WING[k];out[k]=[x+s*Math.sin(al)*.85,y+.14*s*Math.sin(2*w)+s*.25,side*s*Math.cos(al)]}return out}
+// hummingbird (faces right; x forward, y up). Body [x,y]; wing [x,y,span]
+const HB={B:{bk:[1.25,.4],bm:[.9,.37],bt:[.57,.33],bb:[.57,.25],fh:[.5,.43],hd:[.39,.49],np:[.24,.45],mt:[.12,.35],ba:[0,.22],ru:[-.12,.02],th:[.46,.16],gg:[.36,.09],ch:[.25,-.03],be:[.1,-.24],fl:[-.02,-.31],ve:[-.14,-.46],tb:[-.2,-.42],t1:[-.56,-.78],t2:[-.46,-.9],t3:[-.33,-.97],t4:[-.2,-.95],t5:[-.09,-.86]},
+EB:[['bk','bm'],['bm','bt'],['bk','bb'],['bt','bb'],['bm','bb'],['bt','fh'],['fh','hd'],['hd','np'],['np','mt'],['mt','ba'],['ba','ru'],['ru','tb'],['bb','th'],['th','gg'],['gg','ch'],['ch','be'],['be','fl'],['fl','ve'],['ve','tb'],['tb','t1'],['tb','t2'],['tb','t3'],['tb','t4'],['tb','t5'],['t1','t2'],['t2','t3'],['t3','t4'],['t4','t5'],['fh','th'],['hd','th'],['hd','gg'],['np','gg'],['np','ch'],['mt','ch'],['mt','be'],['ba','be'],['ba','fl'],['ru','fl'],['ru','ve']],
+W:{r1:[.16,.3,.05],r2:[-.04,.2,.05],l1:[.2,.33,.3],l2:[.18,.35,.62],tp:[.06,.36,1.05],f1:[-.02,.33,.93],f2:[-.08,.3,.79],f3:[-.12,.27,.61],f4:[-.1,.23,.4],m1:[.07,.3,.42],m2:[.03,.32,.74]},
+EW:[['r1','l1'],['l1','l2'],['l2','tp'],['tp','f1'],['f1','f2'],['f2','f3'],['f3','f4'],['f4','r2'],['r1','r2'],['l1','m1'],['m1','m2'],['l2','m2'],['m2','tp'],['m2','f1'],['m2','f2'],['m1','f3'],['m1','f4'],['r1','m1']]};
+function hbProj(p,psi,phi){const [x,y,z]=p;const X=x*Math.cos(psi)+z*Math.sin(psi),Z=-x*Math.sin(psi)+z*Math.cos(psi),Y=y*Math.cos(phi)-Z*Math.sin(phi);return[X,-Y]}
+// o: {x,y,S,t,face(1|-1),tilt,a(alpha 0..1),ghosts,dots}
+function drawHB(c,o){const psi=-.28,phi=-.5,f=o.face||1,tl=o.tilt,ct=Math.cos(tl),st=Math.sin(tl),A=o.a==null?1:o.a;
+ const rot=(x,y)=>[x*ct-y*st,x*st+y*ct],pt=(x,y,z)=>{const r=rot(x,y),q=hbProj([r[0],r[1],z],psi,phi);return[o.x+f*q[0]*o.S,o.y+q[1]*o.S]};
+ const P={};for(const k in HB.B)P[k]=pt(HB.B[k][0],HB.B[k][1],0);
+ const ln=(a,b,col,al,w)=>{c.strokeStyle=`rgba(${col},${(al*A).toFixed(3)})`;c.lineWidth=w||1;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()};
+ const dt=(p,r,col)=>{c.fillStyle=col;c.globalAlpha=A;c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill();c.globalAlpha=1};
+ const wing=(side,tt,al,dots)=>{const w=tt*2*Math.PI*7.2,an=Math.sin(w)*1.05,Q={};
+  for(const k in HB.W){const [x,y,s]=HB.W[k];Q[k]=pt(x+s*Math.sin(an)*.85,y+.14*s*Math.sin(2*w)+s*.25,side*s*Math.cos(an))}
+  for(const [a,b] of HB.EW)ln(Q[a],Q[b],side>0?'103,232,249':'129,140,248',al);if(dots)for(const k in Q)dt(Q[k],(side>0?1.5:1.1)*o.r,side>0?'rgba(224,247,255,.95)':'rgba(165,180,252,.5)')};
+ c.lineCap='round';const g=o.ghosts||0;
+ for(let k=g;k>=1;k--)wing(-1,o.t-k*.012,.05*(g+1-k)/g);wing(-1,o.t,.3,o.dots);
+ for(const [a,b] of HB.EB)ln(P[a],P[b],'103,232,249',.55);
+ if(o.dots)for(const k in HB.B)if(k!=='bk')dt(P[k],1.4*o.r,'rgba(224,247,255,.9)');
+ c.shadowColor='#818cf8';c.shadowBlur=10*o.r;dt(P.th,2.4*o.r,'rgba(165,180,252,1)');dt(P.gg,2*o.r,'rgba(129,140,248,.95)');c.shadowBlur=0;
+ dt(pt(.42,.35,.06),1.5*o.r,'#67e8f9');c.shadowColor='#fbbf24';c.shadowBlur=6*o.r;dt(P.bk,1.7*o.r,'#fbbf24');c.shadowBlur=0;
+ for(let k=g+1;k>=1;k--)wing(1,o.t-k*.011,.09*(g+2-k)/(g+1));wing(1,o.t,.75,o.dots)}
+let fx=0,fy=0,dart=null,nextDart=3;
 function drawBird(t){bx.setTransform(dpr,0,0,dpr,0,0);bx.clearRect(0,0,W,H);if(!on)return;
- const S=Math.min(92,padL*.3),psi=-.28,phi=-.5;
  if(!dart&&t>nextDart){dart={t0:t,fx,fy,tx:(Math.random()-.5)*padL*.32,ty:(Math.random()-.5)*H*.12};nextDart=t+3+Math.random()*3}
  if(dart){const u=Math.min(1,(t-dart.t0)/.38),e=1-Math.pow(1-u,3);fx=dart.fx+(dart.tx-dart.fx)*e;fy=dart.fy+(dart.ty-dart.fy)*e;if(u>=1)dart=null}
- const cx=padL*.5+fx+Math.sin(t*2.1)*2.5,cy=H*.55+fy+Math.sin(t*3.3)*3.5,tilt=.32+Math.sin(t*1.7)*.05+(dart?.12:0);
- const rot=([x,y])=>[x*Math.cos(tilt)-y*Math.sin(tilt),x*Math.sin(tilt)+y*Math.cos(tilt)];
- const X=p=>cx+p[0]*S,Y=p=>cy+p[1]*S;const P={};
- for(const k in BODY){const [x,y]=rot(BODY[k]);P[k]=proj([x,y,0],psi,phi)}
- const line=(a,b,c,al,w)=>{bx.strokeStyle=`rgba(${c},${al})`;bx.lineWidth=w||1;bx.beginPath();bx.moveTo(X(a),Y(a));bx.lineTo(X(b),Y(b));bx.stroke()};
- const dot=(p,r,c)=>{bx.fillStyle=c;bx.beginPath();bx.arc(X(p),Y(p),r,0,7);bx.fill()};
- const wing=(side,tt,al,dots)=>{const Wp=wingPts(tt,side);const Q={};for(const k in Wp){const [x,y]=rot(Wp[k]);Q[k]=proj([x,y,Wp[k][2]],psi,phi)}
-  for(const [a,b] of EW)line(Q[a],Q[b],side>0?'103,232,249':'129,140,248',al);if(dots)for(const k in Q)dot(Q[k],side>0?1.7:1.2,side>0?'rgba(224,247,255,.95)':'rgba(165,180,252,.5)')};
- bx.lineCap='round';
- for(let g=5;g>=1;g--)wing(-1,t-g*.012,.05*(6-g)/5);wing(-1,t,.3,true);
- for(const [a,b] of EB)line(P[a],P[b],'103,232,249',.55);
- for(const k in BODY)if(k!=='bk')dot(P[k],1.6,'rgba(224,247,255,.9)');
- bx.shadowColor='#818cf8';bx.shadowBlur=10;dot(P.th,2.6,'rgba(165,180,252,1)');dot(P.ch,2,'rgba(129,140,248,.9)');bx.shadowBlur=0;
- const eye=proj([...rot([.42,.34]),.06],psi,phi);dot(eye,1.6,'#67e8f9');
- bx.shadowColor='#fbbf24';bx.shadowBlur=6;dot(P.bk,1.8,'#fbbf24');bx.shadowBlur=0;
- for(let g=6;g>=1;g--)wing(1,t-g*.011,.09*(7-g)/6);wing(1,t,.75,true)}
+ drawHB(bx,{x:padL*.5+fx+Math.sin(t*2.1)*2.5,y:H*.55+fy+Math.sin(t*3.3)*3.5,S:Math.min(92,padL*.3),t,face:1,tilt:.32+Math.sin(t*1.7)*.05+(dart?.12:0),ghosts:5,dots:true,r:1})}
+window.__drawHB=drawHB;
 function size(){const r=h.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;padL=parseFloat(getComputedStyle(h).paddingLeft)||0;on=innerWidth>=1000&&padL>=200;
  sb.width=W*dpr;sb.height=H*dpr;drawCanopy();drawBird(performance.now()/1000)}
 let vis=true;function loop(now){if(!vis)return;drawBird(now/1000);requestAnimationFrame(loop)}
 addEventListener('resize',size);size();
 if(!still){new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(loop)}vis=v}).observe(h);requestAnimationFrame(loop)}})();
+</script>
+<script>(()=>{if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const draw=window.__drawHB;if(!draw)return;
+const cv=document.createElement('canvas');cv.id='hbfx';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+const cx=cv.getContext('2d');let W=0,H=0,dpr=1,birds=[],raf=0,next=performance.now()+9000,M={x:-1,y:-1,vx:0,vy:0,t:0,seen:false};
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr}
+addEventListener('resize',size);size();
+addEventListener('mousemove',e=>{const now=performance.now(),dt=Math.max(8,now-M.t);if(M.seen){M.vx=(e.clientX-M.x)/dt*1000;M.vy=(e.clientY-M.y)/dt*1000}M.x=e.clientX;M.y=e.clientY;M.t=now;M.seen=true;go()},{passive:true});
+document.addEventListener('mouseleave',()=>{M.seen=false});
+function spawn(now){const n=Math.random()<.3?2:1;for(let i=0;i<n;i++){const side=Math.random()<.5?-1:1,y=H*(.2+Math.random()*.6);
+ birds.push({x:side<0?-30:W+30,y,vx:0,vy:0,st:'come',t0:now+i*700,born:now+i*700,ang:Math.random()*6.28,dist:95+Math.random()*45,re:now+1500,face:-side,ph:Math.random()*10,life:12000+Math.random()*7000,S:17+Math.random()*5})}}
+function step(now,dt){const s=dt/1000;
+ for(const b of birds){if(now<b.t0)continue;
+  const dx=b.x-M.x,dy=b.y-M.y,d=Math.hypot(dx,dy)||1;
+  if(b.st!=='flee'&&b.st!=='leave'){
+   const appr=(M.vx*-dx+M.vy*-dy)/d;
+   if(M.seen&&(d<70||(d<170&&appr>650))){b.st='flee';const k=1/d;b.vx=dx*k*900+(Math.random()-.5)*200;b.vy=dy*k*900-120}
+   else if(now-b.born>b.life||!M.seen&&now-b.born>4000){b.st='leave';const side=b.x<W/2?-1:1;b.vx=side*520;b.vy=-140}
+   else{if(now>b.re){b.ang+=(Math.random()-.5)*1.8;b.dist=95+Math.random()*50;b.re=now+1200+Math.random()*1800}
+    const tx=(M.seen?M.x:W/2)+Math.cos(b.ang)*b.dist,ty=(M.seen?M.y:H/2)+Math.sin(b.ang)*b.dist*.7;
+    const ax=(tx-b.x)*9-b.vx*5.5,ay=(ty-b.y)*9-b.vy*5.5;b.vx+=ax*s;b.vy+=ay*s;
+    const sp=Math.hypot(b.vx,b.vy);if(sp>700){b.vx*=700/sp;b.vy*=700/sp}
+    if(Math.hypot(tx-b.x,ty-b.y)<30)b.st='hover';
+    b.face=M.seen?(M.x>b.x?1:-1):(b.vx>=0?1:-1)}}
+  else{b.vx*=1+.6*s;b.vy*=1+.6*s;b.face=b.vx>=0?1:-1}
+  b.x+=b.vx*s;b.y+=b.vy*s}
+ birds=birds.filter(b=>now<b.t0||(b.x>-80&&b.x<W+80&&b.y>-80&&b.y<H+80)||b.st==='come')}
+function frame(now){raf=0;if(document.hidden)return;const dt=Math.min(50,now-(frame.l||now));frame.l=now;
+ if(M.seen&&now>next&&!birds.length){spawn(now);next=now+18000+Math.random()*17000}
+ step(now,dt);cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ for(const b of birds){if(now<b.t0)continue;const t=now/1000+b.ph,sp=Math.hypot(b.vx,b.vy);
+  draw(cx,{x:b.x+(b.st==='hover'?Math.sin(t*3.1)*1.5:0),y:b.y+(b.st==='hover'?Math.sin(t*4.3)*2:0),S:b.S,t,face:b.face,tilt:.3+Math.min(.5,sp/1400),a:.6,ghosts:2,dots:true,r:.55})}
+ if(birds.length||M.seen)raf=requestAnimationFrame(frame)}
+function go(){if(!raf){frame.l=0;raf=requestAnimationFrame(frame)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 </script>
 </body>
 </html>
