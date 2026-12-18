@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pablo Aguilera, Senior Data Engineer</title>
+<meta name="description" content="Senior Data Engineer in Geneva. 6+ years building cloud data platforms on AWS and Azure at Amazon, Gavi and JobCloud: pipelines, models, data quality and AI agents in production. Projects, research and contact.">
+<meta name="author" content="Pablo Aguilera Aguilar">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Pablo Aguilera · Senior Data Engineer">
+<meta property="og:description" content="Senior Data Engineer in Geneva. 6+ years building cloud data platforms on AWS and Azure at Amazon, Gavi and JobCloud: pipelines, models, data quality and AI agents in production. Projects, research and contact.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://paguilera-96.github.io/">
+<meta property="og:image" content="https://paguilera-96.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://paguilera-96.github.io/">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Cpath d='M32 10l19 11v22L32 54 13 43V21z' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%233b82f6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#0b1220;--mute:#4b5868;--line:#d6dee8;--blue:#2563eb;--ok:#0e7490;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b14;--card:#0e1624;--ink:#e6f1fb;--mute:#9fb0c3;--line:#1e2b3d;--blue:#67e8f9;--ok:#22d3ee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070b14;--card:#0e1624;--ink:#e6f1fb;--mute:#9fb0c3;--line:#1e2b3d;--blue:#67e8f9;--ok:#22d3ee;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3",system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:0 22px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.3rem,7vw,4.2rem);letter-spacing:-.02em;margin:18px 0}
+h2{font-size:1.9rem;margin-bottom:24px}
+h3{font-size:1.35rem}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:48px 0}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)!important}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+.top nav{max-width:1224px;margin:auto;padding:14px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:1rem}
+.top a{text-decoration:none;color:var(--mute)}
+.top a:first-child{margin-right:auto;color:var(--ink);font-weight:600}
+.top a[aria-current]{color:var(--blue);font-weight:600}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.js article.reveal:nth-of-type(even){transform:translateX(48px)}
+.js .reveal.in{opacity:1;transform:none}
+html,body{overflow-x:clip}
+.dag li{animation:pop .6s both}
+.dag li:nth-child(2){animation-delay:.35s}
+.dag li:nth-child(3){animation-delay:.7s}
+.dag li:nth-child(4){animation-delay:1.05s}
+@keyframes pop{from{opacity:0;transform:translateX(-14px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none!important;transition:none}.dag li{animation:none}}
+section{padding:56px 0}
+.lead{max-width:60ch;color:var(--mute);font-size:1.2rem}
+.dag{display:flex;margin:40px 0 0;padding:0;list-style:none}
+.dag li{flex:1;position:relative;padding-top:28px;font-weight:600;line-height:1.25}
+.dag li::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--ok)}
+.dag li:not(:last-child)::after{content:"";position:absolute;top:7px;left:20px;right:5px;height:2px;background:var(--line)}
+.dag span{display:block;font-weight:400;font-size:.9rem;color:var(--mute)}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;margin-bottom:18px}
+article p{margin:10px 0 0;max-width:68ch}
+.result{color:var(--ok);font-weight:600}
+.tools{color:var(--mute);font-size:.95rem}
+dl{margin:0}
+dt{font-weight:600;margin-top:18px}
+dd{margin:0;color:var(--mute)}
+footer{padding:56px 0 72px}
+@media (max-width:560px){
+.dag{display:block}
+.dag li{padding:0 0 18px 30px}
+.dag li::before{top:4px}
+.dag li:not(:last-child)::after{top:23px;bottom:1px;left:7px;right:auto;width:2px;height:auto}
+}
+body{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='45.033' height='78'><path d='M22.5165 0L45.033 13L45.033 39L22.5165 52L0 39L0 13ZM22.5165 52L22.5165 78' fill='none' stroke='%233b82f6' stroke-opacity='.16' stroke-width='1'/></svg>");background-size:45.033px 78px}
+.hero{--ink:#eaf6ff;--mute:#9fb3c8;--blue:#67e8f9;--ok:#22d3ee;--line:#1c2a3f;color:var(--ink);background:radial-gradient(ellipse at 85% 15%,rgba(34,211,238,.16) 0,transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(37,99,235,.35) 0,transparent 55%),#05080f;position:relative;min-height:88vh;margin-inline:calc(50% - 50vw);padding-inline:max(22px,calc(50vw - 408px))}
+.hero>:not(canvas){position:relative}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.hero h1{text-shadow:0 2px 18px #05080f}
+.dag li::before{box-shadow:0 0 14px var(--ok)}
+.dag li:not(:last-child)::after{background:linear-gradient(90deg,#2563eb,#06b6d4,#22d3ee)}
+#bar{background:linear-gradient(90deg,#2563eb,#06b6d4,#22d3ee)}
+h2::before{content:"";display:block;width:48px;height:4px;margin-bottom:14px;background:linear-gradient(90deg,#2563eb,#06b6d4,#22d3ee)}
+article{transition:border-color .3s,box-shadow .3s}
+article:hover{border-color:#22d3ee;box-shadow:0 10px 34px rgba(34,211,238,.22)}
+article .tools{font:.85rem/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--blue)}
+.bio{font-size:1.15rem;max-width:none;margin:0 0 32px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:5 2 2;text-wrap:pretty}
+.bio p{margin:0 0 14px}
+.bio p:first-child{font-size:1.3rem;line-height:1.45}
+.path{list-style:none;margin:0 0 32px;padding:0}
+.path li{position:relative;padding:0 0 26px 34px;max-width:68ch}
+.path li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:#22d3ee;box-shadow:0 0 12px rgba(34,211,238,.6)}
+.path{position:relative}
+.path::before,.path::after{content:"";position:absolute;left:6px;top:10px;bottom:34px;width:2px;background:var(--line)}
+.path::after{background:linear-gradient(#2563eb,#06b6d4,#22d3ee);transform-origin:top;transform:scaleY(var(--p,1))}
+.path li::before{z-index:1;transition:background .4s,box-shadow .4s,transform .4s}
+.js .path li:not(.on)::before{background:var(--line);box-shadow:none;transform:scale(.7)}
+.path h3{font-size:1.2rem}
+.path p{margin:6px 0 0}
+.path .when{margin:4px 0 0;font:.85rem "JetBrains Mono",ui-monospace,monospace;color:var(--blue)}
+.mono img{width:100%;height:100%;object-fit:cover;display:block}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;background:linear-gradient(90deg,#2563eb,#0891b2);color:#fff;text-decoration:none;font-weight:600}
+.heroin{will-change:transform,opacity}
+.hero{overflow:hidden}
+.js h2::before{width:0;transition:width .8s .2s ease}
+.js h2.in::before{width:48px}
+.js h2.reveal{transform:translateX(-40px)}
+.js .reveal.in{transform:none!important}
+.js dt.reveal,.js dd.reveal{transform:translateX(-24px);transition-delay:calc(var(--i,0)*90ms)}
+.js .path li.reveal{transform:translateY(28px)}
+.js article.reveal:nth-of-type(odd):not(.card){transform:translateX(-48px)}
+.js .card.reveal{transform:scale(.94)}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.js h2::before{width:48px;transition:none}.path::after{transform:none}.js .path li::before{background:#22d3ee!important;transform:none!important}}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;margin-left:4px}
+.lang button{font:600 .8rem "Source Sans 3",sans-serif;letter-spacing:.04em;border:0;background:none;color:var(--mute);padding:3px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:linear-gradient(90deg,#2563eb,#0891b2);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.br{display:none}
+.hero{min-height:92vh;justify-content:flex-end;padding-top:150px;padding-bottom:max(96px,12vh)}
+.heroin{width:min(720px,100%)}
+.heroin h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:12px 0}
+.heroin .lead{max-width:none}
+.heroin .dag li:last-child{flex:0 0 auto}
+.heroin .dag{margin-top:26px}
+.heroin .dag span{font-size:.85rem}
+@media (max-width:699px){.hero{padding-top:130px;padding-bottom:48px}}
+@media (max-width:640px){
+.top nav{gap:8px 16px;padding:10px 18px}
+.top nav>a:first-child{order:0}
+.lang{order:1}
+.br{display:block;order:2;flex-basis:100%;height:0}
+.top nav>a:not(:first-child){order:3}
+}
+.heroin h1 .l{display:block}
+@media (min-width:700px){.heroin h1 .l{white-space:nowrap}}
+.heroin .lead{font-size:1.2rem;max-width:none;margin-top:18px}
+.heroin p[data-k="cta"]{margin-top:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#about{--w:min(1180px,calc(100vw - 44px));width:var(--w);margin-left:calc((100% - var(--w))/2)}
+.career{margin:8px 0 40px}
+.tl,.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tl{position:relative;margin:0 0 18px}
+.tl::before,.tl::after{content:"";position:absolute;top:7px;left:8px;right:calc((100% - 54px)/4 - 8px);height:2px;background:var(--line)}
+.tl::after{background:linear-gradient(90deg,#2563eb,#06b6d4,#22d3ee);transform-origin:left;transform:scaleX(var(--p,0));box-shadow:0 0 8px rgba(34,211,238,.5)}
+.tl a{position:relative;z-index:1;text-decoration:none;font:600 1.05rem/1.25 "Source Sans 3",sans-serif;color:var(--mute);padding-top:30px;transition:color .4s}
+.tl a span{display:block;font-weight:400;font-size:.85rem;color:var(--mute)}
+.tl a::before{content:"";position:absolute;top:-3px;left:-1px;width:20px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M10 1.5 18.5 6.3v9.4L10 20.5 1.5 15.7V6.3Z' fill='%23ffffff' stroke='%23c3cfdb' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .4s,filter .4s}
+.tl a.on{color:var(--ink)}
+.tl a.on::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M10 1.5 18.5 6.3v9.4L10 20.5 1.5 15.7V6.3Z' fill='%2322d3ee' stroke='%2322d3ee' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 7.5 13.5 9.5v4L10 15.5 6.5 13.5v-4Z' fill='%23ffffff'/%3E%3C/svg%3E");filter:drop-shadow(0 0 6px rgba(34,211,238,.55))}
+.tl a.cur::before{filter:drop-shadow(0 0 4px #22d3ee) drop-shadow(0 0 14px rgba(34,211,238,.9));transform:scale(1.25)}
+.tl a:hover{color:var(--blue)}
+.tl a:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
+.step{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:10px;padding:20px 18px;scroll-margin-top:90px;font-size:.95rem;transition:border-color .4s,box-shadow .4s}
+.step.on{border-top-color:#22d3ee}
+.step.cur{border-color:rgba(34,211,238,.7);border-top-color:#22d3ee;box-shadow:0 0 0 1px rgba(34,211,238,.35),0 10px 34px rgba(34,211,238,.22)}
+.step h3{font-size:1.15rem}
+.step p{margin:8px 0 0;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:5 2 2;text-wrap:pretty;word-spacing:-.02em}
+.step .when{text-align:left}
+.step .when{margin:4px 0 0;font:.8rem "JetBrains Mono",ui-monospace,monospace;color:var(--blue)}
+.vals{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;gap:6px}
+.vals li{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:.82rem;line-height:1.3}
+@media (max-width:900px){.tl{display:none}.steps{grid-template-columns:1fr}#about{width:auto;margin-left:0}.step{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.tl::after{transform:none}}
+.vals li{display:inline-flex;align-items:center;gap:7px}
+.vals li::before{content:"";flex:none;width:18px;height:18px;background:var(--blue);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.vals li:nth-child(1)::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E")}
+.vals li:nth-child(2)::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.2' fill='black'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.2' fill='black'/%3E%3C/svg%3E")}
+.vals li:nth-child(3)::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E")}
+.vals li:nth-child(4)::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5a2.1 2.1 0 0 0 3 3l5.9-5.9a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.4-.6-.6-2.4z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5a2.1 2.1 0 0 0 3 3l5.9-5.9a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.4-.6-.6-2.4z'/%3E%3C/svg%3E")}
+.step{display:flex;flex-direction:column}
+.fig{margin:auto 0 0;padding-top:18px}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig .ln{fill:none;stroke:#93c5fd;stroke-width:1.6}
+.fig .dsh{fill:none;stroke:#94a3b8;stroke-width:1.3;stroke-dasharray:3 4}
+.fig .wv{fill:none;stroke:#bae6fd;stroke-width:1.2}
+.fig .nd{fill:var(--card);stroke:#2563eb;stroke-width:1.6}
+.fig .nd.on{fill:#22d3ee;stroke:#22d3ee}
+.fig .ag{fill:#0b1220;stroke:#22d3ee;stroke-width:1.6}
+.fig .dot{fill:#06b6d4}
+.fig .ship{fill:#2563eb;stroke:#2563eb;stroke-width:1;stroke-linejoin:round}
+.fig .chk{stroke:var(--card);stroke-width:1.5}
+.fig text{font:8.5px "JetBrains Mono",ui-monospace,monospace;fill:var(--mute)}
+.fig .live{fill:#0e7490}
+.card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(250px,330px);gap:44px;align-items:center;padding:34px 38px;border-radius:18px;border:1px solid rgba(34,211,238,.35);color:#eaf6ff;overflow:hidden;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45.033' height='78'%3E%3Cpath d='M22.517 0L45.033 13L45.033 39L22.517 52L0 39L0 13ZM22.517 52L22.517 78' fill='none' stroke='%2322d3ee' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E"),radial-gradient(ellipse at 0% 0%,rgba(37,99,235,.45),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(34,211,238,.2),transparent 55%),#05080f}
+.card:hover{border-color:#22d3ee;box-shadow:0 16px 50px rgba(37,99,235,.28)}
+.mono{width:220px;height:220px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 6px #05080f,0 0 0 8px rgba(34,211,238,.75),0 0 44px rgba(34,211,238,.35)}
+.mono img{width:100%;height:100%;object-fit:cover;display:block}
+.who h3{font-size:2.1rem;color:#fff;letter-spacing:-.01em}
+.who .role{margin:8px 0 20px;font:1rem "JetBrains Mono",ui-monospace,monospace;color:#67e8f9}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:#c5d4e3}
+.facts li{display:flex;align-items:center;gap:12px}
+.facts li::before,.act::before{content:"";flex:none;width:20px;height:20px;background:#22d3ee;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.acts{display:grid;gap:10px}
+.act{display:flex;align-items:center;gap:14px;padding:11px 16px;border:1px solid rgba(148,163,184,.25);border-radius:12px;background:rgba(255,255,255,.04);color:#eaf6ff;text-decoration:none;transition:border-color .25s,background .25s,transform .25s}
+.act:hover{border-color:#22d3ee;background:rgba(34,211,238,.1);transform:translateX(3px)}
+.act:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+.act span{display:block;font-size:.75rem;color:#9fb3c8}
+.act b{display:block;font-weight:600;font-size:.95rem;overflow-wrap:anywhere}
+.act.prim{justify-content:center;border:0;background:linear-gradient(90deg,#2563eb,#0891b2);padding:14px 16px;margin-top:4px;box-shadow:0 8px 24px rgba(37,99,235,.35)}
+.act.prim::before{background:#fff}
+.act.prim b{font-size:1rem}
+.act.prim:hover{background:linear-gradient(90deg,#1d4ed8,#0e7490)}
+@media (max-width:1000px){.card{grid-template-columns:auto minmax(0,1fr);gap:28px 32px}.acts{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}.act.prim{margin:0}.mono{width:170px;height:170px}}
+@media (max-width:600px){.card{grid-template-columns:1fr;justify-items:start;padding:26px 22px}.acts{grid-template-columns:1fr;width:100%}.mono{width:150px;height:150px}.who h3{font-size:1.7rem}}
+.i-pin{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E")}
+.i-id{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='11' r='2.3'/%3E%3Cpath d='M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3'/%3E%3C/svg%3E")}
+.i-lang{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z'/%3E%3C/svg%3E")}
+.i-mail{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E")}
+.i-tel{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E")}
+.i-in{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7'/%3E%3C/svg%3E")}
+.i-cv{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5'/%3E%3C/svg%3E")}
+#skills{--w:min(1180px,calc(100vw - 44px));width:var(--w);margin-left:calc((100% - var(--w))/2)}
+.sk-lead{color:var(--mute);margin:-8px 0 22px}
+.sk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.sk-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px 18px;cursor:pointer;transition:transform .3s,box-shadow .3s,background .3s,color .3s,border-color .3s}
+.sk-t:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(37,99,235,.15);border-color:rgba(34,211,238,.6)}
+.sk-t:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sk-t b{font:700 1.12rem/1.2 "Space Grotesk",sans-serif}
+.sk-d{font-size:.93rem;color:var(--mute);line-height:1.45}
+.sk-prev{font:.78rem/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--blue);margin-top:auto;padding-top:6px}
+.sk-n{font-size:.8rem;color:var(--mute)}
+.sk-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.12);margin-bottom:4px;transition:background .3s}
+.sk-ic::before{content:"";width:26px;height:26px;background:#2563eb;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:background .3s}
+.sk-t[aria-expanded="true"]{background:#05080f;color:#eaf6ff;border-color:#22d3ee;box-shadow:0 0 0 1px rgba(34,211,238,.4),0 16px 40px rgba(34,211,238,.22);transform:translateY(-4px)}
+.sk-t[aria-expanded="true"] .sk-d,.sk-t[aria-expanded="true"] .sk-n{color:#9fb3c8}
+.sk-t[aria-expanded="true"] .sk-prev{color:#67e8f9}
+.sk-t[aria-expanded="true"] .sk-ic{background:rgba(34,211,238,.18)}
+.sk-t[aria-expanded="true"] .sk-ic::before{background:#22d3ee}
+.sk-t[aria-expanded="true"]::after{content:"";position:absolute;left:50%;bottom:-11px;width:18px;height:18px;background:#05080f;border-right:1px solid #22d3ee;border-bottom:1px solid #22d3ee;transform:translateX(-50%) rotate(45deg)}
+.sk-panel{margin-top:22px;border-radius:16px;border:1px solid rgba(34,211,238,.35);color:#eaf6ff;padding:26px 30px;min-height:150px;
+  background:radial-gradient(ellipse at 0% 0%,rgba(37,99,235,.35),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(34,211,238,.16),transparent 55%),#05080f}
+.sk-ph{margin:0 0 16px;font:.9rem "JetBrains Mono",ui-monospace,monospace;color:#67e8f9}
+.sk-ph>span:first-child{color:#22d3ee;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.sk-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;padding:12px 0;border-top:1px solid rgba(148,163,184,.15)}
+.sk-lab{font:.82rem/2.2 "JetBrains Mono",ui-monospace,monospace;color:#9fb3c8}
+.sk-row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk-row li{padding:6px 12px;border-radius:8px;border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);font-size:.92rem;font-weight:600;animation:chip .6s cubic-bezier(.2,.8,.25,1) calc(var(--i)*55ms) both;position:relative;padding-right:16px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+.sk-row li::after{content:"";position:absolute;top:0;right:0;width:9px;height:9px;background:rgba(34,211,238,.55);clip-path:polygon(0 0,0 100%,100% 100%);border-bottom-left-radius:2px}
+.sk-row li:hover{background:rgba(34,211,238,.18);border-color:#22d3ee}
+@keyframes chip{0%{opacity:0;transform:translateX(-48px) rotate(-7deg) scale(.92)}55%{opacity:1;transform:translateX(5px) rotate(1.2deg) scale(1)}80%{transform:translateX(-1px) rotate(0)}100%{opacity:1;transform:none}}
+@media (max-width:1100px){.sk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sk-t[aria-expanded="true"]::after{display:none}}
+@media (max-width:900px){#skills{width:auto;margin-left:0}.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-t[aria-expanded="true"]::after{display:none}.sk-row{grid-template-columns:1fr;gap:6px}}
+@media (max-width:520px){.sk-grid{grid-template-columns:1fr}.sk-panel{padding:20px}}
+@media (prefers-reduced-motion:reduce){.sk-row li,.sk-ph>span:first-child{animation:none}.sk-t,.sk-t:hover{transform:none}}
+.ic-de{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='6' r='2.2'/%3E%3Ccircle cx='5' cy='18' r='2.2'/%3E%3Ccircle cx='19' cy='12' r='2.4'/%3E%3Cpath d='M7.2 6.5c5 .5 5 5 9.6 5.3M7.2 17.5c5-.5 5-5 9.6-5.3'/%3E%3C/svg%3E")}
+.ic-cl{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z'/%3E%3Cpath d='M12 12v5M9.8 14.8 12 17l2.2-2.2'/%3E%3C/svg%3E")}
+.ic-dq{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6z'/%3E%3Cpath d='m8.8 12.2 2.3 2.3 4.3-4.6'/%3E%3C/svg%3E")}
+.ic-ds{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V5M16 20v-7M22 20H2'/%3E%3Cpath d='M3 8l6-4 6 6 6-5' stroke-dasharray='0'/%3E%3C/svg%3E")}
+.ic-ai{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v3M12 18v3M3 12h3M18 12h3'/%3E%3Cpath d='M12 7.5l1.4 3.1 3.1 1.4-3.1 1.4L12 16.5l-1.4-3.1L7.5 12l3.1-1.4z'/%3E%3C/svg%3E")}
+#ideas{--w:min(1180px,calc(100vw - 44px));width:var(--w);margin-left:calc((100% - var(--w))/2)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.idea{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.idea::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#2563eb,#06b6d4,#22d3ee);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.idea:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(37,99,235,.15);border-color:rgba(34,211,238,.6)}
+.idea:hover::after{transform:scaleX(1)}
+.idea{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:start;align-content:start;padding:26px 28px}
+.idea h3{font:700 clamp(.92rem,1.55vw,1.12rem)/1.25 "Space Grotesk",sans-serif;margin:0}
+.idea .sk-ic{margin:0;grid-row:span 2;width:44px;height:44px}
+.idea h3{align-self:center;min-height:44px;display:flex;align-items:center}
+.idea p{grid-column:2;margin-top:6px}
+.idea p{margin:0;color:var(--mute);font-size:.95rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:5 2 2}
+@media (max-width:1040px){.ideas{grid-template-columns:1fr}}
+@media (max-width:900px){#ideas{width:auto;margin-left:0}}
+@media (max-width:560px){.ideas{grid-template-columns:1fr}}
+.ic-ihist{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7'/%3E%3Cpath d='M3 4v5h5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E")}
+.ic-itheo{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20 12 4l8 16'/%3E%3Cpath d='M7.5 13h9'/%3E%3Ccircle cx='12' cy='4' r='1.2'/%3E%3C/svg%3E")}
+.ic-ippl{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6'/%3E%3Ccircle cx='17' cy='9' r='2.3'/%3E%3Cpath d='M15.5 14.6c2.4-.3 4.4 1 5 3.9'/%3E%3C/svg%3E")}
+.ic-iai{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z'/%3E%3Cpath d='m14.5 18.5 2 2 4-4.5'/%3E%3C/svg%3E")}
+#edu{--w:min(1180px,calc(100vw - 44px));width:var(--w);margin-left:calc((100% - var(--w))/2)}
+.edu{display:grid;grid-template-columns:1fr;gap:18px}
+.edu>.edu-c{padding:28px 32px;align-items:center}
+.edu>.edu-c>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:40px;align-items:center}
+.edu>.edu-c>div>.edu-x{grid-column:2;grid-row:1/span 3;margin:0;font-size:.98rem}
+.edu>.edu-c h3{font-size:1.25rem}
+.edu>.edu-c .sk-ic{width:52px;height:52px}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.edu-c{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.edu-c:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(37,99,235,.15);border-color:rgba(34,211,238,.6)}
+.edu-c .sk-ic{margin:0;width:44px;height:44px}
+.edu-c h3{font:700 1.08rem/1.3 "Space Grotesk",sans-serif;margin:4px 0 4px}
+.edu-w{margin:0;font:.8rem "JetBrains Mono",ui-monospace,monospace;color:var(--blue)}
+.edu-i{margin:0;font-weight:600;color:var(--ink);font-size:.95rem}
+.edu-x{margin:10px 0 0;color:var(--mute);font-size:.93rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:5 2 2}
+.cert{align-items:center;background:linear-gradient(90deg,rgba(37,99,235,.06),rgba(34,211,238,.08)),var(--card)}
+@media (max-width:1040px){.certs{grid-template-columns:1fr}}
+@media (max-width:760px){.edu>.edu-c>div{grid-template-columns:1fr}.edu>.edu-c>div>.edu-x{grid-column:1;grid-row:auto;margin-top:10px}}
+@media (max-width:900px){#edu{width:auto;margin-left:0}}
+.ic-cap{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9 12 4.5 21.5 9 12 13.5z'/%3E%3Cpath d='M6.5 11v4.5c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2V11'/%3E%3Cpath d='M21.5 9v5'/%3E%3C/svg%3E")}
+.ic-badge{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='5.5'/%3E%3Cpath d='m9.6 9 1.6 1.6L14.5 7.4'/%3E%3Cpath d='M8.5 13.8 7 21l5-2.6 5 2.6-1.5-7.2'/%3E%3C/svg%3E")}
+.edu>.edu-c:has(.edu-btn)>div>.edu-x{grid-row:1/span 2;align-self:end}
+.edu-btn{grid-column:2;grid-row:3;justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:8px 16px;border-radius:10px;border:1px solid rgba(37,99,235,.35);background:rgba(37,99,235,.06);color:var(--blue);font-weight:600;font-size:.92rem;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
+.edu-btn::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E") center/contain no-repeat}
+.edu-btn:hover{background:rgba(34,211,238,.12);border-color:#22d3ee;transform:translateX(3px)}
+.edu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (max-width:760px){.edu-btn{grid-column:1;grid-row:auto}}
+#talks{--w:min(1180px,calc(100vw - 44px));width:var(--w);margin-left:calc((100% - var(--w))/2)}
+.talks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.talk{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 24px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.talk::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#2563eb,#06b6d4,#22d3ee);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.talk:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(37,99,235,.15);border-color:rgba(34,211,238,.6)}
+.talk:hover::after{transform:scaleX(1)}
+.talk .sk-ic{margin:0 0 14px;width:48px;height:48px}
+.talk-r{margin:0;font:.8rem "JetBrains Mono",ui-monospace,monospace;color:var(--blue)}
+.talk h3{font:700 1.2rem/1.25 "Space Grotesk",sans-serif;margin:4px 0 2px;align-self:start}
+.talk-w{margin:0 0 12px;font-weight:600;color:var(--mute);font-size:.92rem}
+.talk-x{margin:0;color:var(--mute);font-size:.95rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:5 2 2}
+@media (max-width:1040px){.talks{grid-template-columns:1fr}.talk{grid-row:auto;grid-template-rows:none}}
+@media (max-width:900px){#talks{width:auto;margin-left:0}}
+#research{--w:min(1180px,calc(100vw - 44px));width:var(--w);margin-left:calc((100% - var(--w))/2)}
+@media (max-width:900px){#research{width:auto;margin-left:0}}
+.res2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.res{grid-row:span 6}
+.res h3{font-size:1.15rem}
+.res .talk-x{margin-bottom:4px}
+.res-btn{grid-column:auto;grid-row:auto;align-self:end}
+.ic-rlay{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M3 12.5l9 5 9-5'/%3E%3Cpath d='M3 17l9 5 9-5'/%3E%3C/svg%3E")}
+.ic-rsat{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 9.5l5 5'/%3E%3Crect x='8.6' y='8.6' width='6.8' height='6.8' rx='1.2' transform='rotate(45 12 12)'/%3E%3Cpath d='M7 7L3.5 3.5M5 3l-2 2M17 17l3.5 3.5M19 21l2-2'/%3E%3Cpath d='M3 15c1.5 0 1.5 1 3 1s1.5-1 3-1'/%3E%3C/svg%3E")}
+.res1{display:grid;gap:18px}
+.ic-rdoc{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M8 17c1.5-4 2.5-6 4-6s2.5 2 4 6'/%3E%3C/svg%3E")}
+.ic-ragent{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='8' width='10' height='9' rx='2.5'/%3E%3Cpath d='M12 4v4M10 12h.01M14 12h.01M10 15h4'/%3E%3Ccircle cx='12' cy='3.5' r='1'/%3E%3Cpath d='M4 11v3M20 11v3'/%3E%3C/svg%3E")}
+@media (max-width:1040px){.res2{grid-template-columns:1fr}.res{grid-row:auto}}
+.res1>.edu-c>div{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(250px,.85fr)}
+.art-viz{grid-column:3;grid-row:1/span 3;align-self:stretch;position:relative;min-height:200px;border-radius:12px;overflow:hidden;background:radial-gradient(120% 120% at 30% 20%,#0b1a33 0%,#05080f 70%);border:1px solid rgba(34,211,238,.25);box-shadow:inset 0 0 30px rgba(34,211,238,.06)}
+.art-viz canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.av-l,.av-c{position:absolute;font:.68rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;pointer-events:none}
+.av-l{left:12px;top:10px;color:#22d3ee}.av-c.av-tr{top:27px;bottom:auto;left:12px;right:auto;font-weight:700}.av-c{right:12px;bottom:9px;color:rgba(224,247,255,.7)}
+@media (max-width:1040px){.res1>.edu-c{align-items:start}.res1>.edu-c>div{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.art-viz{grid-column:1/-1;grid-row:4;margin-top:18px;min-height:220px}}
+@media (max-width:760px){.res1>.edu-c>div{grid-template-columns:1fr}.art-viz{grid-column:1;grid-row:auto}}
+.ic-tsoil{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21V11'/%3E%3Cpath d='M12 11c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6zM12 13c0-3-2.2-5-5-5 0 3 2.2 5 5 5z'/%3E%3Cpath d='M4 21h16'/%3E%3C/svg%3E")}
+.ic-tlab{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3'/%3E%3Cpath d='M7.5 15h9'/%3E%3C/svg%3E")}
+.ic-tmic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'/%3E%3C/svg%3E")}
+
+#hexwave{position:fixed;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(0 0 2px rgba(34,211,238,.45))}
+#hexwave i{position:absolute;inset:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45.033' height='78'%3E%3Cpath d='M22.5165 0L45.033 13L45.033 39L22.5165 52L0 39L0 13ZM22.5165 52L22.5165 78' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") 0 var(--hy,0px)/45.033px 78px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45.033' height='78'%3E%3Cpath d='M22.5165 0L45.033 13L45.033 39L22.5165 52L0 39L0 13ZM22.5165 52L22.5165 78' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") 0 var(--hy,0px)/45.033px 78px repeat;
+background:linear-gradient(115deg,transparent 0 43%,rgba(37,99,235,.6) 46.5%,rgba(6,182,212,.65) 49%,rgba(34,211,238,.7) 51.5%,transparent 55%) no-repeat;background-size:300% 100%;background-position:100% 0;animation:hexw 12s cubic-bezier(.45,.05,.55,.95) 1.5s infinite}
+@keyframes hexw{0%{background-position:100% 0}42%{background-position:0% 0}100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){#hexwave{display:none}}
+
+.idea{grid-template-rows:auto auto 1fr}
+.iviz{grid-column:2;align-self:end;margin-top:16px;height:76px;border-radius:10px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);padding:4px 8px;transition:border-color .3s,background .3s}
+.idea:hover .iviz,.idea.play .iviz{border-color:rgba(34,211,238,.45);background:color-mix(in srgb,#22d3ee 5%,var(--card))}
+.iv{width:100%;height:100%;display:block;overflow:visible}
+.iv text{fill:var(--mute);text-anchor:middle}
+.iv .big{fill:var(--ink);font-weight:700}
+.iv .ln{stroke:var(--line);stroke-width:2;stroke-dasharray:4 5}
+.iv .n circle,.iv .n rect,.iv .n path{fill:var(--card);stroke:#94a3b8;stroke-width:1.6;transition:stroke .3s,fill .3s}
+.idea:not(.play) .iv *{animation-name:none!important}
+.idea:hover .iv .n circle,.idea:hover .iv .n rect,.idea:hover .iv .n path,.idea.play .iv .n circle,.idea.play .iv .n rect,.idea.play .iv .n path{stroke:#2563eb}
+/* 1 history: pulse traces back from report to source */
+.iv-hist .pulse{fill:#22d3ee;filter:drop-shadow(0 0 4px #22d3ee);opacity:0;animation:ivh 3.6s linear infinite}
+@keyframes ivh{0%{transform:translateX(0);opacity:0}6%{opacity:1}80%{transform:translateX(-360px);opacity:1}90%,100%{transform:translateX(-360px);opacity:0}}
+.iv-hist .n circle,.iv-hist .n rect{animation:ivhn 3.6s linear infinite}
+.iv-hist .n4 rect{animation-delay:0s}.iv-hist .n3 circle{animation-delay:.95s}.iv-hist .n2 circle{animation-delay:1.9s}.iv-hist .n1 circle{animation-delay:2.85s}
+@keyframes ivhn{0%,2%{fill:var(--card)}6%,60%{fill:#cffafe;stroke:#06b6d4}75%,100%{fill:var(--card)}}
+/* 2 trust: packets pass the contract gate, a bad one is stopped */
+.iv-trust .pk{fill:#22d3ee;opacity:0;animation:ivt 4s linear infinite}
+.iv-trust .p1{animation-delay:0s}.iv-trust .p2{animation-delay:1s}.iv-trust .p3{animation-delay:3s}
+.iv-trust .bad{fill:#ff4d6d;animation:ivtb 4s linear infinite;animation-delay:2s}
+@keyframes ivt{0%{transform:translateX(0);opacity:0}5%{opacity:1}85%{transform:translateX(340px);opacity:1}92%,100%{transform:translateX(340px);opacity:0}}
+@keyframes ivtb{0%{transform:translateX(0);opacity:0}5%{opacity:1}40%{transform:translateX(178px);opacity:1}44%{transform:translateX(172px)}48%{transform:translateX(178px)}52%{transform:translateX(174px)}70%,100%{transform:translateX(174px);opacity:0}}
+.iv-trust .gate rect{fill:#94a3b8;stroke:none;animation:ivtg 4s linear infinite;animation-delay:2s}
+@keyframes ivtg{0%,36%{fill:#2563eb}40%,62%{fill:#ff4d6d}70%,100%{fill:#2563eb}}
+.idea:not(:hover):not(.play) .iv-trust .gate rect{fill:#94a3b8}
+.iv-trust .bars{stroke-linecap:round}
+.iv-trust .stop{fill:#ff4d6d;opacity:0;animation:ivts 4s linear infinite;animation-delay:2s}
+@keyframes ivts{0%,38%{opacity:0}42%,64%{opacity:1}72%,100%{opacity:0}}
+/* 3 decision: rays select only the data the decision needs */
+.iv-dec .dt{fill:#94a3b8;transform-box:fill-box;transform-origin:center;transition:opacity .4s;animation:ivdd 4.4s ease infinite}
+.iv-dec .sel{animation-name:ivds}
+@keyframes ivdd{0%,20%{opacity:1}35%,80%{opacity:.22}95%,100%{opacity:1}}
+@keyframes ivds{0%,20%{fill:#94a3b8;transform:scale(1)}35%,80%{fill:#22d3ee;transform:scale(1.55)}95%,100%{fill:#94a3b8;transform:scale(1)}}
+.iv-dec .ray{stroke:#2563eb;stroke-width:1.6;stroke-dasharray:500;stroke-dashoffset:500;animation:ivdr 4.4s ease infinite}
+.iv-dec .r2{animation-delay:.12s}.iv-dec .r3{animation-delay:.24s}
+@keyframes ivdr{0%,10%{stroke-dashoffset:500}32%,80%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
+.iv-dec .lab{opacity:0;animation:ivdl 4.4s ease infinite;fill:#0891b2}
+@keyframes ivdl{0%,34%{opacity:0}42%,80%{opacity:1}92%,100%{opacity:0}}
+/* 4 agents: proposals go to a person who approves or rejects; all logged */
+.iv-ag .spark{fill:#22d3ee!important;stroke:none!important;transform-box:fill-box;transform-origin:center;animation:ivas 2.4s ease-in-out infinite}
+@keyframes ivas{0%,100%{transform:scale(.8) rotate(0)}50%{transform:scale(1.1) rotate(45deg)}}
+.iv-ag .cd rect{fill:var(--card);stroke:#2563eb;stroke-width:1.4}.iv-ag .cd path{stroke:#94a3b8;stroke-width:1.6;stroke-linecap:round;fill:none}
+.iv-ag .cd{opacity:0;animation:iva1 5s ease-in-out infinite}
+.iv-ag .c2{animation-name:iva2}
+@keyframes iva1{0%{transform:translate(0,0);opacity:0}5%{opacity:1}30%,46%{transform:translate(214px,0);opacity:1}50%,100%{transform:translate(214px,0);opacity:0}}
+@keyframes iva2{0%,48%{transform:translate(0,0);opacity:0}53%{opacity:1}78%,84%{transform:translate(214px,0);opacity:1}96%,100%{transform:translate(214px,26px);opacity:0}}
+.iv-ag .ok{fill:#059669;opacity:0;text-anchor:start;animation:ivao 5s infinite}.iv-ag .no{fill:#ff4d6d;opacity:0;text-anchor:start;animation:ivan 5s infinite}
+.iv-ag .log text{text-anchor:start;opacity:.35;animation:ival 5s infinite}
+@keyframes ivao{0%,30%{opacity:0}34%,96%{opacity:1}100%{opacity:0}}
+@keyframes ivan{0%,78%{opacity:0}82%,96%{opacity:1}100%{opacity:0}}
+@keyframes ival{0%,34%{opacity:.35}38%,44%{opacity:1}48%,82%{opacity:.35}86%,92%{opacity:1}96%,100%{opacity:.35}}
+@media (max-width:560px){.iviz{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.iv *{animation:none!important}}
+
+#work{--w:min(1180px,calc(100vw - 44px));width:var(--w);margin-left:calc((100% - var(--w))/2)}
+@media (max-width:900px){#work{width:auto;margin-left:0}}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.wk-list{display:grid;grid-template-rows:repeat(4,1fr);gap:14px}
+.wk-c{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;grid-template-areas:"tag per" "tit tit" "des des" "rol met";column-gap:14px;row-gap:6px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s,opacity .25s}
+.wk-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#2563eb,#22d3ee);transform:scaleY(0);transform-origin:top;transition:transform .35s}
+.wk-c:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.5);box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.wk-c:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.wk-c[aria-pressed="true"]{border-color:#22d3ee;box-shadow:0 0 0 1px rgba(34,211,238,.4),0 12px 34px rgba(34,211,238,.16)}
+.wk-c[aria-pressed="true"]::before,.wk-c:hover::before{transform:scaleY(1)}
+.wk.sel .wk-c[aria-pressed="false"]{opacity:.72}
+.wk-tag{grid-area:tag;justify-self:start;display:inline-flex;align-items:center;gap:6px;font:600 .72rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;padding:4px 10px 4px 8px;border-radius:999px}
+.wk-tag::before{content:"";width:13px;height:13px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.ic-wpers{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5'/%3E%3C/svg%3E");color:#0891b2;background:rgba(34,211,238,.12)}
+.ic-wco{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3'/%3E%3C/svg%3E");color:#2563eb;background:rgba(37,99,235,.1)}
+.wk-per{grid-area:per;justify-self:end;font:.72rem "JetBrains Mono",ui-monospace,monospace;color:var(--mute);align-self:center}
+.wk-c h3{grid-area:tit;margin:4px 0 0;font-size:1.08rem;line-height:1.25}
+.wk-des{grid-area:des;margin:0;color:var(--mute);font-size:.92rem;line-height:1.45;text-align:justify;hyphens:auto}
+.wk-rol{grid-area:rol;margin:2px 0 0;font-size:.8rem;font-weight:600;color:var(--ink);align-self:end}
+.wk-met{grid-area:met;align-self:end;font:600 .72rem "JetBrains Mono",ui-monospace,monospace;color:#0891b2;white-space:nowrap}
+.wk-p{position:relative;min-height:560px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#0b1a33 0%,#05080f 70%);border:1px solid rgba(34,211,238,.22);box-shadow:inset 0 0 40px rgba(34,211,238,.05);color:#eaf6ff}
+.wk-p canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wk-p .av-l{position:absolute;left:14px;top:12px;font:.68rem "JetBrains Mono",ui-monospace,monospace;color:#22d3ee}
+.wk-hint{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;font:.75rem "JetBrains Mono",ui-monospace,monospace;color:#9fb3c8;transition:opacity .4s}
+.wk-p.open .wk-hint{opacity:0}
+.wk-x{all:unset;position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:#eaf6ff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);opacity:0;pointer-events:none;transition:opacity .3s,background .2s,transform .2s;z-index:3}
+.wk-x:hover{background:rgba(34,211,238,.18);transform:rotate(90deg)}
+.wk-x:focus-visible{outline:2px solid #22d3ee}
+.wk-p.open .wk-x{opacity:1;pointer-events:auto}
+.wk-d{position:absolute;left:0;right:0;bottom:0;top:40%;padding:6px 24px 20px;overflow:auto;opacity:0;transform:translateY(10px);transition:opacity .45s .35s,transform .45s .35s;pointer-events:none;z-index:2}
+.wk-p.open .wk-d{opacity:1;transform:none;pointer-events:auto}
+.wk-d h3{margin:0 0 4px;font-size:1.15rem;color:#fff}
+.wk-d .wk-m{margin:0 0 10px;font:.72rem "JetBrains Mono",ui-monospace,monospace;color:#22d3ee}
+.wk-d h4{margin:9px 0 3px;font:600 .68rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9fb3c8}
+.wk-d p,.wk-d li{font-size:.86rem;line-height:1.42;color:#d6e6f5;text-align:justify;hyphens:auto}
+.wk-d p{margin:0}
+.wk-d ul{margin:0;padding-left:18px}.wk-d li{margin:2px 0}
+.wk-d .wk-r{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.wk-d .wk-r li{margin:0;font:600 .74rem "JetBrains Mono",ui-monospace,monospace;color:#34d399;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);padding:4px 9px;border-radius:8px;text-align:left}
+.wk-d .wk-s{margin-top:9px;font:.72rem "JetBrains Mono",ui-monospace,monospace;color:#9fb3c8}
+@media (max-width:900px){.wk{grid-template-columns:1fr}.wk-list{grid-template-rows:none}.wk-p{min-height:380px}.wk-p.open{min-height:0}.wk-p.open .wk-d{position:relative;top:auto;margin-top:280px}}
+@media (prefers-reduced-motion:reduce){.wk-c,.wk-d{transition:none}}
+
+.wk-list{grid-template-rows:repeat(4,1fr) auto}
+.wk-c.off{display:none}
+.wk-c.in-d{animation:wkIn .5s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--j,0)*70ms)}
+.wk-c.in-u{animation:wkInU .5s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--j,0)*70ms)}
+@keyframes wkIn{from{opacity:0;transform:translateY(26px)}}@keyframes wkInU{from{opacity:0;transform:translateY(-26px)}}
+.wk-more{all:unset;box-sizing:border-box;cursor:pointer;grid-row:5;align-self:center;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font:600 .78rem "JetBrains Mono",ui-monospace,monospace;color:#2563eb;border:1px solid var(--line);background:var(--card);transition:border-color .2s,box-shadow .2s,transform .2s}
+.wk-more[hidden]{display:none}
+.wk-more:hover{border-color:#22d3ee;box-shadow:0 6px 20px rgba(34,211,238,.18);transform:translateY(-1px)}
+.wk-more:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.wk-ar{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s;animation:wkBob 1.8s ease-in-out infinite}
+.wk-more.up .wk-ar{transform:translateY(3px) rotate(-135deg);animation:none}
+@keyframes wkBob{0%,100%{translate:0 0}50%{translate:0 3px}}
+@media (prefers-reduced-motion:reduce){.wk-c.in-d,.wk-c.in-u{animation:none}.wk-ar{animation:none}}
+#contact{scroll-margin-top:96px}
+main>section:last-of-type,body>section:last-of-type{padding-bottom:96px}
+
+#note{--w:min(1180px,calc(100vw - 44px));width:var(--w);margin-left:calc((100% - var(--w))/2)}
+@media (max-width:900px){#note{width:auto;margin-left:0}}
+.nt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 38px;position:relative;overflow:hidden}
+.nt::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#2563eb,#06b6d4,#22d3ee)}
+.nt-k{margin:0 0 6px;font:.78rem "JetBrains Mono",ui-monospace,monospace;color:#0891b2}
+.nt h2{margin:0 0 12px;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15}
+.nt h2::before{display:none}
+.nt-lead{margin:0 0 22px;color:var(--mute);text-align:justify;hyphens:auto}
+.nt-try{margin:0 0 8px;font:.74rem "JetBrains Mono",ui-monospace,monospace;color:var(--mute)}
+.nt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.nt-chip{all:unset;cursor:pointer;font-size:.86rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
+.nt-chip:hover,.nt-chip:focus-visible{border-color:#22d3ee;background:rgba(34,211,238,.08);transform:translateY(-1px)}
+.nt-chip:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.nt-f{display:grid;gap:6px}
+.nt-lab{font:600 .74rem "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-top:4px}
+.nt-in{box-sizing:border-box;width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;transition:border-color .2s,box-shadow .2s;resize:vertical}
+.nt-in:focus{outline:none;border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.nt-ta{position:relative}.nt-ta textarea{min-height:150px;padding-bottom:26px}
+.nt-cnt{position:absolute;right:12px;bottom:9px;font:.68rem "JetBrains Mono",ui-monospace,monospace;color:var(--mute);pointer-events:none}
+.nt-row{display:flex;align-items:center;gap:18px;margin-top:8px}
+.nt-priv{margin:0;flex:1;font-size:.8rem;color:var(--mute)}
+.nt-send{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:12px;font-weight:600;color:#fff;background:linear-gradient(90deg,#2563eb,#06b6d4);box-shadow:0 8px 22px rgba(37,99,235,.25);transition:transform .2s,box-shadow .2s}
+.nt-send:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(37,99,235,.32)}
+.nt-send:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+.nt-pl{width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4z'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .5s}
+.nt-send.fly .nt-pl{animation:ntFly .9s cubic-bezier(.5,0,.3,1)}
+@keyframes ntFly{0%{transform:none;opacity:1}45%{transform:translate(26px,-18px) rotate(8deg);opacity:0}46%{transform:translate(-22px,14px);opacity:0}100%{transform:none;opacity:1}}
+.nt-msg{margin:4px 0 0;min-height:1.2em;font-size:.84rem;color:#0891b2}.nt-msg.err{color:#e11d48}
+.ft{--w:min(1180px,calc(100vw - 44px));width:var(--w);margin:10px 0 0 calc((100% - var(--w))/2);box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 34px;border-top:1px solid var(--line);font:.78rem "JetBrains Mono",ui-monospace,monospace;color:var(--mute)}
+.ft-top{color:var(--mute);text-decoration:none}.ft-top:hover{color:#2563eb}
+@media (max-width:900px){.nt{grid-template-columns:1fr;gap:26px;padding:26px 22px}.nt-row{flex-direction:column;align-items:stretch}.nt-send{justify-content:center}.ft{width:auto;margin-left:0;flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.nt-send.fly .nt-pl{animation:none}}
+
+.nav-tg{display:none}
+@media (max-width:760px){
+.top nav{gap:8px 12px}
+.nav-tg{all:unset;order:2;cursor:pointer;display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:36px;height:36px;align-items:center;border-radius:9px;border:1px solid var(--line)}
+.nav-tg span{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .25s}
+.top nav .lang{order:1;margin-left:auto}
+.top nav .br{display:none}
+.top nav>a:not(:first-child){display:none;order:3;flex-basis:100%;padding:9px 2px;border-top:1px solid var(--line)}
+.top nav.open>a:not(:first-child){display:block}
+.top nav.open .nav-tg span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.top nav.open .nav-tg span:nth-child(2){opacity:0}
+.top nav.open .nav-tg span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+}
+
+.i-gh{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21'/%3E%3C/svg%3E")}
+.act.gh-pending{cursor:default;opacity:.62;border-style:dashed}
+.act.gh-pending:hover{transform:none;background:rgba(255,255,255,.04);border-color:rgba(148,163,184,.25)}
+.gh-soon{font-style:normal;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.66rem;color:#22d3ee;border:1px solid rgba(34,211,238,.4)}
+.edu-btn.gh-code[hidden]{display:none}
+
+.wk-gh{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:10px;font-weight:600;font-size:.86rem;color:#eaf6ff;text-decoration:none;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.08);transition:background .2s,border-color .2s}
+.wk-gh::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21'/%3E%3C/svg%3E") center/contain no-repeat}
+a.wk-gh:hover{background:rgba(34,211,238,.16);border-color:#22d3ee}
+.wk-gh.off{opacity:.6;border-style:dashed;cursor:default}
+.wk-gh em{font-style:normal;margin-left:4px;padding:1px 7px;border-radius:999px;font-size:.66rem;color:#22d3ee;border:1px solid rgba(34,211,238,.4)}
+.wk-priv{margin:12px 0 0!important;font:.72rem "JetBrains Mono",ui-monospace,monospace!important;color:#9fb3c8!important;text-align:left!important}
+.wk-priv::before{content:"🔒 ";}
+</style>
+</head>
+<body><div id="hexwave" aria-hidden="true"><i></i></div>
+<header class="top">
+<nav aria-label="Main"><a href="#home">Pablo Aguilera</a><button type="button" class="nav-tg" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><a data-k="t0" href="#about">About</a><a data-k="skn" href="#skills">Skills</a><a data-k="t1" href="#work">Work</a><a data-k="t2" href="#ideas">Principles</a><a data-k="ed_n" href="#edu">Education</a><a data-k="rs_n" href="#research">Research</a><a data-k="t3" href="#talks">Talks</a><a data-k="t4" href="#contact">Contact</a><span class="br"></span><span class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button><button type="button" data-l="fr">FR</button></span></nav>
+<div id="bar"></div>
+</header>
+<main>
+<div class="hero" id="home">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="heroin">
+<p data-k="t5"><strong>Pablo Aguilera Aguilar</strong>, Senior Data Engineer in Geneva</p>
+<h1 data-k="t6"><span class="l">From raw data to trusted decisions.</span> <span class="l">Engineered by people.</span> <span class="l">Accelerated by AI.</span></h1>
+<p data-k="t7" class="lead">6+ years building cloud data platforms on AWS and Azure at Amazon, Gavi and JobCloud. I design the pipelines, models and quality checks, and embed AI agents that monitor and triage them in production. Independently, I research how emerging technologies can be applied to data.</p>
+<p data-k="cta"><a href="#work">See my work</a> or <a href="mailto:pa.aguilera96@gmail.com">email me</a></p>
+</div>
+</div>
+
+<section id="about">
+<h2 data-k="t14">About me</h2>
+<div data-k="t15" class="bio"><p>I’m from Cádiz, in the south of Spain, and I trained as a physicist in Madrid. What caught my attention was never just the number, but the theory behind it.</p><p>What I enjoy most is wrestling with a hard problem until I find the solution, exactly what physics trained me to do, and watching a carefully planned design turn into something real. With AI, I like testing the limits: taking an idea from research, applying it to a real pipeline and seeing how it interacts with everything around it.</p></div>
+<div class="career">
+<h3 class="sr" data-k="tl">Career path</h3>
+<nav class="tl" aria-label="Career path"><a href="#step0" data-k="t10">Physics<span>Com­plu­tense, 2015 to 2019</span></a><a href="#step1" data-k="t11">Amazon<span>Madrid and Munich, 2020 to 2023</span></a><a href="#step2" data-k="t12">Gavi<span>Geneva, 2023 to 2026</span></a><a href="#step3" data-k="t13">JobCloud<span>Geneva, 2026 to today</span></a></nav>
+<div class="steps"><div class="step" id="step0"><h3 data-k="t16">Physics, then data</h3><p data-k="t18">A Bachelor’s in Physics at Com­plu­tense University of Madrid, specialising in theoretical physics and computer architecture. My first job, managing laboratory data, showed me that a result is only as valuable as knowing where it came from, how it was processed and where it is stored, the side most people overlook. That curiosity led me to a Master’s in Big Data and Business Analysis at IMF Business School.</p><figure class="fig" aria-hidden="true"><svg viewBox='0 0 240 112'><path class='dsh' d='M216 58 C 196 8, 44 8, 24 58'/><text x='120' y='20' text-anchor='middle'>trace back</text><path class='ln' d='M34 72 H206'/><polygon class='nd' points='24.0,62.0 32.7,67.0 32.7,77.0 24.0,82.0 15.3,77.0 15.3,67.0'/><text x='24' y='102' text-anchor='middle'>lab</text><polygon class='nd' points='88.0,62.0 96.7,67.0 96.7,77.0 88.0,82.0 79.3,77.0 79.3,67.0'/><text x='88' y='102' text-anchor='middle'>raw</text><polygon class='nd' points='152.0,62.0 160.7,67.0 160.7,77.0 152.0,82.0 143.3,77.0 143.3,67.0'/><text x='152' y='102' text-anchor='middle'>clean</text><polygon class='nd on' points='216.0,62.0 224.7,67.0 224.7,77.0 216.0,82.0 207.3,77.0 207.3,67.0'/><text x='216' y='102' text-anchor='middle'>result</text><circle class='dot' r='3.5'><animateMotion dur='6s' repeatCount='indefinite' path='M24 72 H216 C 196 8, 44 8, 24 72'/></circle></svg></figure></div><div class="step" id="step1"><h3 data-k="t19">Learning scale at Amazon</h3><p data-k="t21">I started as a Junior Data Engineer, migrating 40+ operational databases to S3 and Redshift. In Munich I moved to Data Engineer and Data Scientist, designing pipelines at 55 TB a day, building predictive risk models and working on early AWS Bedrock agent prototypes. There I learned the business values I still apply every day:</p><ul class="vals"><li data-k="v1">Innovation, integration and implementation</li><li data-k="v2">Solution oriented</li><li data-k="v3">Customer obsession</li><li data-k="v4">Manager and doer</li></ul></div><div class="step" id="step2"><h3 data-k="t22">Data with global impact at Gavi</h3><p data-k="t24">I led the migration of core logistics pipelines to Azure Synapse and Microsoft Fabric, designed the warehouse with Data Vault 2.0 and dbt, and built a real-time vaccine tracking application. Working with country managers and logistics teams, I learned the business side of data and how to join it with the technical framework I had built at Amazon. In parallel I completed a specialization in Data Life Cycle and AI Applications at ETH Zürich.</p><figure class="fig" aria-hidden="true"><svg viewBox='0 0 240 112'><path class='wv' d='M56 98 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0'/><path class='wv' d='M66 106 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0'/><path class='ln' d='M22 56 C 60 104, 112 88, 150 40 C 168 20, 204 36, 218 70'/><text x='150' y='104' text-anchor='start'>sea</text><polygon class='nd' points='22.0,46.0 30.7,51.0 30.7,61.0 22.0,66.0 13.3,61.0 13.3,51.0'/><text x='22' y='40' text-anchor='middle'>plant</text><polygon class='nd' points='150.0,30.0 158.7,35.0 158.7,45.0 150.0,50.0 141.3,45.0 141.3,35.0'/><text x='150' y='24' text-anchor='middle'>hub</text><polygon class='nd' points='218.0,60.0 226.7,65.0 226.7,75.0 218.0,80.0 209.3,75.0 209.3,65.0'/><text x='218' y='92' text-anchor='middle'>clinic</text><g><path class='ship' d='M-7 -2 H7 L4 4 H-4 Z M0 -2 V-9 L5 -4 H0'/><animateMotion dur='7s' repeatCount='indefinite' rotate='0' path='M22 56 C 60 104, 112 88, 150 40 C 168 20, 204 36, 218 70'/></g><text class='live' x='236' y='12' text-anchor='end'>● live tracking</text></svg></figure></div><div class="step" id="step3"><h3 data-k="t25">Reliable platforms and AI agents at JobCloud</h3><p data-k="t27">I own the data warehouse, lead the integration of 10+ new sources and add the checks, lineage and agent-based monitoring that let BI and ML teams trust their data. JobCloud is where I’m learning to bring new technologies, like AI agents, directly into production pipelines.</p><figure class="fig" aria-hidden="true"><svg viewBox='0 0 240 112'><path class='ln' d='M28 34 C 70 34, 80 62, 110 62'/><path class='ln' d='M28 58 C 70 58, 80 62, 110 62'/><path class='ln' d='M28 82 C 70 82, 80 62, 110 62'/><path class='ln' d='M130 62 H204'/><path class='dsh' d='M168 26 V50'/><path class='dsh' d='M158 20 C 130 20, 122 34, 120 48'/><polygon class='nd' points='20.0,27.0 26.1,30.5 26.1,37.5 20.0,41.0 13.9,37.5 13.9,30.5'/><polygon class='nd' points='20.0,51.0 26.1,54.5 26.1,61.5 20.0,65.0 13.9,61.5 13.9,54.5'/><polygon class='nd' points='20.0,75.0 26.1,78.5 26.1,85.5 20.0,89.0 13.9,85.5 13.9,78.5'/><text x='20' y='104' text-anchor='middle'>sources</text><polygon class='nd on' points='120.0,51.0 129.5,56.5 129.5,67.5 120.0,73.0 110.5,67.5 110.5,56.5'/><text x='120' y='92' text-anchor='middle'>warehouse</text><polygon class='nd' points='214.0,52.0 222.7,57.0 222.7,67.0 214.0,72.0 205.3,67.0 205.3,57.0'/><text x='214' y='92' text-anchor='middle'>BI / ML</text><polygon class='ag' points='168.0,7.0 175.8,11.5 175.8,20.5 168.0,25.0 160.2,20.5 160.2,11.5'/><text x='184' y='19' text-anchor='start'>agent</text><circle class='dot' r='2.8'><animateMotion dur='3.2s' begin='0.0s' repeatCount='indefinite' path='M28 34 C 70 34, 80 62, 110 62'/></circle><circle class='dot' r='2.8'><animateMotion dur='3.2s' begin='1.1s' repeatCount='indefinite' path='M28 58 C 70 58, 80 62, 110 62'/></circle><circle class='dot' r='2.8'><animateMotion dur='3.2s' begin='2.1s' repeatCount='indefinite' path='M28 82 C 70 82, 80 62, 110 62'/></circle><circle class='dot' r='2.8'><animateMotion dur='2.4s' begin='.4s' repeatCount='indefinite' path='M130 62 H204'/></circle><circle r='5' cx='168' cy='62' class='chk'><animate attributeName='fill' values='#22d3ee;#22d3ee;#ff4d6d;#ff4d6d;#34d399;#34d399;#22d3ee' keyTimes='0;.35;.4;.6;.65;.9;1' dur='6s' repeatCount='indefinite'/><animate attributeName='r' values='4;4;6;5;6;4;4' keyTimes='0;.35;.4;.6;.65;.9;1' dur='6s' repeatCount='indefinite'/></circle><path class='dsh flag' d='M168 26 V56'><animate attributeName='stroke' values='#94a3b8;#94a3b8;#ff4d6d;#ff4d6d;#34d399;#34d399;#94a3b8' keyTimes='0;.35;.4;.6;.65;.9;1' dur='6s' repeatCount='indefinite'/></path></svg></figure></div></div>
+</div>
+<article id="contact" class="card">
+<div class="mono"><img src="assets/pablo-aguilera.jpg" alt="Pablo Aguilera Aguilar" width="640" height="640"></div>
+<div class="who">
+<h3>Pablo Aguilera Aguilar</h3>
+<p class="role" data-k="c1">Senior Data Engineer</p>
+<ul class="facts">
+<li class="i-pin" data-k="c2">Geneva, Switzerland</li>
+<li class="i-id" data-k="c3">EU citizen, Swiss Permit B</li>
+<li class="i-lang" data-k="c4">Spanish, English, French and German</li>
+</ul>
+</div>
+<div class="acts">
+<a class="act i-mail" href="mailto:pa.aguilera96@gmail.com"><div><span data-k="c5">Email</span><b>pa.aguilera96@gmail.com</b></div></a>
+<a class="act i-tel" href="tel:+41764323196"><div><span data-k="c6">Phone</span><b>+41 76 432 31 96</b></div></a>
+<a class="act i-in" href="https://linkedin.com/in/pablo-aguilera-aguilar-97341020b" target="_blank" rel="noopener"><div><span>LinkedIn</span><b>pablo-aguilera-aguilar</b></div></a><a class="act i-gh gh-pending" id="gh-card" aria-disabled="true"><div><span>GitHub <em class="gh-soon" data-k="gh_soon">Coming soon</em></span><b>paguilera-96</b></div></a>
+<a class="act prim i-cv" id="cv" href="assets/Pablo_Aguilera_CV.pdf" target="_blank" rel="noopener"><div><b data-k="t30">Open my CV (PDF)</b></div></a>
+</div>
+</article>
+</section>
+
+<section id="skills">
+<h2 data-k="sk">Competencies</h2>
+<p class="sk-lead" data-k="skl">Hover or tap a group to see the full toolkit.</p>
+<div class="sk-grid"><button type="button" class="sk-t ic-de" id="skt0" aria-controls="skp0" aria-expanded="false"><span class="sk-ic" aria-hidden="true"></span><b data-k="sktde">Data Engineering</b><span class="sk-d" data-k="skdde">Batch and streaming pipelines, from raw sources to modelled warehouses.</span><span class="sk-prev">Python · PySpark · SQL</span><span class="sk-n">17 <span data-k="skc">tools</span></span></button><button type="button" class="sk-t ic-cl" id="skt1" aria-controls="skp1" aria-expanded="false"><span class="sk-ic" aria-hidden="true"></span><b data-k="sktcl">Cloud & Platforms</b><span class="sk-d" data-k="skdcl">Production platforms on AWS and Azure, provisioned and deployed as code.</span><span class="sk-prev">S3 · Redshift · Lambda</span><span class="sk-n">21 <span data-k="skc">tools</span></span></button><button type="button" class="sk-t ic-dq" id="skt2" aria-controls="skp2" aria-expanded="false"><span class="sk-ic" aria-hidden="true"></span><b data-k="sktdq">Data Quality & Observability</b><span class="sk-d" data-k="skddq">Data you can trace and trust before it reaches a dashboard.</span><span class="sk-prev">Automated data checks · Lineage tracking · Logging & alerting</span><span class="sk-n">7 <span data-k="skc">tools</span></span></button><button type="button" class="sk-t ic-ds" id="skt3" aria-controls="skp3" aria-expanded="false"><span class="sk-ic" aria-hidden="true"></span><b data-k="sktds">Data Science & Analytics</b><span class="sk-d" data-k="skdds">From questions to models and dashboards that people actually use.</span><span class="sk-prev">Power BI · Tableau · QuickSight</span><span class="sk-n">14 <span data-k="skc">tools</span></span></button><button type="button" class="sk-t ic-ai" id="skt4" aria-controls="skp4" aria-expanded="false"><span class="sk-ic" aria-hidden="true"></span><b data-k="sktai">AI & Agents</b><span class="sk-d" data-k="skdai">Agents and models that work inside the pipeline, not around it.</span><span class="sk-prev">LLMs · Multi-agent (A2A, MCP) · Single vs multi-agent design</span><span class="sk-n">7 <span data-k="skc">tools</span></span></button></div>
+<div class="sk-panel"><div class="sk-p" id="skp0" role="region" aria-labelledby="skt0" hidden><p class="sk-ph"><span>&gt;</span> <span data-k="sktde">Data Engineering</span></p><div class="sk-row"><span class="sk-lab" data-k="sksde0">Languages</span><ul><li style="--i:1">Python</li><li style="--i:2">PySpark</li><li style="--i:3">SQL</li><li style="--i:4">PL/SQL</li><li style="--i:5">Bash</li></ul></div><div class="sk-row"><span class="sk-lab" data-k="sksde1">Processing & orchestration</span><ul><li style="--i:6">Apache Spark</li><li style="--i:7">Apache Kafka</li><li style="--i:8">Airflow</li><li style="--i:9">dbt</li><li style="--i:10">Matillion</li><li style="--i:11">AWS Glue</li><li style="--i:12">Azure Data Factory</li></ul></div><div class="sk-row"><span class="sk-lab" data-k="sksde2">Modelling & integration</span><ul><li style="--i:13">ETL / ELT</li><li style="--i:14">Star Schema</li><li style="--i:15">Data Vault 2.0</li><li style="--i:16">REST / JSON APIs</li><li style="--i:17">Batch & streaming</li></ul></div></div><div class="sk-p" id="skp1" role="region" aria-labelledby="skt1" hidden><p class="sk-ph"><span>&gt;</span> <span data-k="sktcl">Cloud & Platforms</span></p><div class="sk-row"><span class="sk-lab" data-k="skscl0">AWS</span><ul><li style="--i:1">S3</li><li style="--i:2">Redshift</li><li style="--i:3">Lambda</li><li style="--i:4">EKS</li><li style="--i:5">RDS</li><li style="--i:6">EMR</li><li style="--i:7">Bedrock</li></ul></div><div class="sk-row"><span class="sk-lab" data-k="skscl1">Azure</span><ul><li style="--i:8">Synapse Analytics</li><li style="--i:9">Microsoft Fabric</li><li style="--i:10">Data Factory</li><li style="--i:11">Blob Storage</li><li style="--i:12">AKS</li></ul></div><div class="sk-row"><span class="sk-lab" data-k="skscl2">Warehouses</span><ul><li style="--i:13">Snowflake</li><li style="--i:14">Databricks</li><li style="--i:15">PostgreSQL</li></ul></div><div class="sk-row"><span class="sk-lab" data-k="skscl3">DevOps</span><ul><li style="--i:16">Terraform</li><li style="--i:17">Docker</li><li style="--i:18">Kubernetes</li><li style="--i:19">Git & GitHub</li><li style="--i:20">Azure DevOps</li><li style="--i:21">CI/CD</li></ul></div></div><div class="sk-p" id="skp2" role="region" aria-labelledby="skt2" hidden><p class="sk-ph"><span>&gt;</span> <span data-k="sktdq">Data Quality & Observability</span></p><div class="sk-row"><span class="sk-lab" data-k="sksdq0">Practices</span><ul><li style="--i:1">Automated data checks</li><li style="--i:2">Lineage tracking</li><li style="--i:3">Logging & alerting</li><li style="--i:4">Retries & dependencies</li><li style="--i:5">Data governance</li><li style="--i:6">Cost & performance tuning</li><li style="--i:7">BI & ML data models</li></ul></div></div><div class="sk-p" id="skp3" role="region" aria-labelledby="skt3" hidden><p class="sk-ph"><span>&gt;</span> <span data-k="sktds">Data Science & Analytics</span></p><div class="sk-row"><span class="sk-lab" data-k="sksds0">Analytics & BI</span><ul><li style="--i:1">Power BI</li><li style="--i:2">Tableau</li><li style="--i:3">QuickSight</li><li style="--i:4">SQL analytics</li><li style="--i:5">KPI dashboards</li><li style="--i:6">Reporting design systems</li></ul></div><div class="sk-row"><span class="sk-lab" data-k="sksds1">Machine learning</span><ul><li style="--i:7">Predictive modelling</li><li style="--i:8">XGBoost</li><li style="--i:9">Gradient Boosting</li><li style="--i:10">Temporal Convolutional Networks</li></ul></div><div class="sk-row"><span class="sk-lab" data-k="sksds2">Statistics & research</span><ul><li style="--i:11">Monte Carlo simulation</li><li style="--i:12">Time-series forecasting</li><li style="--i:13">Risk modelling</li><li style="--i:14">Applied research</li></ul></div></div><div class="sk-p" id="skp4" role="region" aria-labelledby="skt4" hidden><p class="sk-ph"><span>&gt;</span> <span data-k="sktai">AI & Agents</span></p><div class="sk-row"><span class="sk-lab" data-k="sksai0">Agents</span><ul><li style="--i:1">LLMs</li><li style="--i:2">Multi-agent (A2A, MCP)</li><li style="--i:3">Single vs multi-agent design</li><li style="--i:4">Monitoring agents</li><li style="--i:5">Claude</li><li style="--i:6">GPT</li><li style="--i:7">AWS Bedrock</li></ul></div></div></div>
+</section>
+
+<section id="work">
+<h2 data-k="t31">Selected work</h2>
+<div class="wk">
+<div class="wk-list"><button class="wk-c" type="button" data-p="jc" aria-pressed="false"><span class="wk-tag ic-wco"><span data-k="wk_jc_tag">JobCloud</span></span><span class="wk-per" data-k="wk_jc_per">2026 – now</span><h3 data-k="wk_jc_tit">Pipelines that report their own problems</h3><p class="wk-des" data-k="wk_jc_des">Automated checks, logging and lineage on production pipelines, watched by AI agents that triage failures, across a warehouse and a Databricks data lake serving BI and ML.</p><p class="wk-rol" data-k="wk_jc_rol">My role: Senior Data Engineer, data warehouse owner</p><span class="wk-met" data-k="wk_jc_met">83 issues caught in 5 months</span></button><button class="wk-c" type="button" data-p="gv" aria-pressed="false"><span class="wk-tag ic-wco"><span data-k="wk_gv_tag">Gavi</span></span><span class="wk-per" data-k="wk_gv_per">2023 – 2026</span><h3 data-k="wk_gv_tit">A data platform for global vaccine logistics</h3><p class="wk-des" data-k="wk_gv_des">Supply-chain APIs ingested into Snowflake, modelled with Data Vault 2.0 and dbt and orchestrated with Airflow, so daily reporting is ready by 8:00.</p><p class="wk-rol" data-k="wk_gv_rol">My role: Data Engineer, platform design and migration</p><span class="wk-met" data-k="wk_gv_met">25% faster · reports by 8:00</span></button><button class="wk-c" type="button" data-p="am" aria-pressed="false"><span class="wk-tag ic-wco"><span data-k="wk_am_tag">Amazon</span></span><span class="wk-per" data-k="wk_am_per">2021 – 2023</span><h3 data-k="wk_am_tit">Data at 55 TB a day</h3><p class="wk-des" data-k="wk_am_des">Streaming pipelines that unified HR and Operations data for Southern Europe, balancing volume against compute cost.</p><p class="wk-rol" data-k="wk_am_rol">My role: Data Engineer</p><span class="wk-met" data-k="wk_am_met">28% lower query latency</span></button><button class="wk-c" type="button" data-p="ads" aria-pressed="false"><span class="wk-tag ic-wco"><span data-k="wk_ads_tag">Amazon</span></span><span class="wk-per" data-k="wk_ads_per">2021 – 2023</span><h3 data-k="wk_ads_tit">Predicting staff turnover and absence</h3><p class="wk-des" data-k="wk_ads_des">Risk models that anticipate staff turnover and absenteeism in sort centers, and a geographic triangulation project that optimised transport routes.</p><p class="wk-rol" data-k="wk_ads_rol">My role: Data Scientist</p><span class="wk-met" data-k="wk_ads_met">3.6% better transport routes</span></button><button class="wk-c" type="button" data-p="ed" aria-pressed="false"><span class="wk-tag ic-wpers"><span data-k="wk_ed_tag">Personal · In progress</span></span><span class="wk-per" data-k="wk_ed_per">2026</span><h3 data-k="wk_ed_tit">Energy Desk: a virtual data team</h3><p class="wk-des" data-k="wk_ed_des">Claude agents ingest European energy data, test whether energy prices anticipate inflation and draft a weekly brief that I approve before it ships.</p><p class="wk-rol" data-k="wk_ed_rol">My role: design and build, end to end</p><span class="wk-met" data-k="wk_ed_met">4 agents · 1 human gate</span></button><button class="wk-more" type="button" hidden><span class="wk-ml" data-k="wk_more">More projects</span><span class="wk-ar" aria-hidden="true"></span></button></div>
+<div class="wk-p" id="wkp"><canvas id="wkc" aria-hidden="true"></canvas><span class="av-l">data flock</span><p class="wk-hint" data-k="wk_hint">Select a project to see how it was built</p><button class="wk-x" type="button" aria-label="Close"><span aria-hidden="true">✕</span></button><div class="wk-d" aria-live="polite"></div></div>
+</div>
+</section>
+
+<section id="ideas">
+<h2 data-k="t42">Data principles</h2>
+<div class="ideas"><div class="idea ic-ihist"><span class="sk-ic" aria-hidden="true"></span><h3 data-k="id_t_hist">Every number needs a history</h3><p data-k="id_d_hist">Where it came from, how it was transformed and who owns it. Lineage, contracts and quality checks make a result defensible, not just correct.</p><div class="iviz"><svg class="iv iv-hist" viewBox="0 0 440 72" aria-hidden="true">
+<line class="ln" x1="40" y1="30" x2="400" y2="30"/>
+<g class="n n1"><circle cx="40" cy="30" r="9"/><text x="40" y="56" font-family="JetBrains Mono,monospace" font-size="9">source</text></g>
+<g class="n n2"><circle cx="160" cy="30" r="9"/><text x="160" y="56" font-family="JetBrains Mono,monospace" font-size="9">clean</text></g>
+<g class="n n3"><circle cx="280" cy="30" r="9"/><text x="280" y="56" font-family="JetBrains Mono,monospace" font-size="9">join</text></g>
+<g class="n n4"><rect x="380" y="18" width="40" height="24" rx="6"/><text class="big" x="400" y="34" font-family="JetBrains Mono,monospace" font-size="11">42</text><text x="400" y="56" font-family="JetBrains Mono,monospace" font-size="9">report</text></g>
+<circle class="pulse" cx="400" cy="30" r="4.5"/></svg></div></div><div class="idea ic-itheo"><span class="sk-ic" aria-hidden="true"></span><h3 data-k="id_t_theo">Design for trust, not for luck</h3><p data-k="id_d_theo">I model before I build: data contracts, quality gates and clear SLOs, so problems fail fast at the source instead of surfacing in a dashboard.</p><div class="iviz"><svg class="iv iv-trust" viewBox="0 0 440 72" aria-hidden="true">
+<line class="ln" x1="30" y1="32" x2="390" y2="32"/>
+<g class="n"><rect x="12" y="20" width="26" height="24" rx="5"/><text x="25" y="60" font-family="JetBrains Mono,monospace" font-size="9">source</text></g>
+<g class="gate"><rect x="236" y="10" width="8" height="44" rx="3"/><text x="240" y="66" font-family="JetBrains Mono,monospace" font-size="9">contract</text></g>
+<g class="n"><rect x="392" y="18" width="36" height="28" rx="5"/><path class="bars" d="M400 40v-6M406 40v-11M412 40v-8M418 40v-14"/><text x="410" y="60" font-family="JetBrains Mono,monospace" font-size="9">dashboard</text></g>
+<rect class="pk p1" x="42" y="27" width="10" height="10" rx="2"/><rect class="pk p2" x="42" y="27" width="10" height="10" rx="2"/>
+<rect class="pk bad" x="42" y="27" width="10" height="10" rx="2"/><rect class="pk p3" x="42" y="27" width="10" height="10" rx="2"/>
+<text class="stop" x="240" y="6" font-family="JetBrains Mono,monospace" font-size="9">✕ rejected</text></svg></div></div><div class="idea ic-ippl"><span class="sk-ic" aria-hidden="true"></span><h3 data-k="id_t_ppl">Start with the decision, not the data</h3><p data-k="id_d_ppl">Before choosing a tool or a model, I ask why. Business and technical teams belong in the same conversation, from the first question to the last dashboard.</p><div class="iviz"><svg class="iv iv-dec" viewBox="0 0 440 72" aria-hidden="true">
+<line class="ray r1" x1="66" y1="36" x2="290" y2="28"/><line class="ray r2" x1="66" y1="36" x2="345" y2="52"/><line class="ray r3" x1="66" y1="36" x2="425" y2="44"/><g class="n"><path d="M42 36l18-18 18 18-18 18z" transform="translate(-6 0)"/><text class="big" x="54" y="40" font-family="JetBrains Mono,monospace" font-size="11">?</text><text x="54" y="68" font-family="JetBrains Mono,monospace" font-size="9">decision</text></g>
+<circle class="dt" cx="250" cy="18" r="4"/><circle class="dt sel s1" cx="290" cy="28" r="4"/><circle class="dt" cx="330" cy="16" r="4"/><circle class="dt" cx="370" cy="34" r="4"/><circle class="dt" cx="410" cy="20" r="4"/><circle class="dt" cx="262" cy="50" r="4"/><circle class="dt" cx="300" cy="62" r="4"/><circle class="dt sel s2" cx="345" cy="52" r="4"/><circle class="dt" cx="390" cy="60" r="4"/><circle class="dt sel s3" cx="425" cy="44" r="4"/><circle class="dt" cx="275" cy="36" r="4"/><circle class="dt" cx="318" cy="40" r="4"/><circle class="dt" cx="360" cy="68" r="4"/><circle class="dt" cx="405" cy="8" r="4"/><text class="lab" x="340" y="72" font-family="JetBrains Mono,monospace" font-size="9">only the data it needs</text></svg></div></div><div class="idea ic-iai"><span class="sk-ic" aria-hidden="true"></span><h3 data-k="id_t_ai">Agents propose, people decide</h3><p data-k="id_d_ai">I test AI at its limits and keep it where it measurably helps. Agents prepare evidence and flag issues; people stay accountable, and every output stays traceable.</p><div class="iviz"><svg class="iv iv-ag" viewBox="0 0 440 72" aria-hidden="true">
+<line class="ln" x1="60" y1="32" x2="320" y2="32"/>
+<g class="n"><rect x="22" y="16" width="32" height="32" rx="8"/><path class="spark" d="M38 22l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z"/><text x="38" y="64" font-family="JetBrains Mono,monospace" font-size="9">agent</text></g>
+<g class="n"><circle cx="340" cy="24" r="7"/><path d="M326 46c2-8 8-12 14-12s12 4 14 12"/><text x="340" y="64" font-family="JetBrains Mono,monospace" font-size="9">person</text></g>
+<g class="cd c1"><rect x="62" y="22" width="30" height="20" rx="4"/><path d="M68 29h18M68 35h12"/></g>
+<g class="cd c2"><rect x="62" y="22" width="30" height="20" rx="4"/><path d="M68 29h18M68 35h12"/></g>
+<text class="ok" x="372" y="28" font-family="JetBrains Mono,monospace" font-size="9">✓ approved</text><text class="no" x="372" y="44" font-family="JetBrains Mono,monospace" font-size="9">✕ rejected</text>
+<g class="log"><text x="372" y="62" font-family="JetBrains Mono,monospace" font-size="9">logged ▸</text></g></svg></div></div></div>
+</section>
+
+<section id="edu">
+<h2 data-k="ed_h">Education &amp; certifications</h2>
+<div class="edu"><div class="edu-c ic-cap"><span class="sk-ic" aria-hidden="true"></span><div><p class="edu-w" data-k="edw_ucm">Madrid, 2015 to 2019</p><h3 data-k="edd_ucm">Bachelor’s in Physics</h3><p class="edu-i" data-k="edi_ucm">Complutense University of Madrid</p><p class="edu-x" data-k="edx_ucm">Specialised in theoretical physics and computer architecture, where I learned to model a problem before solving it.</p></div></div><div class="edu-c ic-cap"><span class="sk-ic" aria-hidden="true"></span><div><p class="edu-w" data-k="edw_imf">Madrid, 2020 to 2021</p><h3 data-k="edd_imf">Master’s in Big Data and Business Analysis</h3><p class="edu-i" data-k="edi_imf">IMF Business School</p><p class="edu-x" data-k="edx_imf">Specialised in data science and data architecture, the bridge between my physics background and data engineering.</p></div></div><div class="edu-c ic-cap"><span class="sk-ic" aria-hidden="true"></span><div><p class="edu-w" data-k="edw_eth">Zürich, 2024 to 2025</p><h3 data-k="edd_eth">Specialization Certificate in Data Life Cycle and AI Applications</h3><p class="edu-i" data-k="edi_eth">ETH Zürich</p><p class="edu-x" data-k="edx_eth">Advanced programming in AI and machine learning. Thesis: “New Hamiltonian Monte Carlo Method Applications in Machine Learning Processes”.</p></div></div></div>
+<div class="certs"><div class="edu-c cert ic-badge"><span class="sk-ic" aria-hidden="true"></span><div><p class="edu-w" data-k="ed_c">Certification</p><h3>IBM Gen AI Engineering</h3><p class="edu-i" data-k="edci_ibm">IBM, 2025</p></div></div><div class="edu-c cert ic-badge"><span class="sk-ic" aria-hidden="true"></span><div><p class="edu-w" data-k="ed_c">Certification</p><h3>Claude Certified Architect</h3><p class="edu-i" data-k="edci_cla">Anthropic Academy, 2026</p></div></div></div>
+</section>
+
+<section id="research">
+<h2 data-k="rs_h">Research &amp; articles</h2>
+<div class="edu res1"><div class="edu-c ic-rdoc"><span class="sk-ic" aria-hidden="true"></span><div><p class="edu-w" data-k="rsr_th">Thesis · Pre-doctoral research</p><h3 data-k="rst_th">New Hamiltonian Monte Carlo Method Applications in Machine Learning Processes</h3><p class="edu-i" data-k="rsw_th">ETH Zürich, 2025 · presented at AI Agents: Live-Labs, Geneva</p><p class="edu-x" data-k="rsx_th">Supervised by Prof. Andreas Krause. A critical review of the new generation of Hamiltonian Monte Carlo samplers (2020–2025) and how they power machine learning, from Bayesian neural networks to Gaussian processes, with an original benchmark of seven samplers implemented from scratch.</p><div class="art-viz" aria-hidden="true"><canvas id="hmc"></canvas><span class="av-l">HMC · leapfrog</span><span class="av-c" id="hmcc">samples 0</span></div><a class="edu-btn" id="thesis" href="assets/Pablo_Aguilera_HMC_Thesis.pdf" target="_blank" rel="noopener"><span data-k="rsb_th">Read the thesis</span></a></div></div><div class="edu-c ic-rsat"><span class="sk-ic" aria-hidden="true"></span><div><p class="edu-w" data-k="rsr_wc">Paper · Remote sensing</p><h3 data-k="rst_wc">Detecting Non-Natural Water Closures: A Remote-Sensing Early-Warning Framework</h3><p class="edu-i" data-k="rsw_wc">Independent research, 2026</p><p class="edu-x" data-k="rsx_wc">An early-warning framework that flags deliberate closures of irrigation canals from open satellite data. It fuses channel width, spectral and thermal signals with a weather baseline to tell a tactical closure from a drought, validated on the North Crimean Canal and applied to a 2026 watchlist of five irrigation systems.</p><div class="art-viz" aria-hidden="true"><canvas id="canal"></canvas><span class="av-l">SAT · wetted width</span><span class="av-c av-tr" id="canalc">monitoring</span></div><a class="edu-btn" href="assets/Pablo_Aguilera_Water_Closures_Early_Warning.pdf" target="_blank" rel="noopener"><span data-k="rsb_wc">Read the paper</span></a></div></div><div class="edu-c ic-rlay"><span class="sk-ic" aria-hidden="true"></span><div><p class="edu-w" data-k="rsr_sl">Paper · Semantic layers</p><h3 data-k="rst_sl">The Semantic Layer as a Computation Contract</h3><p class="edu-i" data-k="rsw_sl">Independent research, 2026</p><p class="edu-x" data-k="rsx_sl">Treats the semantic layer as a grain-typed, versioned contract from metric requests to SQL, and introduces Executed Interpretation Entropy to measure how many answers an interface allows. On a warehouse with planted traps, ambiguity fell from 3.56 bits per question on the raw schema to zero, and result fingerprints caught 10 of 11 breaking metric changes, against 2 for shape checks.</p><div class="art-viz" aria-hidden="true"><canvas id="eie"></canvas><span class="av-l">EIE · answers per question</span><span class="av-c av-tr" id="eiec">raw schema</span></div><a class="edu-btn" href="assets/Pablo_Aguilera_Semantic_Layer_Computation_Contract.pdf" target="_blank" rel="noopener"><span data-k="rsb_sl">Read the paper</span></a><a class="edu-btn gh-code" data-gh="semantic" target="_blank" rel="noopener" hidden><span data-k="gh_code">View code</span></a></div></div></div>
+</section>
+
+<section id="talks">
+<h2 data-k="t49">Talks</h2>
+<div class="talks"><div class="talk ic-tsoil"><span class="sk-ic" aria-hidden="true"></span><p class="talk-r" data-k="tkr_ucm">Speaker</p><h3 data-k="tke_ucm">Complutense University of Madrid</h3><p class="talk-w" data-k="tkw_ucm">Madrid, 2023</p><p class="talk-x" data-k="tkx_ucm">How crop yield correlates with meteorological effects and soil quality across the Iberian Peninsula: a data study connecting climate, agriculture and statistics.</p></div><div class="talk ic-tlab"><span class="sk-ic" aria-hidden="true"></span><p class="talk-r" data-k="tkr_ll">Research presentation</p><h3 data-k="tke_ll">AI Agents: Live-Labs</h3><p class="talk-w" data-k="tkw_ll">Geneva, 2025</p><p class="talk-x" data-k="tkx_ll">Presented my pre-doctoral research on AI agents: how they can be designed, tested and measured when they work inside real data systems.</p></div><div class="talk ic-tmic"><span class="sk-ic" aria-hidden="true"></span><p class="talk-r" data-k="tkr_aig">Speaker</p><h3 data-k="tke_aig">AI for Good Global Summit</h3><p class="talk-w" data-k="tkw_aig">Geneva, 2025</p><p class="talk-x" data-k="tkx_aig">Spoke at the AI for Good Global Summit in Geneva, the international platform for using AI to advance global and humanitarian goals.</p></div></div>
+</section>
+<section id="note">
+<div class="nt">
+<div class="nt-l"><p class="nt-k" data-k="nt_k">// your turn</p><h2 data-k="nt_h">Got a data problem worth solving?</h2><p class="nt-lead" data-k="nt_lead">Tell me in a few lines: a pipeline you can’t trust, a number nobody can explain, or an idea for an agent.</p>
+<p class="nt-try" data-k="nt_try">Start from one of these:</p><div class="nt-chips"><button type="button" class="nt-chip" data-k="nt_c1">A pipeline I can’t trust</button><button type="button" class="nt-chip" data-k="nt_c2">A number nobody can explain</button><button type="button" class="nt-chip" data-k="nt_c3">An idea for an AI agent</button></div></div>
+<form class="nt-f" novalidate>
+<label class="nt-lab" for="nt-n" data-k="nt_name">Name or company (optional)</label><input id="nt-n" class="nt-in" type="text" maxlength="80" autocomplete="organization">
+<label class="nt-lab" for="nt-m" data-k="nt_msg">Your idea</label><div class="nt-ta"><textarea id="nt-m" class="nt-in" rows="6" maxlength="800" data-ph="nt_ph" placeholder="Our daily revenue report never matches finance’s numbers, and nobody knows which one is right…"></textarea><span class="nt-cnt" aria-live="polite">0 / 800</span></div>
+<div class="nt-row"><p class="nt-priv" data-k="nt_priv">Sending opens your email app with the message ready. I only use it to reply to you.</p><button class="nt-send" type="submit"><span data-k="nt_send">Send</span><span class="nt-pl" aria-hidden="true"></span></button></div>
+<p class="nt-msg" role="status"></p>
+</form>
+</div>
+</section>
+<footer class="ft"><span>© 2026 Pablo Aguilera · Geneva</span><a href="#top" class="ft-top"><span data-k="ft_top">Back to top</span> ↑</a></footer>
+
+
+
+</main>
+<script>
+const I18N={"en": {"t0": "About", "t1": "Work", "t2": "Principles", "t3": "Talks", "t4": "Contact", "t5": "\u003cstrong>Pablo Aguilera Aguilar\u003c/strong>, Senior Data Engineer in Geneva", "t6": "\u003cspan class=\"l\">From raw data to trusted decisions.\u003c/span> \u003cspan class=\"l\">Engineered by people.\u003c/span> \u003cspan class=\"l\">Accelerated by AI.\u003c/span>", "t7": "6+ years building cloud data platforms on AWS and Azure at Amazon, Gavi and JobCloud. I design the pipelines, models and quality checks, and embed AI agents that monitor and triage them in production. Independently, I research how emerging technologies can be applied to data.", "t10": "Physics\u003cspan>Com­plu­tense, 2015 to 2019\u003c/span>", "t11": "Amazon\u003cspan>Madrid and Munich, 2020 to 2023\u003c/span>", "t12": "Gavi\u003cspan>Geneva, 2023 to 2026\u003c/span>", "t13": "JobCloud\u003cspan>Geneva, 2026 to today\u003c/span>", "t14": "About me", "t15": "\u003cp>I’m from Cádiz, in the south of Spain, and I trained as a physicist in Madrid. What caught my attention was never just the number, but the theory behind it.\u003c/p>\u003cp>What I enjoy most is wrestling with a hard problem until I find the solution, exactly what physics trained me to do, and watching a carefully planned design turn into something real. With AI, I like testing the limits: taking an idea from research, applying it to a real pipeline and seeing how it interacts with everything around it.\u003c/p>", "t16": "Physics, then data", "t17": "Madrid, 2015 to 2021", "t18": "A Bachelor’s in Physics at Com­plu­tense University of Madrid, specialising in theoretical physics and computer architecture. My first job, managing laboratory data, showed me that a result is only as valuable as knowing where it came from, how it was processed and where it is stored, the side most people overlook. That curiosity led me to a Master’s in Big Data and Business Analysis at IMF Business School.", "t19": "Learning scale at Amazon", "t20": "Madrid and Munich, 2020 to 2023", "t21": "I started as a Junior Data Engineer, migrating 40+ operational databases to S3 and Redshift. In Munich I moved to Data Engineer and Data Scientist, designing pipelines at 55 TB a day, building predictive risk models and working on early AWS Bedrock agent prototypes. There I learned the business values I still apply every day:", "t22": "Data with global impact at Gavi", "t23": "Geneva, 2023 to 2026", "t24": "I led the migration of core logistics pipelines to Azure Synapse and Microsoft Fabric, designed the warehouse with Data Vault 2.0 and dbt, and built a real-time vaccine tracking application. Working with country managers and logistics teams, I learned the business side of data and how to join it with the technical framework I had built at Amazon. In parallel I completed a specialization in Data Life Cycle and AI Applications at ETH Zürich.", "t25": "Reliable platforms and AI agents at JobCloud", "t26": "Geneva, 2026 to today", "t27": "I own the data warehouse, lead the integration of 10+ new sources and add the checks, lineage and agent-based monitoring that let BI and ML teams trust their data. JobCloud is where I’m learning to bring new technologies, like AI agents, directly into production pipelines.", "t28": "Senior Data Engineer, Geneva, Switzerland\u003cbr>EU citizen, Swiss Permit B", "t29": "LinkedIn profile", "t30": "Open my CV (PDF)", "t31": "Selected work", "t32": "Tracking vaccine shipments in real time", "t33": "Gavi, the Vaccine Alliance. Python", "t34": "Vaccines travelling by sea needed to be visible on the way. I built an application that tracks shipments by vessel and worked with Country Managers to set up distribution hubs.", "t35": "Contributed to a \u003cspan class=\"num\" data-to=\"5\">5\u003c/span>% reduction in transit losses (2024 to 2025).", "t36": "Pipelines that report their own problems", "t37": "BI and ML teams need to hear about bad data early. I added automated checks, logging and lineage to production pipelines, and prototyped single-agent and multi-agent designs that use them to triage failures.", "t38": "\u003cspan class=\"num\" data-to=\"83\">83\u003c/span> issues caught in the first 5 months. \u003cspan class=\"num\" data-to=\"17\">17\u003c/span>% fewer failed daily runs with a new orchestration layer.", "t39": "Data at \u003cspan class=\"num\" data-to=\"55\">55\u003c/span> TB a day", "t40": "HR and Operations data for Southern Europe lived apart, with different contract types by region. I designed production pipelines that unified and standardised it, balancing volume against compute cost.", "t41": "\u003cspan class=\"num\" data-to=\"28\">28\u003c/span>% lower query latency after remodelling Redshift into star schemas.", "t42": "Data principles", "t43": "Trust comes before volume", "t44": "A pipeline is finished when it can show that its output is right.", "t45": "Failures should be loud and traceable", "t46": "Checks and lineage turn “the dashboard looks odd” into a specific place to fix.", "t47": "Agents have to earn their place", "t48": "Start with the simplest design, and add more agents only when one is not enough.", "t49": "Talks", "t50": "AI for Good Global Summit, Geneva, 2025", "t51": "Speaker", "t52": "AI Agents: Live-Labs, Geneva, 2025", "t53": "Pre-doctoral research on AI agents", "t54": "Com­plu­tense University of Madrid, 2023", "t55": "Crop yield, weather and soil quality in the Iberian Peninsula", "t56": "ETH Zürich, 2024 to 2025", "t57": "Specialization Certificate in Data Life Cycle and AI Applications", "t58": "Certifications", "t59": "Let’s talk about your data", "t60": "Spanish (native), English (full professional), French (B2), German (A2).", "cta": "\u003ca href=\"#work\">See my work\u003c/a> or \u003ca href=\"mailto:pa.aguilera96@gmail.com\">email me\u003c/a>", "v1": "Innovation, integration and implementation", "v2": "Solution oriented", "v3": "Customer obsession", "v4": "Manager and doer", "tl": "Career path", "c1": "Senior Data Engineer", "c2": "Geneva, Switzerland", "c3": "EU citizen, Swiss Permit B", "c4": "Spanish, English, French and German", "c5": "Email", "c6": "Phone", "sk": "Competencies", "skn": "Skills", "skl": "Hover or tap a group to see the full toolkit.", "skc": "tools", "sktde": "Data Engineering", "skdde": "Batch and streaming pipelines, from raw sources to modelled warehouses.", "sksde0": "Languages", "sksde1": "Processing & orchestration", "sksde2": "Modelling & integration", "sktcl": "Cloud & Platforms", "skdcl": "Production platforms on AWS and Azure, provisioned and deployed as code.", "skscl0": "AWS", "skscl1": "Azure", "skscl2": "Warehouses", "skscl3": "DevOps", "sktdq": "Data Quality & Observability", "skddq": "Data you can trace and trust before it reaches a dashboard.", "sksdq0": "Practices", "sktds": "Data Science & Analytics", "skdds": "From questions to models and dashboards that people actually use.", "sksds0": "Analytics & BI", "sksds1": "Machine learning", "sksds2": "Statistics & research", "sktai": "AI & Agents", "skdai": "Agents and models that work inside the pipeline, not around it.", "sksai0": "Agents", "id_t_hist": "Every number needs a history", "id_d_hist": "Where it came from, how it was transformed and who owns it. Lineage, contracts and quality checks make a result defensible, not just correct.", "id_t_theo": "Design for trust, not for luck", "id_d_theo": "I model before I build: data contracts, quality gates and clear SLOs, so problems fail fast at the source instead of surfacing in a dashboard.", "id_t_ppl": "Start with the decision, not the data", "id_d_ppl": "Before choosing a tool or a model, I ask why. Business and technical teams belong in the same conversation, from the first question to the last dashboard.", "id_t_ai": "Agents propose, people decide", "id_d_ai": "I test AI at its limits and keep it where it measurably helps. Agents prepare evidence and flag issues; people stay accountable, and every output stays traceable.", "ed_h": "Education & certifications", "ed_n": "Education", "ed_c": "Certification", "edw_eth": "Zürich, 2024 to 2025", "edd_eth": "Specialization Certificate in Data Life Cycle and AI Applications", "edi_eth": "ETH Zürich", "edx_eth": "Advanced programming in AI and machine learning. Thesis: “New Hamiltonian Monte Carlo Method Applications in Machine Learning Processes”.", "edw_imf": "Madrid, 2020 to 2021", "edd_imf": "Master’s in Big Data and Business Analysis", "edi_imf": "IMF Business School", "edx_imf": "Specialised in data science and data architecture, the bridge between my physics background and data engineering.", "edw_ucm": "Madrid, 2015 to 2019", "edd_ucm": "Bachelor’s in Physics", "edi_ucm": "Complutense University of Madrid", "edx_ucm": "Specialised in theoretical physics and computer architecture, where I learned to model a problem before solving it.", "edci_cla": "Anthropic Academy, 2026", "edci_ibm": "IBM, 2025", "ed_th": "Read the thesis", "tkr_ucm": "Speaker", "tke_ucm": "Complutense University of Madrid", "tkw_ucm": "Madrid, 2023", "tkx_ucm": "How crop yield correlates with meteorological effects and soil quality across the Iberian Peninsula: a data study connecting climate, agriculture and statistics.", "tkr_ll": "Research presentation", "tke_ll": "AI Agents: Live-Labs", "tkw_ll": "Geneva, 2025", "tkx_ll": "Presented my pre-doctoral research on AI agents: how they can be designed, tested and measured when they work inside real data systems.", "tkr_aig": "Speaker", "tke_aig": "AI for Good Global Summit", "tkw_aig": "Geneva, 2025", "tkx_aig": "Spoke at the AI for Good Global Summit in Geneva, the international platform for using AI to advance global and humanitarian goals.", "rs_n": "Research", "rs_h": "Research &amp; articles", "rsr_th": "Thesis · Pre-doctoral research", "rst_th": "New Hamiltonian Monte Carlo Method Applications in Machine Learning Processes", "rsw_th": "ETH Zürich, 2025 · presented at AI Agents: Live-Labs, Geneva", "rsx_th": "Supervised by Prof. Andreas Krause. A critical review of the new generation of Hamiltonian Monte Carlo samplers (2020–2025) and how they power machine learning, from Bayesian neural networks to Gaussian processes, with an original benchmark of seven samplers implemented from scratch.", "rsb_th": "Read the thesis", "rsr_wc": "Paper · Remote sensing", "rst_wc": "Detecting Non-Natural Water Closures: A Remote-Sensing Early-Warning Framework", "rsw_wc": "Independent research, 2026", "rsx_wc": "An early-warning framework that flags deliberate closures of irrigation canals from open satellite data. It fuses channel width, spectral and thermal signals with a weather baseline to tell a tactical closure from a drought, validated on the North Crimean Canal and applied to a 2026 watchlist of five irrigation systems.", "rsb_wc": "Read the paper", "wk_ed_tag": "Personal · In progress", "wk_ed_per": "2026", "wk_ed_tit": "Energy Desk: a virtual data team", "wk_ed_des": "Claude agents ingest European energy data, test whether energy prices anticipate inflation and draft a weekly brief that I approve before it ships.", "wk_ed_rol": "My role: design and build, end to end", "wk_ed_met": "4 agents · 1 human gate", "wk_jc_tag": "JobCloud", "wk_jc_per": "2026 – now", "wk_jc_tit": "Pipelines that report their own problems", "wk_jc_des": "Automated checks, logging and lineage on production pipelines, watched by AI agents that triage failures, across a warehouse and a Databricks data lake serving BI and ML.", "wk_jc_rol": "My role: Senior Data Engineer, data warehouse owner", "wk_jc_met": "83 issues caught in 5 months", "wk_gv_tag": "Gavi", "wk_gv_per": "2023 – 2026", "wk_gv_tit": "A data platform for global vaccine logistics", "wk_gv_des": "Supply-chain APIs ingested into Snowflake, modelled with Data Vault 2.0 and dbt and orchestrated with Airflow, so daily reporting is ready by 8:00.", "wk_gv_rol": "My role: Data Engineer, platform design and migration", "wk_gv_met": "25% faster · reports by 8:00", "wk_am_tag": "Amazon", "wk_am_per": "2021 – 2023", "wk_am_tit": "Data at 55 TB a day", "wk_am_des": "Streaming pipelines that unified HR and Operations data for Southern Europe, balancing volume against compute cost.", "wk_am_rol": "My role: Data Engineer", "wk_am_met": "28% lower query latency", "wk_hint": "Select a project to see how it was built", "wk_close": "Close", "wk_more": "More projects", "wk_back": "Back", "nt_k": "// your turn", "nt_h": "Got a data problem worth solving?", "nt_lead": "Tell me in a few lines: a pipeline you can’t trust, a number nobody can explain, or an idea for an agent.", "nt_try": "Start from one of these:", "nt_c1": "A pipeline I can’t trust", "nt_c2": "A number nobody can explain", "nt_c3": "An idea for an AI agent", "nt_priv": "Sending opens your email app with the message ready. I only use it to reply to you.", "nt_name": "Name or company (optional)", "nt_msg": "Your idea", "nt_ph": "Our daily revenue report never matches finance’s numbers, and nobody knows which one is right…", "nt_send": "Send", "nt_empty": "Write a few words first.", "nt_ok": "Your email app should open now. Thank you!", "nt_subj": "Portfolio idea", "ft_top": "Back to top", "rsr_sl": "Paper · Semantic layers", "rst_sl": "The Semantic Layer as a Computation Contract", "rsw_sl": "Independent research, 2026", "rsx_sl": "Treats the semantic layer as a grain-typed, versioned contract from metric requests to SQL, and introduces Executed Interpretation Entropy to measure how many answers an interface allows. On a warehouse with planted traps, ambiguity fell from 3.56 bits per question on the raw schema to zero, and result fingerprints caught 10 of 11 breaking metric changes, against 2 for shape checks.", "rsb_sl": "Read the paper", "wk_ads_tag": "Amazon", "wk_ads_per": "2021 – 2023", "wk_ads_tit": "Predicting staff turnover and absence", "wk_ads_des": "Risk models that anticipate staff turnover and absenteeism in sort centers, and a geographic triangulation project that optimised transport routes.", "wk_ads_rol": "My role: Data Scientist", "wk_ads_met": "3.6% better transport routes", "gh_soon": "Coming soon", "gh_code": "View code", "wk_priv": "Company project · the code is not public", "wk_code": "View code on GitHub"}, "es": {"t0": "Sobre mí", "t1": "Proyectos", "t2": "Principios", "t3": "Ponencias", "t4": "Contacto", "t5": "\u003cstrong>Pablo Aguilera Aguilar\u003c/strong>, Senior Data Engineer en Ginebra", "t6": "\u003cspan class=\"l\">De datos en bruto a decisiones fiables.\u003c/span> \u003cspan class=\"l\">Construido por personas.\u003c/span> \u003cspan class=\"l\">Acelerado por IA.\u003c/span>", "t7": "Más de 6 años construyendo plataformas de datos en la nube con AWS y Azure en Amazon, Gavi y JobCloud. Diseño los pipelines, los modelos y los controles de calidad, e integro agentes de IA que los monitorizan y clasifican sus fallos en producción. Por mi cuenta, investigo cómo aplicar las nuevas tecnologías al mundo de los datos.", "t10": "Física\u003cspan>Com­plu­tense, 2015 a 2019\u003c/span>", "t11": "Amazon\u003cspan>Madrid y Múnich, 2020 a 2023\u003c/span>", "t12": "Gavi\u003cspan>Ginebra, 2023 a 2026\u003c/span>", "t13": "JobCloud\u003cspan>Ginebra, 2026 a hoy\u003c/span>", "t14": "Sobre mí", "t15": "\u003cp>Soy de Cádiz, en el sur de España, y me formé como físico en Madrid. Lo que me atrajo nunca fue solo el número, sino la teoría que hay detrás.\u003c/p>\u003cp>Lo que más disfruto es pelearme con un problema difícil hasta dar con la solución, justo lo que me enseñó la Física, y ver cómo un diseño bien planificado se convierte en algo real. Con la IA, me gusta explorar sus límites: llevar una idea de la investigación a una pipeline real y ver cómo se relaciona con todo lo demás.\u003c/p>", "t16": "Primero física, después datos", "t17": "Madrid, 2015 a 2021", "t18": "Grado en Física en la Universidad Com­plu­tense de Madrid, con especialización en física teórica y arquitectura de computadores. Mi primer trabajo, como gestor de datos de laboratorio, me enseñó que un resultado vale tanto como saber de dónde viene, cómo se ha tratado y dónde se guarda, la parte que casi todo el mundo pasa por alto. Esa curiosidad me llevó al máster en Big Data y Business Analysis en IMF Business School.", "t19": "Aprendiendo a escala en Amazon", "t20": "Madrid y Múnich, 2020 a 2023", "t21": "Empecé como Junior Data Engineer, migrando más de 40 bases de datos operativas a S3 y Redshift. En Múnich pasé a Data Engineer y Data Scientist: diseñé pipelines de 55 TB diarios, construí modelos predictivos de riesgo y trabajé en los primeros prototipos de agentes con AWS Bedrock. Allí aprendí los valores de negocio que sigo aplicando cada día:", "t22": "Datos con impacto global en Gavi", "t23": "Ginebra, 2023 a 2026", "t24": "Lideré la migración de los pipelines logísticos principales a Azure Synapse y Microsoft Fabric, diseñé el data warehouse con Data Vault 2.0 y dbt, y desarrollé una aplicación de seguimiento de vacunas en tiempo real. Trabajando con country managers y equipos de logística, aprendí el lado de negocio de los datos y a unirlo con el marco técnico que había construido en Amazon. En paralelo, completé una especialización en Data Life Cycle and AI Applications en ETH Zürich.", "t25": "Plataformas fiables y agentes de IA en JobCloud", "t26": "Ginebra, 2026 a hoy", "t27": "Soy responsable del data warehouse, lidero la integración de más de 10 fuentes nuevas y añado los controles, el lineage y la monitorización con agentes que permiten a los equipos de BI y ML confiar en sus datos. En JobCloud estoy aprendiendo a integrar nuevas tecnologías, como los agentes de IA, directamente en pipelines de producción.", "t28": "Senior Data Engineer, Ginebra, Suiza\u003cbr>Ciudadano de la UE, permiso B suizo", "t29": "Perfil de LinkedIn", "t30": "Abrir mi CV (PDF)", "t31": "Proyectos destacados", "t32": "Seguimiento de envíos de vacunas en tiempo real", "t33": "Gavi, the Vaccine Alliance. Python", "t34": "Las vacunas que viajaban por mar necesitaban ser visibles durante el trayecto. Desarrollé una aplicación que sigue los envíos por buque y trabajé con los Country Managers para crear centros de distribución.", "t35": "Contribuyó a reducir un \u003cspan class=\"num\" data-to=\"5\">5\u003c/span>&nbsp;% las pérdidas en tránsito (2024 a 2025).", "t36": "Pipelines que avisan de sus propios problemas", "t37": "Los equipos de BI y ML necesitan enterarse pronto de los datos erróneos. Añadí controles automáticos, logging y lineage a los pipelines de producción, y prototipé diseños de uno y varios agentes que los usan para clasificar los fallos.", "t38": "\u003cspan class=\"num\" data-to=\"83\">83\u003c/span> incidencias detectadas en los primeros 5 meses. Un \u003cspan class=\"num\" data-to=\"17\">17\u003c/span>&nbsp;% menos de ejecuciones diarias fallidas con una nueva capa de orquestación.", "t39": "Datos a \u003cspan class=\"num\" data-to=\"55\">55\u003c/span> TB diarios", "t40": "Los datos de RR. HH. y Operaciones del sur de Europa estaban separados, con tipos de contrato distintos por región. Diseñé pipelines de producción que los unificaron y estandarizaron, equilibrando volumen y coste de cómputo.", "t41": "Un \u003cspan class=\"num\" data-to=\"28\">28\u003c/span>&nbsp;% menos de latencia en las consultas tras remodelar Redshift en esquemas en estrella.", "t42": "Mis principios con los datos", "t43": "La confianza va antes que el volumen", "t44": "Un pipeline está terminado cuando puede demostrar que su resultado es correcto.", "t45": "Los fallos deben notarse y poder rastrearse", "t46": "Los controles y el lineage convierten «el dashboard se ve raro» en un punto concreto que arreglar.", "t47": "Los agentes tienen que ganarse su sitio", "t48": "Empieza por el diseño más simple y añade más agentes solo cuando uno no basta.", "t49": "Ponencias", "t50": "AI for Good Global Summit, Ginebra, 2025", "t51": "Ponente", "t52": "AI Agents: Live-Labs, Ginebra, 2025", "t53": "Investigación predoctoral sobre agentes de IA", "t54": "Universidad Com­plu­tense de Madrid, 2023", "t55": "Rendimiento de cultivos, clima y calidad del suelo en la península ibérica", "t56": "ETH Zürich, 2024 a 2025", "t57": "Certificado de especialización en Data Life Cycle and AI Applications", "t58": "Certificaciones", "t59": "Hablemos de tus datos", "t60": "Español (nativo), inglés (nivel profesional completo), francés (B2), alemán (A2).", "cta": "\u003ca href=\"#work\">Ver mis proyectos\u003c/a> o \u003ca href=\"mailto:pa.aguilera96@gmail.com\">escríbeme\u003c/a>", "v1": "Innovación, integración e implementación", "v2": "Orientado a soluciones", "v3": "Obsesión por el cliente", "v4": "Manager y doer", "tl": "Trayectoria", "c1": "Senior Data Engineer", "c2": "Ginebra, Suiza", "c3": "Ciudadano de la UE, permiso B suizo", "c4": "Español, inglés, francés y alemán", "c5": "Email", "c6": "Teléfono", "sk": "Competencias", "skn": "Competencias", "skl": "Pasa el ratón o pulsa un grupo para ver todas las herramientas.", "skc": "herramientas", "sktde": "Ingeniería de datos", "skdde": "Pipelines batch y streaming, desde las fuentes en bruto hasta warehouses modelados.", "sksde0": "Lenguajes", "sksde1": "Procesamiento y orquestación", "sksde2": "Modelado e integración", "sktcl": "Cloud y plataformas", "skdcl": "Plataformas en producción sobre AWS y Azure, desplegadas como código.", "skscl0": "AWS", "skscl1": "Azure", "skscl2": "Warehouses", "skscl3": "DevOps", "sktdq": "Calidad y observabilidad", "skddq": "Datos que puedes rastrear y en los que puedes confiar antes de llegar a un dashboard.", "sksdq0": "Prácticas", "sktds": "Ciencia y análisis de datos", "skdds": "De las preguntas a modelos y dashboards que la gente usa de verdad.", "sksds0": "Análisis y BI", "sksds1": "Machine learning", "sksds2": "Estadística e investigación", "sktai": "IA y agentes", "skdai": "Agentes y modelos que trabajan dentro de la pipeline, no a su alrededor.", "sksai0": "Agentes", "id_t_hist": "Todo número necesita una historia", "id_d_hist": "De dónde viene, cómo se ha transformado y quién es su responsable. El lineage, los contratos y los controles de calidad hacen que un resultado sea defendible, no solo correcto.", "id_t_theo": "Diseñar para la confianza, no para la suerte", "id_d_theo": "Modelo antes de construir: contratos de datos, quality gates y SLOs claros, para que los problemas fallen pronto en el origen y no aparezcan en un dashboard.", "id_t_ppl": "Empezar por la decisión, no por los datos", "id_d_ppl": "Antes de elegir una herramienta o un modelo, pregunto por qué. Negocio y equipos técnicos deben estar en la misma conversación, de la primera pregunta al último dashboard.", "id_t_ai": "Los agentes proponen, las personas deciden", "id_d_ai": "Pruebo la IA en sus límites y la mantengo donde ayuda de forma medible. Los agentes preparan evidencias y señalan problemas; las personas siguen siendo responsables y todo queda trazable.", "ed_h": "Formación y certificaciones", "ed_n": "Formación", "ed_c": "Certificación", "edw_eth": "Zúrich, 2024 a 2025", "edd_eth": "Certificado de especialización en Data Life Cycle and AI Applications", "edi_eth": "ETH Zürich", "edx_eth": "Programación avanzada en IA y machine learning. Tesis: «New Hamiltonian Monte Carlo Method Applications in Machine Learning Processes».", "edw_imf": "Madrid, 2020 a 2021", "edd_imf": "Máster en Big Data y Business Analysis", "edi_imf": "IMF Business School", "edx_imf": "Especialización en ciencia de datos y arquitectura de datos, el puente entre mi formación en física y la ingeniería de datos.", "edw_ucm": "Madrid, 2015 a 2019", "edd_ucm": "Grado en Física", "edi_ucm": "Universidad Complutense de Madrid", "edx_ucm": "Especialización en física teórica y arquitectura de computadores, donde aprendí a modelar un problema antes de resolverlo.", "edci_cla": "Anthropic Academy, 2026", "edci_ibm": "IBM, 2025", "ed_th": "Leer la tesis", "tkr_ucm": "Ponente", "tke_ucm": "Universidad Complutense de Madrid", "tkw_ucm": "Madrid, 2023", "tkx_ucm": "Cómo se relaciona el rendimiento de los cultivos con los efectos meteorológicos y la calidad del suelo en la península ibérica: un estudio de datos que une clima, agricultura y estadística.", "tkr_ll": "Presentación de investigación", "tke_ll": "AI Agents: Live-Labs", "tkw_ll": "Ginebra, 2025", "tkx_ll": "Presenté mi investigación predoctoral sobre agentes de IA: cómo diseñarlos, probarlos y medirlos cuando trabajan dentro de sistemas de datos reales.", "tkr_aig": "Ponente", "tke_aig": "AI for Good Global Summit", "tkw_aig": "Ginebra, 2025", "tkx_aig": "Ponente en el AI for Good Global Summit de Ginebra, la plataforma internacional para usar la IA al servicio de objetivos globales y humanitarios.", "rs_n": "Investigación", "rs_h": "Investigación y artículos", "rsr_th": "Tesis · Investigación predoctoral", "rst_th": "New Hamiltonian Monte Carlo Method Applications in Machine Learning Processes", "rsw_th": "ETH Zürich, 2025 · presentada en AI Agents: Live-Labs, Ginebra", "rsx_th": "Dirigida por el Prof. Andreas Krause. Una revisión crítica de la nueva generación de samplers Hamiltonian Monte Carlo (2020–2025) y de su papel en el machine learning, de las redes neuronales bayesianas a los procesos gaussianos, con un benchmark original de siete samplers implementados desde cero.", "rsb_th": "Leer la tesis", "rsr_wc": "Artículo · Teledetección", "rst_wc": "Detecting Non-Natural Water Closures: A Remote-Sensing Early-Warning Framework", "rsw_wc": "Investigación independiente, 2026", "rsx_wc": "Un sistema de alerta temprana que detecta cierres deliberados de canales de riego con datos de satélite abiertos. Combina el ancho del canal, señales espectrales y térmicas y una línea base meteorológica para distinguir un cierre táctico de una sequía. Validado en el Canal de Crimea del Norte y aplicado a cinco sistemas de riego en vigilancia en 2026.", "rsb_wc": "Leer el artículo", "wk_ed_tag": "Personal · En curso", "wk_ed_per": "2026", "wk_ed_tit": "Energy Desk: un equipo de datos virtual", "wk_ed_des": "Agentes de Claude ingieren datos de energía europeos, ponen a prueba si los precios de la energía anticipan la inflación y redactan un informe semanal que yo apruebo antes de publicarlo.", "wk_ed_rol": "Mi papel: diseño y construcción, de principio a fin", "wk_ed_met": "4 agentes · 1 control humano", "wk_jc_tag": "JobCloud", "wk_jc_per": "2026 – hoy", "wk_jc_tit": "Pipelines que avisan de sus propios problemas", "wk_jc_des": "Validaciones automáticas, logs y linaje en los pipelines de producción, vigilados por agentes de IA que clasifican los fallos, sobre un warehouse y un data lake en Databricks al servicio de BI y ML.", "wk_jc_rol": "Mi papel: Senior Data Engineer, responsable del data warehouse", "wk_jc_met": "83 incidencias detectadas en 5 meses", "wk_gv_tag": "Gavi", "wk_gv_per": "2023 – 2026", "wk_gv_tit": "Una plataforma de datos para la logística global de vacunas", "wk_gv_des": "APIs de la cadena de suministro ingeridas en Snowflake, modeladas con Data Vault 2.0 y dbt y orquestadas con Airflow, para que los informes diarios estén listos a las 8:00.", "wk_gv_rol": "Mi papel: Data Engineer, diseño y migración de la plataforma", "wk_gv_met": "25% más rápido · informes a las 8:00", "wk_am_tag": "Amazon", "wk_am_per": "2021 – 2023", "wk_am_tit": "Datos a 55 TB al día", "wk_am_des": "Pipelines en streaming que unificaron los datos de RR. HH. y Operaciones del sur de Europa, equilibrando volumen y coste de cómputo.", "wk_am_rol": "Mi papel: Data Engineer", "wk_am_met": "28% menos latencia en consultas", "wk_hint": "Elige un proyecto para ver cómo se construyó", "wk_close": "Cerrar", "wk_more": "Más proyectos", "wk_back": "Volver", "nt_k": "// tu turno", "nt_h": "¿Tienes un problema de datos que merezca la pena resolver?", "nt_lead": "Cuéntamelo en unas líneas: un pipeline del que no te fías, una cifra que nadie sabe explicar o una idea para un agente.", "nt_try": "Empieza por una de estas:", "nt_c1": "Un pipeline del que no me fío", "nt_c2": "Una cifra que nadie sabe explicar", "nt_c3": "Una idea para un agente de IA", "nt_priv": "Al enviar se abre tu correo con el mensaje listo. Solo lo uso para responderte.", "nt_name": "Nombre o empresa (opcional)", "nt_msg": "Tu idea", "nt_ph": "Nuestro informe diario de ingresos nunca cuadra con el de finanzas y nadie sabe cuál es el bueno…", "nt_send": "Enviar", "nt_empty": "Escribe unas palabras primero.", "nt_ok": "Ahora debería abrirse tu correo. ¡Gracias!", "nt_subj": "Idea desde el portfolio", "ft_top": "Volver arriba", "rsr_sl": "Artículo · Capas semánticas", "rst_sl": "The Semantic Layer as a Computation Contract", "rsw_sl": "Investigación independiente, 2026", "rsx_sl": "Plantea la capa semántica como un contrato versionado y tipado por granularidad entre las peticiones de métricas y el SQL, e introduce la Executed Interpretation Entropy para medir cuántas respuestas admite una interfaz. En un warehouse con trampas plantadas, la ambigüedad bajó de 3,56 bits por pregunta en el esquema en bruto a cero, y las huellas de resultados detectaron 10 de 11 cambios de métrica rupturistas, frente a 2 de los controles de forma.", "rsb_sl": "Leer el artículo", "wk_ads_tag": "Amazon", "wk_ads_per": "2021 – 2023", "wk_ads_tit": "Anticipar la rotación y el absentismo", "wk_ads_des": "Modelos de riesgo que anticipan la rotación y el absentismo del personal en los sort centers, y un proyecto de triangulación geográfica que optimizó las rutas de transporte.", "wk_ads_rol": "Mi papel: Data Scientist", "wk_ads_met": "Rutas un 3,6% mejores", "gh_soon": "Próximamente", "gh_code": "Ver el código", "wk_priv": "Proyecto de empresa · el código no es público", "wk_code": "Ver el código en GitHub"}, "fr": {"t0": "À propos", "t1": "Projets", "t2": "Principes", "t3": "Conférences", "t4": "Contact", "t5": "\u003cstrong>Pablo Aguilera Aguilar\u003c/strong>, Senior Data Engineer à Genève", "t6": "\u003cspan class=\"l\">Des données brutes aux décisions fiables.\u003c/span> \u003cspan class=\"l\">Conçu par des humains.\u003c/span> \u003cspan class=\"l\">Accéléré par l’IA.\u003c/span>", "t7": "Plus de 6 ans à construire des plateformes de données cloud sur AWS et Azure chez Amazon, Gavi et JobCloud. Je conçois les pipelines, les modèles et les contrôles qualité, et j’intègre des agents IA qui les surveillent et trient les incidents en production. En parallèle, je mène des recherches indépendantes sur l’application des nouvelles technologies aux données.", "t10": "Physique\u003cspan>Com­plu­tense, 2015 à 2019\u003c/span>", "t11": "Amazon\u003cspan>Madrid et Munich, 2020 à 2023\u003c/span>", "t12": "Gavi\u003cspan>Genève, 2023 à 2026\u003c/span>", "t13": "JobCloud\u003cspan>Genève, depuis 2026\u003c/span>", "t14": "À propos de moi", "t15": "\u003cp>Je viens de Cadix, dans le sud de l’Espagne, et j’ai été formé comme physicien à Madrid. Ce qui m’a toujours attiré, ce n’est pas seulement le chiffre, mais la théorie qui se cache derrière.\u003c/p>\u003cp>Ce que je préfère, c’est m’attaquer à un problème difficile jusqu’à trouver la solution, exactement ce que la physique m’a appris, et voir une conception soigneusement planifiée devenir réelle. Avec l’IA, j’aime explorer les limites : appliquer une idée issue de la recherche à un vrai pipeline et observer comment elle interagit avec tout le reste.\u003c/p>", "t16": "D’abord la physique, puis les données", "t17": "Madrid, 2015 à 2021", "t18": "Licence de physique à l’Université Com­plu­tense de Madrid, avec une spécialisation en physique théorique et en architecture des ordinateurs. Mon premier poste, gestionnaire de données de laboratoire, m’a montré qu’un résultat ne vaut que ce que l’on sait de son origine, de son traitement et de son stockage, la partie que presque tout le monde néglige. Cette curiosité m’a mené à un master en Big Data et Business Analysis à l’IMF Business School.", "t19": "Apprendre l’échelle chez Amazon", "t20": "Madrid et Munich, 2020 à 2023", "t21": "J’ai commencé comme Junior Data Engineer, en migrant plus de 40 bases de données opérationnelles vers S3 et Redshift. À Munich, je suis devenu Data Engineer et Data Scientist : pipelines de 55 To par jour, modèles prédictifs de risque et premiers prototypes d’agents avec AWS Bedrock. J’y ai appris les valeurs business que j’applique encore chaque jour :", "t22": "Des données à impact mondial chez Gavi", "t23": "Genève, 2023 à 2026", "t24": "J’ai dirigé la migration des principaux pipelines logistiques vers Azure Synapse et Microsoft Fabric, conçu le data warehouse avec Data Vault 2.0 et dbt, et développé une application de suivi des vaccins en temps réel. En travaillant avec les country managers et les équipes logistiques, j’ai appris le côté business des données et à le relier au cadre technique construit chez Amazon. En parallèle, j’ai obtenu une spécialisation en Data Life Cycle and AI Applications à l’ETH Zürich.", "t25": "Plateformes fiables et agents IA chez JobCloud", "t26": "Genève, depuis 2026", "t27": "Je suis responsable du data warehouse, je pilote l’intégration de plus de 10 nouvelles sources et j’ajoute les contrôles, le lineage et la supervision par agents qui permettent aux équipes BI et ML de faire confiance à leurs données. Chez JobCloud, j’apprends à intégrer de nouvelles technologies, comme les agents IA, directement dans les pipelines de production.", "t28": "Senior Data Engineer, Genève, Suisse\u003cbr>Citoyen de l’UE, permis B suisse", "t29": "Profil LinkedIn", "t30": "Ouvrir mon CV (PDF)", "t31": "Projets choisis", "t32": "Suivi des envois de vaccins en temps réel", "t33": "Gavi, l’Alliance du Vaccin. Python", "t34": "Les vaccins transportés par mer devaient rester visibles pendant le trajet. J’ai développé une application qui suit les envois par navire et travaillé avec les Country Managers pour mettre en place des centres de distribution.", "t35": "A contribué à réduire de \u003cspan class=\"num\" data-to=\"5\">5\u003c/span>&nbsp;% les pertes en transit (2024 à 2025).", "t36": "Des pipelines qui signalent leurs propres problèmes", "t37": "Les équipes BI et ML doivent être alertées tôt en cas de données erronées. J’ai ajouté des contrôles automatiques, du logging et du lineage aux pipelines de production, et prototypé des architectures mono-agent et multi-agents qui s’en servent pour trier les incidents.", "t38": "\u003cspan class=\"num\" data-to=\"83\">83\u003c/span> incidents détectés au cours des 5 premiers mois. \u003cspan class=\"num\" data-to=\"17\">17\u003c/span>&nbsp;% d’exécutions quotidiennes en échec en moins grâce à une nouvelle couche d’orchestration.", "t39": "Des données à \u003cspan class=\"num\" data-to=\"55\">55\u003c/span> To par jour", "t40": "Les données RH et Opérations d’Europe du Sud étaient séparées, avec des types de contrat différents selon les régions. J’ai conçu des pipelines de production qui les ont unifiées et standardisées, en équilibrant volume et coût de calcul.", "t41": "\u003cspan class=\"num\" data-to=\"28\">28\u003c/span>&nbsp;% de latence en moins sur les requêtes après la refonte de Redshift en schémas en étoile.", "t42": "Mes principes autour des données", "t43": "La confiance avant le volume", "t44": "Un pipeline est terminé quand il peut prouver que son résultat est juste.", "t45": "Les erreurs doivent se voir et se tracer", "t46": "Les contrôles et le lineage transforment « le dashboard a l’air bizarre » en un endroit précis à corriger.", "t47": "Les agents doivent mériter leur place", "t48": "Commencer par l’architecture la plus simple, et n’ajouter des agents que lorsqu’un seul ne suffit pas.", "t49": "Conférences", "t50": "AI for Good Global Summit, Genève, 2025", "t51": "Intervenant", "t52": "AI Agents: Live-Labs, Genève, 2025", "t53": "Recherche prédoctorale sur les agents IA", "t54": "Université Com­plu­tense de Madrid, 2023", "t55": "Rendement des cultures, météo et qualité des sols dans la péninsule Ibérique", "t56": "ETH Zürich, 2024 à 2025", "t57": "Certificat de spécialisation en Data Life Cycle and AI Applications", "t58": "Certifications", "t59": "Parlons de vos données", "t60": "Espagnol (langue maternelle), anglais (niveau professionnel complet), français (B2), allemand (A2).", "cta": "\u003ca href=\"#work\">Voir mes projets\u003c/a> ou \u003ca href=\"mailto:pa.aguilera96@gmail.com\">écrivez-moi\u003c/a>", "v1": "Innovation, intégration et implémentation", "v2": "Orienté solutions", "v3": "Obsession du client", "v4": "Manager et doer", "tl": "Parcours", "c1": "Senior Data Engineer", "c2": "Genève, Suisse", "c3": "Citoyen de l’UE, permis B suisse", "c4": "Espagnol, anglais, français et allemand", "c5": "E-mail", "c6": "Téléphone", "sk": "Compétences", "skn": "Compétences", "skl": "Survolez ou touchez un groupe pour voir tous les outils.", "skc": "outils", "sktde": "Ingénierie des données", "skdde": "Pipelines batch et streaming, des sources brutes aux entrepôts modélisés.", "sksde0": "Langages", "sksde1": "Traitement et orchestration", "sksde2": "Modélisation et intégration", "sktcl": "Cloud et plateformes", "skdcl": "Plateformes de production sur AWS et Azure, déployées en tant que code.", "skscl0": "AWS", "skscl1": "Azure", "skscl2": "Entrepôts", "skscl3": "DevOps", "sktdq": "Qualité et observabilité", "skddq": "Des données traçables et fiables avant qu’elles n’atteignent un dashboard.", "sksdq0": "Pratiques", "sktds": "Science et analyse des données", "skdds": "Des questions aux modèles et dashboards réellement utilisés.", "sksds0": "Analyse et BI", "sksds1": "Machine learning", "sksds2": "Statistiques et recherche", "sktai": "IA et agents", "skdai": "Des agents et des modèles qui travaillent dans le pipeline, pas autour.", "sksai0": "Agents", "id_t_hist": "Chaque chiffre a besoin d’une histoire", "id_d_hist": "D’où il vient, comment il a été transformé et qui en est responsable. Le lineage, les contrats et les contrôles qualité rendent un résultat défendable, pas seulement juste.", "id_t_theo": "Concevoir pour la confiance, pas pour la chance", "id_d_theo": "Je modélise avant de construire : contrats de données, quality gates et SLO clairs, pour que les problèmes échouent tôt à la source au lieu d’apparaître dans un dashboard.", "id_t_ppl": "Partir de la décision, pas des données", "id_d_ppl": "Avant de choisir un outil ou un modèle, je demande pourquoi. Le métier et les équipes techniques doivent dialoguer, de la première question au dernier dashboard.", "id_t_ai": "Les agents proposent, les humains décident", "id_d_ai": "Je teste l’IA à ses limites et ne la garde que là où elle aide de façon mesurable. Les agents préparent des éléments et signalent les problèmes ; les humains restent responsables et tout reste traçable.", "ed_h": "Formation et certifications", "ed_n": "Formation", "ed_c": "Certification", "edw_eth": "Zurich, 2024 à 2025", "edd_eth": "Certificat de spécialisation en Data Life Cycle and AI Applications", "edi_eth": "ETH Zürich", "edx_eth": "Programmation avancée en IA et machine learning. Mémoire : « New Hamiltonian Monte Carlo Method Applications in Machine Learning Processes ».", "edw_imf": "Madrid, 2020 à 2021", "edd_imf": "Master en Big Data et Business Analysis", "edi_imf": "IMF Business School", "edx_imf": "Spécialisation en science des données et architecture de données, le pont entre ma formation en physique et l’ingénierie des données.", "edw_ucm": "Madrid, 2015 à 2019", "edd_ucm": "Licence de physique", "edi_ucm": "Université Complutense de Madrid", "edx_ucm": "Spécialisation en physique théorique et architecture des ordinateurs, où j’ai appris à modéliser un problème avant de le résoudre.", "edci_cla": "Anthropic Academy, 2026", "edci_ibm": "IBM, 2025", "ed_th": "Lire le mémoire", "tkr_ucm": "Intervenant", "tke_ucm": "Université Complutense de Madrid", "tkw_ucm": "Madrid, 2023", "tkx_ucm": "Comment le rendement des cultures est lié aux effets météorologiques et à la qualité des sols dans la péninsule Ibérique : une étude de données reliant climat, agriculture et statistiques.", "tkr_ll": "Présentation de recherche", "tke_ll": "AI Agents: Live-Labs", "tkw_ll": "Genève, 2025", "tkx_ll": "J’ai présenté ma recherche prédoctorale sur les agents IA : comment les concevoir, les tester et les mesurer lorsqu’ils travaillent dans de vrais systèmes de données.", "tkr_aig": "Intervenant", "tke_aig": "AI for Good Global Summit", "tkw_aig": "Genève, 2025", "tkx_aig": "Intervenant à l’AI for Good Global Summit à Genève, la plateforme internationale pour mettre l’IA au service d’objectifs mondiaux et humanitaires.", "rs_n": "Recherche", "rs_h": "Recherche et articles", "rsr_th": "Mémoire · Recherche prédoctorale", "rst_th": "New Hamiltonian Monte Carlo Method Applications in Machine Learning Processes", "rsw_th": "ETH Zürich, 2025 · présentée à AI Agents: Live-Labs, Genève", "rsx_th": "Sous la direction du Prof. Andreas Krause. Une revue critique de la nouvelle génération d’échantillonneurs Hamiltonian Monte Carlo (2020–2025) et de leur rôle dans le machine learning, des réseaux de neurones bayésiens aux processus gaussiens, avec un benchmark original de sept échantillonneurs implémentés de zéro.", "rsb_th": "Lire le mémoire", "rsr_wc": "Article · Télédétection", "rst_wc": "Detecting Non-Natural Water Closures: A Remote-Sensing Early-Warning Framework", "rsw_wc": "Recherche indépendante, 2026", "rsx_wc": "Un système d’alerte précoce qui détecte les fermetures délibérées de canaux d’irrigation à partir de données satellitaires ouvertes. Il combine la largeur du canal, des signaux spectraux et thermiques et une référence météorologique pour distinguer une fermeture tactique d’une sécheresse. Validé sur le canal de Crimée du Nord et appliqué à cinq systèmes d’irrigation sous surveillance en 2026.", "rsb_wc": "Lire l’article", "wk_ed_tag": "Personnel · En cours", "wk_ed_per": "2026", "wk_ed_tit": "Energy Desk : une équipe data virtuelle", "wk_ed_des": "Des agents Claude ingèrent des données énergétiques européennes, testent si les prix de l’énergie anticipent l’inflation et rédigent un rapport hebdomadaire que j’approuve avant publication.", "wk_ed_rol": "Mon rôle : conception et réalisation, de bout en bout", "wk_ed_met": "4 agents · 1 validation humaine", "wk_jc_tag": "JobCloud", "wk_jc_per": "2026 – auj.", "wk_jc_tit": "Des pipelines qui signalent leurs propres problèmes", "wk_jc_des": "Contrôles automatisés, logs et lignage sur les pipelines de production, surveillés par des agents IA qui trient les incidents, sur un warehouse et un data lake Databricks au service de la BI et du ML.", "wk_jc_rol": "Mon rôle : Senior Data Engineer, responsable du data warehouse", "wk_jc_met": "83 incidents détectés en 5 mois", "wk_gv_tag": "Gavi", "wk_gv_per": "2023 – 2026", "wk_gv_tit": "Une plateforme de données pour la logistique mondiale des vaccins", "wk_gv_des": "Des API de la chaîne d’approvisionnement ingérées dans Snowflake, modélisées avec Data Vault 2.0 et dbt et orchestrées avec Airflow, pour un reporting quotidien prêt à 8 h.", "wk_gv_rol": "Mon rôle : Data Engineer, conception et migration de la plateforme", "wk_gv_met": "25 % plus rapide · rapports à 8 h", "wk_am_tag": "Amazon", "wk_am_per": "2021 – 2023", "wk_am_tit": "Des données à 55 To par jour", "wk_am_des": "Des pipelines en streaming qui ont unifié les données RH et Opérations de l’Europe du Sud, en équilibrant volume et coût de calcul.", "wk_am_rol": "Mon rôle : Data Engineer", "wk_am_met": "28 % de latence en moins", "wk_hint": "Choisissez un projet pour voir comment il a été construit", "wk_close": "Fermer", "wk_more": "Plus de projets", "wk_back": "Retour", "nt_k": "// à vous", "nt_h": "Un problème de données qui mérite d’être résolu ?", "nt_lead": "Racontez-le-moi en quelques lignes : un pipeline auquel vous ne faites pas confiance, un chiffre que personne ne sait expliquer ou une idée d’agent.", "nt_try": "Commencez par l’une de celles-ci :", "nt_c1": "Un pipeline peu fiable", "nt_c2": "Un chiffre que personne n’explique", "nt_c3": "Une idée d’agent IA", "nt_priv": "L’envoi ouvre votre messagerie avec le message prêt. Je ne l’utilise que pour vous répondre.", "nt_name": "Nom ou entreprise (facultatif)", "nt_msg": "Votre idée", "nt_ph": "Notre rapport quotidien de chiffre d’affaires ne correspond jamais à celui de la finance, et personne ne sait lequel est juste…", "nt_send": "Envoyer", "nt_empty": "Écrivez quelques mots d’abord.", "nt_ok": "Votre messagerie devrait s’ouvrir. Merci !", "nt_subj": "Idée depuis le portfolio", "ft_top": "Retour en haut", "rsr_sl": "Article · Couches sémantiques", "rst_sl": "The Semantic Layer as a Computation Contract", "rsw_sl": "Recherche indépendante, 2026", "rsx_sl": "Présente la couche sémantique comme un contrat versionné et typé par granularité entre les requêtes de métriques et le SQL, et introduit l’Executed Interpretation Entropy pour mesurer combien de réponses une interface admet. Sur un warehouse aux pièges délibérés, l’ambiguïté est passée de 3,56 bits par question sur le schéma brut à zéro, et les empreintes de résultats ont détecté 10 changements de métrique cassants sur 11, contre 2 pour les contrôles de forme.", "rsb_sl": "Lire l’article", "wk_ads_tag": "Amazon", "wk_ads_per": "2021 – 2023", "wk_ads_tit": "Anticiper le turnover et l’absentéisme", "wk_ads_des": "Des modèles de risque qui anticipent le turnover et l’absentéisme dans les centres de tri, et un projet de triangulation géographique qui a optimisé les itinéraires de transport.", "wk_ads_rol": "Mon rôle : Data Scientist", "wk_ads_met": "Itinéraires 3,6 % meilleurs", "gh_soon": "Bientôt", "gh_code": "Voir le code", "wk_priv": "Projet d’entreprise · le code n’est pas public", "wk_code": "Voir le code sur GitHub"}};
+
+function setLang(l,save){
+  if(!I18N[l])l='en';
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=I18N[l][el.dataset.k];if(v!=null)el.innerHTML=v});if(window.wkLang)wkLang(l);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+  if(typeof fitH1==='function')fitH1();
+}
+function fitH1(){const h=document.querySelector('.heroin h1');if(!h)return;h.style.fontSize='';
+  if(innerWidth<700)return;const max=parseFloat(getComputedStyle(h).fontSize),w=h.clientWidth;
+  let widest=0;h.querySelectorAll('.l').forEach(l=>{const r=document.createRange();r.selectNodeContents(l);widest=Math.max(widest,r.getBoundingClientRect().width)});
+  if(widest>w)h.style.fontSize=Math.floor(max*w/widest)+'px'}
+addEventListener('resize',fitH1);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitH1);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
+let startLang='en';
+try{startLang=localStorage.getItem('lang')||''}catch(e){startLang=''}
+if(!startLang){const n=(navigator.language||'en').slice(0,2);startLang=I18N[n]?n:'en'}
+setLang(startLang,false);
+const cv=document.getElementById('net'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=0,H=0,seen=true,B=[],N=[],anomaly=-1,anT=0,nextAn=3000,loaded=0;
+const mouse={x:-1e4,y:-1e4};
+const pal=[[59,130,246],[34,211,238],[224,247,255]];
+function col(t,a){t=Math.max(0,Math.min(.999,t))*2;const i=Math.floor(t),f=t-i,p=pal[i],q=pal[i+1];return 'rgba('+p.map((v,k)=>Math.round(v+(q[k]-v)*f)).join(',')+','+(a==null?1:a)+')'}
+const SRC=[['api',.05,.12],['postgres',.065,.21],['kafka',.05,.3]],S=SRC.length;
+const STAGES=[...SRC,['ingest',.38,.12],['transform',.8,.12],['validate',.92,.45],['warehouse',.88,.82]];
+const MOB=[[.07,22],[.07,56],[.07,90],[.32,56],[.53,26],[.74,70],[.93,26]];
+const ING=S,VAL=S+2,LAST=S+3,RL=5;
+const route=b=>b.s===0?b.src:S+b.s-1;
+function layout(){const old=N,narrow=W<700;N=STAGES.map(([name,fx,fy],k)=>({name,src:k<S,x:narrow?W*MOB[k][0]:fx*W,y:narrow?MOB[k][1]:fy*H,p:old[k]?old[k].p:0}))}
+function spawn(b,anywhere){
+  b.src=(Math.random()*S)|0;
+  if(anywhere){b.s=1+((Math.random()*(RL-1))|0);const p=N[route({s:b.s-1,src:b.src})],q=N[route(b)],f=Math.random();
+    b.x=p.x+(q.x-p.x)*f+(Math.random()-.5)*60;b.y=p.y+(q.y-p.y)*f+(Math.random()-.5)*60}
+  else{const p=N[b.src];b.x=p.x+(Math.random()-.5)*22;b.y=p.y+(Math.random()-.5)*22;b.s=1}
+  const q=N[route(b)],d=Math.hypot(q.x-b.x,q.y-b.y)||1;b.vx=(q.x-b.x)/d*2;b.vy=(q.y-b.y)/d*2;b.c=0;
+  b.z=(Math.random()-.5)*30;b.vz=0;b.ph=b.ph||Math.random()*6.28;
+}
+function seed(){const n=W<700?95:Math.round(Math.min(360,Math.max(150,W*H/3000)));B=[];for(let i=0;i<n;i++){const b={};spawn(b,true);B.push(b)}}
+function hex(x,y,r){cx.beginPath();for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}cx.closePath()}
+let TR=null;
+function textBox(){const h=document.querySelector('.heroin');if(!h||W<700){TR=null;return}const c=cv.getBoundingClientRect(),r=h.getBoundingClientRect();TR={l:r.left-c.left-28,r:r.right-c.left+28,t:r.top-c.top-28,b:r.bottom-c.top+20}}
+const FOC3=760;
+const P3=b=>{const s=FOC3/(FOC3+(b.z||0));return{s,X:W/2+(b.x-W/2)*s,Y:H/2+(b.y-H/2)*s}};
+function step(t,draw){
+  const R=40,cols=Math.ceil(W/R)+2,grid=new Map(),PP=B.map(P3);
+  B.forEach((b,i)=>{const k=((b.x/R)|0)+1+(((b.y/R)|0)+1)*cols;let l=grid.get(k);if(!l)grid.set(k,l=[]);l.push(i)});
+  if(draw){
+    cx.clearRect(0,0,W,H);
+    cx.save();cx.setLineDash([3,9]);cx.lineDashOffset=-t/35;cx.lineWidth=1.2;cx.strokeStyle='rgba(125,211,252,.28)';
+    cx.beginPath();
+    for(let k=0;k<S;k++){const a=N[k],g=N[ING];cx.moveTo(a.x,a.y);cx.lineTo(g.x,g.y)}
+    const Q=N.slice(ING);cx.moveTo(Q[0].x,Q[0].y);
+    for(let k=0;k<Q.length-1;k++){const p0=Q[Math.max(0,k-1)],p1=Q[k],p2=Q[k+1],p3=Q[Math.min(Q.length-1,k+2)];
+      cx.bezierCurveTo(p1.x+(p2.x-p0.x)/6,p1.y+(p2.y-p0.y)/6,p2.x-(p3.x-p1.x)/6,p2.y-(p3.y-p1.y)/6,p2.x,p2.y)}
+    cx.stroke();cx.restore();
+    cx.lineWidth=.6;
+  }
+  for(let i=0;i<B.length;i++){
+    const b=B[i];
+    if(b.hide>t)continue;
+    if(i===anomaly){const v=N[VAL];b.x+=(v.x-30-b.x)*.08;b.y+=(v.y+4-b.y)*.08;b.z*=.9;b.vx*=.8;b.vy*=.8;b.vz*=.8;
+      if(t-anT>2700){anomaly=-1;b.s=RL-1;b.vx=-1;b.vy=1}continue}
+    let ax=0,ay=0,az=0,px=0,py=0,pz=0,sx=0,sy=0,sz=0,n=0;
+    const gx=((b.x/R)|0)+1,gy=((b.y/R)|0)+1;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      const l=grid.get(gx+dx+(gy+dy)*cols);if(!l)continue;
+      for(const j of l){if(j===i)continue;
+        const o=B[j];if(o.hide>t)continue;if((b.s===1||o.s===1)&&(o.s!==b.s||o.src!==b.src))continue;
+        const ex=o.x-b.x,ey=o.y-b.y,ez=o.z-b.z,d2=ex*ex+ey*ey+ez*ez;if(d2>R*R)continue;
+        if(j===anomaly){const d=Math.sqrt(d2)+1;sx-=ex/d*1.5;sy-=ey/d*1.5;continue}
+        n++;ax+=o.vx;ay+=o.vy;az+=o.vz;px+=ex;py+=ey;pz+=ez;
+        if(d2<400){const d=Math.sqrt(d2)+.01,k=(20-d)/20;sx-=ex/d*k;sy-=ey/d*k;sz-=ez/d*k}
+        if(draw&&j>i&&d2<1024){const a=PP[i],c2=PP[j],dp=Math.min(1,Math.max(0,((a.s+c2.s)/2-.78)/.5));cx.strokeStyle='rgba(125,211,252,'+(.26*(1-d2/1024)*(.35+.65*dp)).toFixed(3)+')';cx.beginPath();cx.moveTo(a.X,a.Y);cx.lineTo(c2.X,c2.Y);cx.stroke()}
+      }}
+    if(n){b.vx+=(ax/n-b.vx)*.035+px/n*.0008;b.vy+=(ay/n-b.vy)*.035+py/n*.0008;b.vz+=(az/n-b.vz)*.035+pz/n*.0008}
+    const T=N[route(b)],P=N[route({s:b.s-1,src:b.src})],sc=PP[i].s,tx=W/2+(T.x-W/2)/sc-b.x,ty=H/2+(T.y-H/2)/sc-b.y,td=Math.hypot(tx,ty)||1,pd=Math.hypot(PP[i].X-T.x,PP[i].Y-T.y);
+    if(b.s===1){const lx=T.x-P.x,ly=T.y-P.y,ll=Math.hypot(lx,ly)||1,ux=lx/ll,uy=ly/ll,qx=b.x-P.x,qy=b.y-P.y,along=qx*ux+qy*uy,off=-qx*uy+qy*ux;
+      b.vx+=(ux*2.3-b.vx)*.05+uy*off*.011+sx*.3+.04*Math.sin(b.y/70+t/900);b.vy+=(uy*2.3-b.vy)*.05-ux*off*.011+sy*.3+.04*Math.cos(b.x/80+t/1100)}
+    else{
+    b.vx+=(tx/td*2.7-b.vx)*.045+sx*.3+.04*Math.sin(b.y/80+t/1100);
+    b.vy+=(ty/td*2.7-b.vy)*.045+sy*.3+.04*Math.cos(b.x/95+t/1400);}
+    {const L0=Math.hypot(T.x-P.x,T.y-P.y)||1,fr=Math.max(0,Math.min(1,1-td/L0)),zt=(b.s===1?Math.sin(t/1300+b.ph)*35:Math.sin(fr*Math.PI)*140*Math.sin(t/4200+b.s*1.9)+Math.sin(t/900+b.ph)*18)*Math.min(1,pd/160);
+      b.vz+=(zt-b.z)*.006+sz*.3}
+    const mx=PP[i].X-mouse.x,my=PP[i].Y-mouse.y,md=mx*mx+my*my;
+    if(md<14000){const d=Math.sqrt(md)+1;b.vx+=mx/d*.6;b.vy+=my/d*.6}
+    {const p=PP[i],m=110,ex=Math.max(0,1-p.X/m)-Math.max(0,1-(W-p.X)/m),ey=Math.max(0,1-p.Y/m)-Math.max(0,1-(H-p.Y)/m);
+      if(ex||ey){b.vx+=ex*.35;b.vy+=ey*.35;b.vz+=(Math.abs(ex)+Math.abs(ey))*.25}}
+    const sp=Math.hypot(b.vx,b.vy)||1;if(sp>3.2){b.vx*=3.2/sp;b.vy*=3.2/sp}else if(sp<1.4){b.vx*=1.4/sp;b.vy*=1.4/sp}
+    b.vz=Math.max(-1.3,Math.min(1.3,b.vz));
+    const back=md<16000;
+    b.g=(b.g||0)+((back?1:0)-(b.g||0))*(back?.35:.02);
+    const L=Math.hypot(T.x-P.x,T.y-P.y)||1;b.c=((b.s-1)+Math.max(0,1-td/L))/(RL-2);
+    if(pd<150)b.vz-=b.z*.02*(1-pd/150);
+    if(pd<30){T.p=1;
+      const at=route(b);
+      if(at===VAL&&anomaly<0&&t>nextAn&&Math.random()<.08){anomaly=i;anT=t;nextAn=t+5500}
+      else if(at===LAST){loaded++;spawn(b,false);b.hide=t+Math.random()*2200}
+      else b.s++;
+    }
+  }
+  const E=6;
+  for(let i=0;i<B.length;i++)if(i!==anomaly&&!(B[i].hide>t)){const b=B[i];b.x+=b.vx;b.y+=b.vy;b.z+=b.vz;if(b.z<-200){b.z=-200;b.vz=Math.abs(b.vz)}else if(b.z>260){b.z=260;b.vz=-Math.abs(b.vz)}
+    {const p=P3(b),sc=p.s;
+      if(p.X<E){b.x=W/2+(E-W/2)/sc;b.vx=Math.abs(b.vx)}else if(p.X>W-E){b.x=W/2+(W-E-W/2)/sc;b.vx=-Math.abs(b.vx)}
+      if(p.Y<E){b.y=H/2+(E-H/2)/sc;b.vy=Math.abs(b.vy)}else if(p.Y>H-E){b.y=H/2+(H-E-H/2)/sc;b.vy=-Math.abs(b.vy)}}}
+  if(!draw)return;
+  cx.lineCap='round';
+  const Q3=B.map(P3),ord=B.map((b,i)=>i).sort((i,j)=>B[j].z-B[i].z);
+  for(const i of ord){if(i===anomaly||B[i].hide>t)continue;const b=B[i],p=Q3[i],dp=Math.min(1,Math.max(0,(p.s-.74)/.6)),X=p.X,Y=p.Y;
+    if(b.g>.05){const L=(2.6+b.g*5.5)*p.s,gr=cx.createLinearGradient(X-b.vx*L,Y-b.vy*L,X,Y);
+      gr.addColorStop(0,'rgba(34,211,238,0)');gr.addColorStop(1,'rgba(236,254,255,'+(.6+.4*b.g).toFixed(2)+')');
+      cx.save();cx.lineWidth=(1.8+b.g*2.2)*p.s;cx.strokeStyle=gr;cx.shadowColor='rgba(34,211,238,1)';cx.shadowBlur=26*b.g;
+      cx.beginPath();cx.moveTo(X-b.vx*L,Y-b.vy*L);cx.lineTo(X,Y);cx.stroke();
+      cx.fillStyle='rgba(240,253,255,'+b.g.toFixed(2)+')';cx.beginPath();cx.arc(X,Y,(1.4+b.g*1.8)*p.s,0,7);cx.fill();cx.restore();continue}
+    cx.lineWidth=(1+1.4*dp)*p.s;cx.strokeStyle=col(b.c,.4+.6*dp);
+    const L=2.6*p.s;cx.beginPath();cx.moveTo(X-b.vx*L,Y-b.vy*L);cx.lineTo(X,Y);cx.stroke()}
+  const age=t-anT,act=anomaly>=0,heal=act&&age>1700;
+  cx.font='12px "JetBrains Mono",ui-monospace,monospace';cx.textBaseline='top';
+  N.forEach((v,k)=>{
+    v.p*=.94;
+    let c=v.src?col(0,.95):col((k-S+1)/(LAST-S+1),.95);
+    if(k===VAL&&act)c=heal?'rgba(52,211,153,.95)':'rgba(255,77,109,.95)';
+    hex(v.x,v.y,12+v.p*4);cx.fillStyle='rgba(5,8,15,.85)';cx.fill();
+    cx.lineWidth=1.6;cx.strokeStyle=c;cx.shadowColor=c;cx.shadowBlur=6+v.p*14;cx.stroke();cx.shadowBlur=0;
+    hex(v.x,v.y,4);cx.fillStyle=c;cx.fill();
+    const lines=[v.name];
+    if(k===VAL&&act)lines.push(heal?'fixed, released':'check failed');
+    if(k===LAST)lines.push(loaded.toLocaleString('en')+' records');
+    const side=v.src;
+    lines.forEach((txt,li)=>{const w=cx.measureText(txt).width,x=side?v.x+16:Math.max(8,Math.min(W-w-8,v.x-w/2));
+      cx.fillStyle=li?(k===VAL?c:'rgba(159,179,200,.85)'):'rgba(226,240,255,.9)';cx.fillText(txt,x,side?v.y-7:v.y+20+li*15)});
+  });
+  if(act){const b0=B[anomaly],pa=P3(b0),b={x:pa.X,y:pa.Y};
+    cx.fillStyle=heal?'#34d399':'#ff4d6d';cx.beginPath();cx.arc(b.x,b.y,4,0,7);cx.fill();
+    cx.strokeStyle=heal?'rgba(52,211,153,.9)':'rgba(255,77,109,'+(.8-((age%800)/800)*.7)+')';cx.lineWidth=1.5;
+    cx.beginPath();cx.arc(b.x,b.y,heal?10:7+((age%800)/800)*14,0,7);cx.stroke()}
+}
+function size(){
+  const d=devicePixelRatio||1,oW=W,oH=H;W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);layout();textBox();
+  if(!B.length){seed();if(still){for(let k=0;k<200;k++)step(k*16,false);anomaly=-1}}
+  else if(oW&&oH)B.forEach(b=>{b.x*=W/oW;b.y*=H/oH});
+  step(still?0:performance.now(),true);
+}
+addEventListener('resize',size);size();
+const heroEl=document.querySelector('.hero');
+heroEl.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+heroEl.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4});
+if('IntersectionObserver' in window)new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+if(!still)requestAnimationFrame(function loop(t){if(seen)step(t,true);requestAnimationFrame(loop)});
+{const tt=[...document.querySelectorAll('.sk-t')],pp=[...document.querySelectorAll('.sk-p')],hov=matchMedia('(hover:hover)').matches;
+  const panel=document.querySelector('.sk-panel'),grid=document.querySelector('.sk-grid');let cur=0;
+  function place(){if(innerWidth<=520)tt[cur].after(panel);else if(panel.previousElementSibling!==grid)grid.after(panel)}
+  function sk(i){cur=i;tt.forEach((t,k)=>{const on=k===i;if(on&&t.getAttribute('aria-expanded')==='true')return;t.setAttribute('aria-expanded',on);pp[k].hidden=!on});place()}
+  addEventListener('resize',place);
+  tt.forEach((t,i)=>{t.addEventListener('click',()=>sk(i));if(hov)t.addEventListener('mouseenter',()=>sk(i))});
+  sk(0);}
+document.querySelectorAll('a[data-pending]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const bar=document.getElementById('bar');
+const links=[...document.querySelectorAll('.top a')].slice(1);
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(scrollY/max,1):0)+')';
+  let current=null;
+  let best=-Infinity;links.forEach(a=>{const s=document.querySelector(a.hash);if(!s)return;const t=s.getBoundingClientRect().top;if(t<innerHeight*.4&&t>best){best=t;current=a}});
+  const nt=document.getElementById('note');if(nt&&nt.getBoundingClientRect().top<innerHeight*.4)current=null;
+  links.forEach(a=>a===current?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+}
+const heroin=document.querySelector('.heroin'),hero=document.querySelector('.hero');
+if(still)document.querySelectorAll('.fig animate,.fig animateMotion').forEach(a=>a.remove());
+const tl=document.querySelector('.tl'),tla=[...tl.querySelectorAll('a')],stp=[...document.querySelectorAll('.step')];
+let tlP=0,tlSeen=false,tlRun=false;
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function tween(from,to,D,done){const t0=performance.now();requestAnimationFrame(function f(t){const k=Math.min(1,(t-t0)/D);tlP=from+(to-from)*ease(k);career();if(k<1)requestAnimationFrame(f);else done&&done()})}
+function tlCycle(){if(!tlSeen){tlRun=false;return}tlRun=true;
+  tween(0,1,12000,()=>setTimeout(()=>tween(1,0,1200,()=>setTimeout(tlCycle,700)),4000))}
+if(still)tlP=1;
+else if('IntersectionObserver' in window){new IntersectionObserver(es=>{tlSeen=es[0].isIntersecting;if(tlSeen&&!tlRun)setTimeout(tlCycle,250)},{threshold:.6}).observe(tl)}
+else tlP=1;
+function career(){
+  let idx=-1;
+  if(getComputedStyle(tl).display!=='none'){
+    const p=still?1:tlP;
+    tl.style.setProperty('--p',p);
+    const reach=8+p*tla[tla.length-1].offsetLeft+.5;
+    tla.forEach((a,i)=>{if(a.offsetLeft+8<=reach)idx=i});
+  }else{stp.forEach((st,i)=>{if(still||st.getBoundingClientRect().top<innerHeight*.7)idx=i})}
+  tla.forEach((a,i)=>{a.classList.toggle('on',i<=idx);a.classList.toggle('cur',i===idx)});
+  stp.forEach((st,i)=>{st.classList.toggle('on',i<=idx);st.classList.toggle('cur',i===idx)});
+}
+function fx(){
+  career();
+  if(still)return;
+  const h=hero.offsetHeight,y=Math.min(scrollY,h);
+  heroin.style.transform='translateY('+(y*.35)+'px)';
+  heroin.style.opacity=String(Math.max(1-y/(h*.75),0));
+  cv.style.transform='translateY('+(y*.15)+'px)';
+}
+addEventListener('scroll',()=>{onScroll();fx()},{passive:true});
+addEventListener('resize',fx);
+fx();
+onScroll();
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('section h2,article,.wk-c,.wk-p,.nt,.tl,.step,.sk-t,.sk-panel,.idea,.edu-c,.talk,footer h2,footer p').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+  document.querySelectorAll('dl').forEach(dl=>[...dl.children].forEach((el,i)=>{el.style.setProperty('--i',Math.floor(i/2));el.classList.add('reveal');io.observe(el)}));
+  const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);if(still)return;
+    const el=e.target,to=+el.dataset.to,t0=performance.now();
+    (function tick(t){const k=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0);
+  }),{threshold:1});
+  document.querySelectorAll('.num').forEach(el=>{if(!still)el.textContent='0';nio.observe(el)});
+  document.documentElement.classList.add('js');
+}
+
+(()=>{const cv=document.getElementById('hmc');if(!cv)return;const cx=cv.getContext('2d'),cnt=document.getElementById('hmcc');
+const S1=1.5,S2=.8,B=.42,X0=-4.6,X1=4.6,Y0=-3.9,Y1=2.5;
+const U=(x,y)=>{const w=y+B*(x*x-S1*S1);return x*x/(2*S1*S1)+w*w/(2*S2*S2)};
+const G=(x,y)=>{const w=y+B*(x*x-S1*S1);return [x/(S1*S1)+w*2*B*x/(S2*S2),w/(S2*S2)]};
+let W=0,H=0,dpr=1,bg=null,sc=1,ox=0,oy=0;
+const tp=(x,y)=>[ox+(x-X0)*sc,oy+(Y1-y)*sc];
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;
+sc=Math.min(W/(X1-X0),(H-14)/(Y1-Y0));ox=(W-(X1-X0)*sc)/2;oy=(H-(Y1-Y0)*sc)/2+4;
+const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const g=o.getContext('2d');const im=g.createImageData(o.width,o.height),d=im.data;
+for(let j=0;j<o.height;j++)for(let i=0;i<o.width;i++){const x=X0+(i/dpr-ox)/sc,y=Y1-(j/dpr-oy)/sc,u=U(x,y),k=(j*o.width+i)*4;
+const den=Math.exp(-u),f=u%1;let a=den*95;if(u>.4&&u<6&&(f<.05||f>.95))a+=85*(1-u/7);
+d[k]=40;d[k+1]=150;d[k+2]=240;d[k+3]=Math.min(255,a)}
+g.putImageData(im,0,0);bg=o}
+const rn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+let q=[0,.9],tr=null,samples=[],acc=0,tot=0,pause=0,flash=null;
+function start(){const p=[rn(),rn()];tr={q0:q.slice(),p0:p.slice(),q:q.slice(),p:p.slice(),path:[q.slice()],n:0,L:14+Math.floor(Math.random()*10),e:.11,H0:U(q[0],q[1])+(p[0]*p[0]+p[1]*p[1])/2}}
+function step(){const t=tr;let g=G(t.q[0],t.q[1]);t.p[0]-=t.e/2*g[0];t.p[1]-=t.e/2*g[1];t.q[0]+=t.e*t.p[0];t.q[1]+=t.e*t.p[1];g=G(t.q[0],t.q[1]);t.p[0]-=t.e/2*g[0];t.p[1]-=t.e/2*g[1];t.path.push(t.q.slice());t.n++;
+if(t.n>=t.L){const H1=U(t.q[0],t.q[1])+(t.p[0]*t.p[0]+t.p[1]*t.p[1])/2;tot++;const ok=Math.log(Math.random())<t.H0-H1&&isFinite(H1);
+if(ok){acc++;q=t.q.slice();samples.push({x:q[0],y:q[1],t:performance.now()});if(samples.length>220)samples.shift()}
+flash={x:t.q[0],y:t.q[1],ok,t:performance.now()};pause=performance.now()+(ok?260:520);tr=null;
+cnt.textContent='samples '+samples.length+' · accept '+Math.round(100*acc/tot)+'%'}}
+function draw(now){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);if(bg){cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(bg,0,0);cx.restore()}
+for(const s of samples){const [a,b]=tp(s.x,s.y),age=Math.min(1,(now-s.t)/900);cx.fillStyle=`rgba(224,247,255,${.35+.4*(1-age)})`;cx.beginPath();cx.arc(a,b,1.6+1.6*(1-age),0,7);cx.fill()}
+if(tr){const pa=tr.path;cx.strokeStyle='rgba(34,211,238,.9)';cx.lineWidth=1.6;cx.shadowColor='#22d3ee';cx.shadowBlur=8;cx.beginPath();pa.forEach((v,i)=>{const [a,b]=tp(v[0],v[1]);i?cx.lineTo(a,b):cx.moveTo(a,b)});cx.stroke();cx.shadowBlur=0;
+const [a0,b0]=tp(tr.q0[0],tr.q0[1]);cx.strokeStyle='rgba(59,130,246,.85)';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(a0,b0);cx.lineTo(a0+tr.p0[0]*14,b0-tr.p0[1]*14);cx.stroke();
+const [a,b]=tp(tr.q[0],tr.q[1]);cx.fillStyle='#e0f7ff';cx.shadowColor='#22d3ee';cx.shadowBlur=14;cx.beginPath();cx.arc(a,b,3.6,0,7);cx.fill();cx.shadowBlur=0}
+if(flash){const k=(now-flash.t)/600;if(k<1){const [a,b]=tp(flash.x,flash.y);cx.strokeStyle=flash.ok?`rgba(52,211,153,${1-k})`:`rgba(255,77,109,${1-k})`;cx.lineWidth=2;cx.beginPath();cx.arc(a,b,4+14*k,0,7);cx.stroke()}}}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=false,last=0;
+function loop(now){if(!vis)return;if(!tr&&now>pause)start();if(tr&&now-last>34){step();last=now}draw(now);requestAnimationFrame(loop)}
+size();for(let i=0;i<1500&&samples.length<45;i++){if(!tr)start();step()}samples.forEach(s=>s.t=-1e4);tr=null;pause=0;size();addEventListener('resize',()=>{size();draw(performance.now())});
+if(rm){for(let i=0;i<4000&&samples.length<200;i++){if(!tr)start();step()}draw(performance.now()+2000);return}
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;if(!W)size();requestAnimationFrame(loop)}vis=v},{threshold:.1}).observe(cv)})();
+
+(()=>{const w=document.querySelector('#hexwave i');if(!w)return;const f=()=>w.style.setProperty('--hy',(-scrollY)+'px');addEventListener('scroll',f,{passive:true});f()})();
+
+(()=>{if(!matchMedia('(hover: none)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{threshold:.6});document.querySelectorAll('.idea').forEach(el=>io.observe(el))})();
+
+(()=>{if(matchMedia('(hover: none)').matches)return;document.querySelectorAll('.idea').forEach(c=>{const sv=c.querySelector('.iv');if(!sv)return;let ending=false;
+const anims=()=>sv.getAnimations({subtree:true}).filter(a=>typeof CSSAnimation!=='undefined'?a instanceof CSSAnimation:true);
+c.addEventListener('mouseenter',()=>{ending=false;if(c.classList.contains('play')){anims().forEach(a=>{try{a.effect.updateTiming({iterations:Infinity})}catch(e){}});return}c.classList.add('play')});
+c.addEventListener('mouseleave',()=>{ending=true;const an=anims();an.forEach(a=>{try{const ci=a.effect.getComputedTiming().currentIteration;a.effect.updateTiming({iterations:ci==null?1:ci+1})}catch(e){}});
+Promise.all(an.map(a=>a.finished)).then(()=>{if(ending)c.classList.remove('play')}).catch(()=>{if(ending)c.classList.remove('play')})})})})();
+
+(()=>{const cv=document.getElementById('canal');if(!cv)return;const cx=cv.getContext('2d'),lab=document.getElementById('canalc');
+const N=16,W0=1,GATE=5;let W=0,H=0,dpr=1;const w=new Array(N).fill(W0),meas=new Array(N).fill(W0),col=new Array(N).fill(0);
+const path=t=>{const x=24+t*(W-48),y=H*.55+Math.sin(t*Math.PI*1.6+.4)*H*.12;return[x,y]};
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
+const H0=0;const parts=Array.from({length:70},()=>({t:Math.random(),o:Math.random()*2-1,v:.0012+Math.random()*.0012}));
+const CYC=17000;let t0=performance.now(),scan=0,lastScan=0;
+function target(ph,i,k){ // returns target width fraction and scenario info
+ if(ph<2000)return W0;
+ if(ph<6500){const q=Math.min(1,(ph-2000)/1800);return W0-.42*q}            // drought: uniform drop
+ if(ph<8000){const q=Math.min(1,(ph-6500)/1200);return .58+.42*q}           // recover
+ if(ph<15000){if(i<=GATE)return W0;const lag=(i-GATE-1)*330,q=Math.max(0,Math.min(1,(ph-8600-lag)/900));return W0-(W0-.04)*q} // closure: dry front
+ const q=Math.min(1,(ph-15000)/1500);return i<=GATE?W0:.04+.96*q;           // reopen
+}
+function status(ph){
+ if(ph<2000)return['monitoring','#9fb3c8'];
+ if(ph<6500)return['drought · no alert','#34d399'];
+ if(ph<8600)return['monitoring','#9fb3c8'];
+ if(ph<10000)return['WATCH · z < −3','#fbbf24'];
+ if(ph<11600)return['WARNING · from CP '+(GATE+2),'#fb923c'];
+ if(ph<15000)return['ALERT · closure at CP '+(GATE+2),'#ff4d6d'];
+ return['flow restored','#34d399'];
+}
+function draw(now){const ph=(now-t0)%CYC;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ const maxw=Math.min(22,H*.16);
+ for(let i=0;i<N;i++){const tg=target(ph,i);w[i]+=(tg-w[i])*.08}
+ // banks (dry bed)
+ const S=120,pts=[];for(let k=0;k<=S;k++){const t=k/S,[x,y]=path(t),[x2,y2]=path(Math.min(1,t+.002)),[x1,y1]=path(Math.max(0,t-.002));let nx=-(y2-y1),ny=x2-x1;const n=Math.hypot(nx,ny)||1;nx/=n;ny/=n;
+  const f=t*(N-1),i=Math.floor(f),fr=f-i,ww=(w[i]*(1-fr)+(w[Math.min(N-1,i+1)])*fr)*maxw/2;pts.push({x,y,nx,ny,ww})}
+ cx.beginPath();pts.forEach((p,k)=>{const a=[p.x+p.nx*maxw*.62,p.y+p.ny*maxw*.62];k?cx.lineTo(...a):cx.moveTo(...a)});for(let k=pts.length-1;k>=0;k--){const p=pts[k];cx.lineTo(p.x-p.nx*maxw*.62,p.y-p.ny*maxw*.62)}cx.closePath();cx.fillStyle='rgba(180,150,100,.16)';cx.fill();
+ // water
+ const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(59,130,246,.85)');g.addColorStop(1,'rgba(34,211,238,.85)');
+ cx.beginPath();pts.forEach((p,k)=>{const a=[p.x+p.nx*p.ww,p.y+p.ny*p.ww];k?cx.lineTo(...a):cx.moveTo(...a)});for(let k=pts.length-1;k>=0;k--){const p=pts[k];cx.lineTo(p.x-p.nx*p.ww,p.y-p.ny*p.ww)}cx.closePath();cx.fillStyle=g;cx.shadowColor='rgba(34,211,238,.5)';cx.shadowBlur=8;cx.fill();cx.shadowBlur=0;
+ // flow particles
+ cx.fillStyle='rgba(224,247,255,.85)';for(const q of parts){const f=q.t*(N-1),i=Math.floor(f),ww=w[Math.min(N-1,i)];q.t+=q.v*(ww>.2?1:0);if(q.t>1)q.t=0;if(ww<.2)continue;const k=Math.round(q.t*S),p=pts[k];cx.globalAlpha=Math.min(1,ww);cx.fillRect(p.x+p.nx*p.ww*q.o*.7-1.5,p.y+p.ny*p.ww*q.o*.7-.6,3,1.2)}cx.globalAlpha=1;
+ // gate
+ if(ph>8000&&ph<15600){const t=(GATE+.5)/(N-1),[x,y]=path(t);cx.save();cx.translate(x,y);const [x2,y2]=path(t+.01);cx.rotate(Math.atan2(y2-y,x2-x)+Math.PI/2);cx.fillStyle='#ff4d6d';cx.shadowColor='#ff4d6d';cx.shadowBlur=10;cx.fillRect(-maxw*.75,-2.5,maxw*1.5,5);cx.restore();cx.shadowBlur=0}
+ // satellite scan
+ scan=((now-t0)%2600)/2600;const sx=24+scan*(W-48);const sg=cx.createLinearGradient(sx-40,0,sx,0);sg.addColorStop(0,'rgba(34,211,238,0)');sg.addColorStop(1,'rgba(34,211,238,.22)');cx.fillStyle=sg;cx.fillRect(sx-40,18,40,H-40);cx.fillStyle='rgba(34,211,238,.8)';cx.fillRect(sx,18,1.2,H-40);
+ // control points measured on scan pass
+ const st=status(ph);
+ for(let i=0;i<N;i++){const t=i/(N-1),[x]=path(t);if(Math.abs(x-sx)<6){meas[i]=w[i];const dropped=meas[i]<.5;col[i]=ph>8600&&ph<15000&&dropped&&i>GATE?2:(dropped?1:0)}
+  const [px,py]=path(t),yy=H-12;cx.strokeStyle='rgba(148,163,184,.25)';cx.beginPath();cx.moveTo(px,py+maxw*.62);cx.lineTo(px,yy-5);cx.stroke();
+  cx.fillStyle=col[i]===2?'#ff4d6d':col[i]===1?'#fbbf24':'#34d399';cx.beginPath();cx.arc(px,yy,3,0,7);cx.fill();
+  if(i===GATE+1&&ph>10000&&ph<15000){const k=((now/700)%1);cx.strokeStyle=`rgba(255,77,109,${1-k})`;cx.lineWidth=1.6;cx.beginPath();cx.arc(px,yy,4+9*k,0,7);cx.stroke();cx.lineWidth=1}}
+ lab.textContent=st[0];lab.style.color=st[1];if(ph>2000&&ph<6500){cx.font='10px JetBrains Mono,monospace';cx.fillStyle='rgba(147,197,253,.9)';cx.fillText('☂ rain −60% · weather explains loss',12,56)}else if(ph>8600&&ph<15000){cx.font='10px JetBrains Mono,monospace';cx.fillStyle='rgba(255,138,150,.9)';cx.fillText('rain normal · loss unexplained',12,56)}
+}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=false;
+function loop(now){if(!vis)return;draw(now);requestAnimationFrame(loop)}
+size();addEventListener('resize',()=>{size();draw(performance.now())});
+if(rm){t0=performance.now()-13000;for(let k=0;k<200;k++)draw(performance.now());return}
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;size();t0=performance.now();requestAnimationFrame(loop)}vis=v},{threshold:.1}).observe(cv)})();
+
+(()=>{const P=document.getElementById('wkp'),cv=document.getElementById('wkc');if(!P||!cv)return;const cx=cv.getContext('2d'),D=P.querySelector('.wk-d'),X=P.querySelector('.wk-x'),wrap=P.closest('.wk'),list=wrap.querySelector('.wk-list');
+const WK={"ed": {"ctx": {"en": "Energy prices can feed into everything else people pay. Energy Desk tests that idea every week with public data, and shows how agents can work inside a pipeline without being trusted blindly.", "es": "El precio de la energía puede trasladarse a todo lo demás que pagamos. Energy Desk pone a prueba esa idea cada semana con datos públicos y muestra cómo pueden trabajar agentes dentro de un pipeline sin confiar en ellos a ciegas.", "fr": "Le prix de l’énergie peut se répercuter sur tout ce que nous payons. Energy Desk teste cette idée chaque semaine avec des données publiques et montre comment des agents peuvent travailler dans un pipeline sans leur faire aveuglément confiance."}, "do": {"en": ["A fixed flow: agents work inside each step, they never choose the order.", "Every number in the brief must be reproduced by a SQL query, or the QA agent blocks it.", "Each run is sandboxed in a container and logs its own cost."], "es": ["Un flujo fijo: los agentes trabajan dentro de cada paso y nunca deciden el orden.", "Cada cifra del informe debe reproducirse con una consulta SQL; si no, el agente de QA la bloquea.", "Cada ejecución corre aislada en un contenedor y registra su propio coste."], "fr": ["Un flux fixe : les agents travaillent dans chaque étape, sans jamais en choisir l’ordre.", "Chaque chiffre du rapport doit être reproduit par une requête SQL, sinon l’agent QA le bloque.", "Chaque exécution tourne isolée dans un conteneur et enregistre son propre coût."]}, "res": {"en": ["In progress: first version for Switzerland, Germany and France"], "es": ["En curso: primera versión para Suiza, Alemania y Francia"], "fr": ["En cours : première version pour la Suisse, l’Allemagne et la France"]}, "stk": "Python · DuckDB · dbt · Dagster · Claude Agent SDK · Docker · GitHub Actions", "g": {"n": [["ENTSO-E", 0.07, 0.2], ["Eurostat", 0.07, 0.5], ["FSO", 0.07, 0.8], ["engineer", 0.29, 0.5], ["analyst", 0.49, 0.25], ["QA", 0.49, 0.75], ["you ✓", 0.71, 0.5], ["brief", 0.92, 0.5]], "e": [[0, 3], [1, 3], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7]], "hl": 6}}, "jc": {"ctx": {"en": "BI and ML teams depend on more than 100 warehouse tables, fed by 10+ new sources and a new Databricks data lake. Bad data had to be caught before it reached them.", "es": "Los equipos de BI y ML dependen de más de 100 tablas del warehouse, alimentadas por más de 10 fuentes nuevas y un nuevo data lake en Databricks. Los datos erróneos había que pararlos antes de que les llegaran.", "fr": "Les équipes BI et ML dépendent de plus de 100 tables du warehouse, alimentées par plus de 10 nouvelles sources et un nouveau data lake Databricks. Les données erronées devaient être arrêtées avant de leur parvenir."}, "do": {"en": ["Designed a Matillion orchestration layer with dependency management, automated retries and alerting.", "Built the Databricks data lake and tuned Spark pipelines on AWS (S3, Redshift, Lambda).", "Added automated checks, logging and lineage to production pipelines.", "Built single- and multi-agent monitors (A2A, MCP) that watch production pipelines still in use today and triage failures from checks and lineage."], "es": ["Diseñé una capa de orquestación en Matillion con gestión de dependencias, reintentos automáticos y alertas.", "Construí el data lake en Databricks y optimicé pipelines de Spark en AWS (S3, Redshift, Lambda).", "Añadí validaciones automáticas, logs y linaje a los pipelines de producción.", "Construí monitores de uno y varios agentes (A2A, MCP) que vigilan pipelines de producción en uso hoy en día y clasifican los fallos a partir de las validaciones y el linaje."], "fr": ["Conception d’une couche d’orchestration Matillion avec gestion des dépendances, relances automatiques et alertes.", "Création du data lake Databricks et optimisation de pipelines Spark sur AWS (S3, Redshift, Lambda).", "Ajout de contrôles automatisés, de logs et de lignage aux pipelines de production.", "Création de moniteurs mono et multi-agents (A2A, MCP) qui surveillent des pipelines de production encore utilisés aujourd’hui et trient les incidents à partir des contrôles et du lignage."]}, "res": {"en": ["83 issues caught in the first 5 months", "17% fewer failed daily runs", "5% faster Spark pipelines"], "es": ["83 incidencias detectadas en los 5 primeros meses", "17% menos ejecuciones diarias fallidas", "Pipelines de Spark un 5% más rápidos"], "fr": ["83 incidents détectés en 5 mois", "17 % d’exécutions quotidiennes en échec en moins", "Pipelines Spark 5 % plus rapides"]}, "stk": "Matillion · Databricks · Spark · AWS (S3, Redshift, Lambda) · A2A · MCP · Docker · Git CI/CD", "g": {"n": [["10+ sources", 0.07, 0.3], ["Matillion", 0.26, 0.3], ["Databricks lake", 0.45, 0.3], ["warehouse", 0.65, 0.3], ["BI · ML", 0.91, 0.3], ["checks · lineage", 0.65, 0.8], ["agents", 0.88, 0.8]], "e": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [5, 6]], "hl": 6}}, "gv": {"ctx": {"en": "International operations relied on logistics data from external supply-chain systems that arrived late and needed manual work before anyone could report on it.", "es": "Las operaciones internacionales dependían de datos logísticos de sistemas externos de la cadena de suministro que llegaban tarde y necesitaban trabajo manual antes de poder usarlos en informes.", "fr": "Les opérations internationales dépendaient de données logistiques issues de systèmes externes, qui arrivaient tard et demandaient un travail manuel avant tout reporting."}, "do": {"en": ["Built ingestion workflows from supply-chain APIs (JSON/REST) into Snowflake, orchestrated with Airflow.", "Designed the warehouse with Data Vault 2.0 and star schemas, transformed in dbt and Data Factory with end-to-end lineage.", "Led the migration of core logistics pipelines to Azure Synapse and Microsoft Fabric, refactoring complex SQL transformations."], "es": ["Construí flujos de ingesta desde APIs de la cadena de suministro (JSON/REST) a Snowflake, orquestados con Airflow.", "Diseñé el warehouse con Data Vault 2.0 y esquemas en estrella, transformado con dbt y Data Factory y con linaje de principio a fin.", "Lideré la migración de los pipelines logísticos principales a Azure Synapse y Microsoft Fabric, reescribiendo transformaciones SQL complejas."], "fr": ["Création de flux d’ingestion depuis les API de la chaîne d’approvisionnement (JSON/REST) vers Snowflake, orchestrés avec Airflow.", "Conception du warehouse en Data Vault 2.0 et schémas en étoile, transformé avec dbt et Data Factory, avec un lignage de bout en bout.", "Pilotage de la migration des principaux pipelines logistiques vers Azure Synapse et Microsoft Fabric, avec la refonte de transformations SQL complexes."]}, "res": {"en": ["25% faster warehouse, reports ready by 8:00", "40% less manual processing"], "es": ["Warehouse un 25% más rápido, informes listos a las 8:00", "40% menos procesamiento manual"], "fr": ["Warehouse 25 % plus rapide, rapports prêts à 8 h", "40 % de traitement manuel en moins"]}, "stk": "Snowflake · dbt · Airflow · Data Vault 2.0 · Azure Synapse · Fabric · Data Factory · Python", "g": {"n": [["supply APIs", 0.07, 0.32], ["Airflow", 0.26, 0.32], ["Snowflake", 0.45, 0.32], ["Data Vault · dbt", 0.66, 0.32], ["reports 8:00", 0.91, 0.32], ["Synapse · Fabric", 0.45, 0.8], ["lineage", 0.78, 0.8]], "e": [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 3], [3, 6]], "hl": 4}}, "am": {"ctx": {"en": "HR and Operations data for Southern Europe lived apart, with different contract types by region, at 55 TB a day.", "es": "Los datos de RR. HH. y Operaciones del sur de Europa estaban separados, con tipos de contrato distintos por región, a 55 TB al día.", "fr": "Les données RH et Opérations de l’Europe du Sud étaient séparées, avec des types de contrat différents selon les régions, à 55 To par jour."}, "do": {"en": ["Designed production pipelines that unified and standardised the data, balancing volume against compute cost.", "Built Python micro-ETL services on Lambda and Kafka for JSON/XML streams, scaled with Spark on EKS through Terraform.", "Refactored Redshift models into star schemas and automated workflows with early AWS Bedrock agent prototypes."], "es": ["Diseñé pipelines de producción que unificaron y estandarizaron los datos, equilibrando volumen y coste de cómputo.", "Desarrollé micro-ETL en Python sobre Lambda y Kafka para flujos JSON/XML, escalados con Spark en EKS mediante Terraform.", "Reestructuré los modelos de Redshift en esquemas en estrella y automaticé flujos con los primeros prototipos de agentes de AWS Bedrock."], "fr": ["Conception de pipelines de production qui ont unifié et standardisé les données, en équilibrant volume et coût de calcul.", "Développement de micro-ETL Python sur Lambda et Kafka pour des flux JSON/XML, mis à l’échelle avec Spark sur EKS via Terraform.", "Refonte des modèles Redshift en schémas en étoile et automatisation de flux avec les premiers prototypes d’agents AWS Bedrock."]}, "res": {"en": ["28% lower query latency with star schemas", "55 TB a day in production", "15% efficiency gain from agent automation"], "es": ["28% menos latencia con esquemas en estrella", "55 TB al día en producción", "15% más de eficiencia con agentes"], "fr": ["28 % de latence en moins grâce aux schémas en étoile", "55 To par jour en production", "15 % d’efficacité gagnée grâce aux agents"]}, "stk": "Kafka · Lambda · Spark · EKS · Terraform · Redshift · S3 · AWS Bedrock · Python", "g": {"n": [["Kafka streams", 0.07, 0.25], ["Lambda ETL", 0.28, 0.25], ["Spark · EKS", 0.5, 0.52], ["Redshift ★", 0.71, 0.52], ["HR · Ops", 0.92, 0.52], ["Terraform", 0.28, 0.8], ["Bedrock agents", 0.71, 0.85]], "e": [[0, 1], [1, 2], [5, 2], [2, 3], [3, 4], [3, 6]], "hl": 3}}, "ads": {"ctx": {"en": "Sort centers plan their shifts in advance. Unexpected turnover and absence leave shifts short-staffed, and transport routes between sites had room to improve.", "es": "Los sort centers planifican sus turnos con antelación. La rotación y las ausencias inesperadas dejan turnos sin cubrir, y las rutas de transporte entre centros tenían margen de mejora.", "fr": "Les centres de tri planifient leurs équipes à l’avance. Le turnover et les absences imprévues laissent des équipes incomplètes, et les itinéraires entre sites pouvaient être améliorés."}, "do": {"en": ["Developed predictive risk models for staff turnover and absenteeism with Gradient Boosting and Temporal Convolutional Networks.", "Validated multi-modal model inputs with the data science team.", "Led a geographic triangulation project that optimised transport routes, deployed through CI/CD pipelines with validated cutovers."], "es": ["Desarrollé modelos predictivos de riesgo de rotación y absentismo con Gradient Boosting y Temporal Convolutional Networks.", "Validé las entradas multimodales de los modelos con el equipo de data science.", "Lideré un proyecto de triangulación geográfica que optimizó las rutas de transporte, desplegado con CI/CD y transiciones validadas."], "fr": ["Développement de modèles prédictifs du risque de turnover et d’absentéisme avec Gradient Boosting et Temporal Convolutional Networks.", "Validation des entrées multimodales des modèles avec l’équipe data science.", "Pilotage d’un projet de triangulation géographique qui a optimisé les itinéraires de transport, déployé via CI/CD avec des bascules validées."]}, "res": {"en": ["3.6% better transport routes", "Risk models in production through CI/CD"], "es": ["Rutas de transporte un 3,6% mejores", "Modelos de riesgo en producción con CI/CD"], "fr": ["Itinéraires de transport 3,6 % meilleurs", "Modèles de risque en production via CI/CD"]}, "stk": "Python · Gradient Boosting · TCN · Redshift · S3 · CI/CD", "g": {"n": [["HR · shifts", 0.07, 0.28], ["features", 0.29, 0.28], ["GBM · TCN", 0.51, 0.28], ["risk scores", 0.73, 0.28], ["planning", 0.92, 0.28], ["site geodata", 0.07, 0.8], ["triangulation", 0.4, 0.8], ["routes", 0.73, 0.8]], "e": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 6], [6, 7]], "hl": 3}}},LB={"ctx": {"en": "Context", "es": "Contexto", "fr": "Contexte"}, "do": {"en": "What I did", "es": "Qué hice", "fr": "Ce que j’ai fait"}, "res": {"en": "Results", "es": "Resultados", "fr": "Résultats"}};let lang=document.documentElement.lang||'en',cur=null;
+let W=0,H=0,dpr=1;const N=340,FOC=700;
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
+const B=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.399963;B.push({lat:Math.asin(y)*.92,lon:th,sp:(.0004+Math.random()*.0005)*(Math.random()<.85?1:-1),wf:.00022+Math.random()*.0003,wa:.35+Math.random()*.4,x:(Math.random()-.5)*400,y:(Math.random()-.5)*400,z:(Math.random()-.5)*200,vx:0,vy:0,vz:0,px:null,py:null,ph:Math.random()*6.28,k:Math.random()})}
+let mode='sphere',rot=0,nodes=[],edges=[],asg=[],nodeA=[];
+function layout(pid){const g=WK[pid].g,top=window.innerWidth<=900?34:H*.07,h=window.innerWidth<=900?200:H*.3,l=W*.07,w=W*.86;
+ nodes=g.n.map(n=>({lab:n[0],x:l+n[1]*w-W/2,y:top+n[2]*h-H/2}));edges=g.e;nodeA=nodes.map(()=>0);
+ asg=B.map((b,i)=>{if(i<nodes.length*9){return{t:'n',n:i%nodes.length,r:8+((i/nodes.length)|0)*2.2,a:Math.random()*6.28,s:(.6+Math.random()*.8)*(Math.random()<.5?-1:1)}}
+  const e=edges[i%edges.length];return{t:'e',e,u:Math.random(),v:.0025+Math.random()*.003,o:(Math.random()-.5)*10}})}
+function target(b,i,t){if(mode==='sphere'){const R=Math.min(W,H)*.31*(1+.05*Math.sin(t*.0011));b.lon+=b.sp*9*(1+.75*Math.sin(t*b.wf*1.7+b.ph*1.3));const la=b.lat+b.wa*Math.sin(t*b.wf+b.ph)+.22*Math.sin(t*b.wf*2.6+b.lon*1.5);const ct=Math.cos(.42),st=Math.sin(.42);
+  const x=Math.cos(la)*Math.cos(b.lon),y=Math.sin(la),z=Math.cos(la)*Math.sin(b.lon);const y2=y*ct-z*st,z2=y*st+z*ct;const j=1+.05*Math.sin(t*.0023+b.ph);return[x*R*j,y2*R*j-H*.02,z2*R*j]}
+ const a=asg[i];if(a.t==='n'){a.a+=.02*a.s;const n=nodes[a.n];return[n.x+Math.cos(a.a)*a.r,n.y+Math.sin(a.a)*a.r*.7,Math.sin(a.a)*a.r]}
+ a.u+=a.v;if(a.u>1)a.u-=1;const p=nodes[a.e[0]],q=nodes[a.e[1]],dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1;return[p.x+dx*a.u-dy/L*a.o,p.y+dy*a.u+dx/L*a.o,0]}
+const pal=[[59,130,246],[34,211,238],[224,247,255]];const col=(c,a)=>{c=Math.max(0,Math.min(1,c));const i=c<.5?0:1,f=c<.5?c*2:(c-.5)*2,A=pal[i],Bc=pal[i+1];return`rgba(${A[0]+(Bc[0]-A[0])*f|0},${A[1]+(Bc[1]-A[1])*f|0},${A[2]+(Bc[2]-A[2])*f|0},${a})`};
+function hex(x,y,r){cx.beginPath();for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3;k?cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a)):cx.moveTo(x+r*Math.cos(a),y+r*Math.sin(a))}cx.closePath()}
+let vis=false,last=0;
+function frame(t){if(!vis)return;const dt=Math.min(40,t-(last||t));last=t;rot+=dt*.00025;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ const ox=W/2,oy=H/2;
+ if(mode==='graph'){cx.lineWidth=1;cx.setLineDash([3,5]);cx.strokeStyle='rgba(148,163,184,.22)';for(const e of edges){const p=nodes[e[0]],q=nodes[e[1]];cx.beginPath();cx.moveTo(ox+p.x,oy+p.y);cx.lineTo(ox+q.x,oy+q.y);cx.stroke()}cx.setLineDash([])}
+ const arr=[];for(let i=0;i<N;i++){const b=B[i],T=target(b,i,t);const k=mode==='graph'?.012:.02;b.vx+=(T[0]-b.x)*k;b.vy+=(T[1]-b.y)*k;b.vz+=(T[2]-b.z)*k;b.vx*=.86;b.vy*=.86;b.vz*=.86;
+  const sp=Math.hypot(b.vx,b.vy,b.vz),mx=9;if(sp>mx){b.vx*=mx/sp;b.vy*=mx/sp;b.vz*=mx/sp}b.x+=b.vx;b.y+=b.vy;b.z+=b.vz;
+  const s=FOC/(FOC+b.z),X=ox+b.x*s,Y=oy+b.y*s;arr.push([b.z,b,X,Y,s])}
+ arr.sort((a,c)=>c[0]-a[0]);const R=Math.min(W,H)*.3;
+ for(const [z,b,X,Y,s] of arr){const d=mode==='sphere'?Math.max(0,Math.min(1,.5-z/(2*R))):.5+.5*b.k;const px=b.px??X,py=b.py??Y;let dx=X-px,dy=Y-py;const L=Math.hypot(dx,dy);if(L<.6){dx=Math.cos(b.ph)*.8;dy=Math.sin(b.ph)*.8}
+  cx.strokeStyle=col(d,.4+.6*d);cx.lineWidth=(1.1+1.8*d)*s;cx.beginPath();cx.moveTo(X-dx*3.2,Y-dy*3.2);cx.lineTo(X,Y);cx.stroke();b.px=X;b.py=Y}
+ if(mode==='graph'){cx.textAlign='center';cx.font='10px JetBrains Mono,monospace';nodes.forEach((n,i)=>{nodeA[i]=Math.min(1,nodeA[i]+.02);const a=nodeA[i],hl=i===WK[cur].g.hl;hex(ox+n.x,oy+n.y,13);cx.fillStyle=`rgba(5,8,15,${.75*a})`;cx.fill();cx.strokeStyle=hl?`rgba(52,211,153,${a})`:`rgba(34,211,238,${.8*a})`;cx.lineWidth=1.4;cx.stroke();cx.fillStyle=hl?`rgba(52,211,153,${a})`:`rgba(224,247,255,${.85*a})`;cx.fillText(n.lab,ox+n.x,oy+n.y+28)})}
+ requestAnimationFrame(frame)}
+function render(pid){const w=WK[pid],l=lang,c=I18N[l];const esc=x=>x;
+ D.innerHTML=`<h3>${c['wk_'+pid+'_tit']}</h3><p class="wk-m">${c['wk_'+pid+'_tag']} · ${c['wk_'+pid+'_per']}</p><h4>${LB.ctx[l]}</h4><p>${w.ctx[l]}</p><h4>${LB.do[l]}</h4><ul>${w.do[l].map(x=>`<li>${x}</li>`).join('')}</ul><h4>${LB.res[l]}</h4><ul class="wk-r">${w.res[l].map(x=>`<li>${x}</li>`).join('')}</ul><p class="wk-s">${w.stk}</p>${(()=>{const G=window.GH||{},own=pid==='ed',u=own&&G.on&&G.repos&&G.repos.energy;if(!own)return `<p class="wk-priv">${c.wk_priv}</p>`;return u&&/^https:\/\/github\.com\//.test(u)?`<a class="wk-gh" href="${u}" target="_blank" rel="noopener">${c.wk_code}</a>`:`<span class="wk-gh off" aria-disabled="true">${c.wk_code}<em>${c.gh_soon}</em></span>`})()}`}
+const cards=[...list.querySelectorAll('.wk-c')],mob=()=>window.innerWidth<=900;
+function place(card){if(mob()){if(card)card.after(P);else list.before(P)}else if(P.parentNode!==wrap||P.previousElementSibling!==list){list.after(P)}size()}
+function open(pid){cur=pid;cards.forEach(c=>c.setAttribute('aria-pressed',c.dataset.p===pid));wrap.classList.add('sel');place(cards.find(c=>c.dataset.p===pid));layout(pid);mode='graph';render(pid);P.classList.add('open');X.setAttribute('aria-label',I18N[lang].wk_close);if(mob())setTimeout(()=>P.scrollIntoView({behavior:'smooth',block:'nearest'}),50)}
+function close(){cur=null;mode='sphere';P.classList.remove('open');wrap.classList.remove('sel');cards.forEach(c=>c.setAttribute('aria-pressed','false'));place(null)}
+cards.forEach(c=>c.addEventListener('click',()=>{if(cur===c.dataset.p)return;open(c.dataset.p)}));X.addEventListener('click',close);
+window.wkLang=l=>{lang=I18N[l]?l:'en';if(cur)render(cur)};
+size();place(null);addEventListener('resize',()=>{place(cur?cards.find(c=>c.dataset.p===cur):null);if(cur)layout(cur)});let lh=0;new ResizeObserver(()=>{const h=Math.round(P.getBoundingClientRect().height);if(h!==lh){lh=h;size();if(cur)layout(cur)}}).observe(P);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=0;size();requestAnimationFrame(frame)}vis=v},{threshold:.05}).observe(P);
+if(rm){/* still draws, but slower rotation */}
+})();
+
+(()=>{const list=document.querySelector('.wk-list');if(!list)return;const more=list.querySelector('.wk-more'),lab=more.querySelector('.wk-ml');const cards=()=>[...list.querySelectorAll('.wk-c')];const PER=4;let page=0;
+function show(dir){const cs=cards(),pages=Math.ceil(cs.length/PER);cs.forEach((c,i)=>{const on=Math.floor(i/PER)===page;c.classList.toggle('off',!on);c.classList.remove('in-d','in-u');if(on&&dir){void c.offsetWidth;c.style.setProperty('--j',i%PER);c.classList.add(dir>0?'in-d':'in-u')}});
+ more.hidden=pages<=1;const last=page>=pages-1;more.classList.toggle('up',last&&pages>1);lab.dataset.k=last&&pages>1?'wk_back':'wk_more';const L=document.documentElement.lang||'en';lab.textContent=(I18N[L]||I18N.en)[lab.dataset.k]}
+let mh=0;const lock=()=>{if(window.innerWidth<=900){list.style.minHeight='';return}if(page===0){list.style.minHeight='';mh=list.offsetHeight}list.style.minHeight=mh+'px'};addEventListener('resize',lock);
+more.addEventListener('click',()=>{lock();const pages=Math.ceil(cards().length/PER);const nx=page>=pages-1?0:page+1;const dir=nx>page?1:-1;page=nx;show(dir);const top=list.getBoundingClientRect().top;if(top<0)list.scrollIntoView({behavior:'smooth',block:'start'})});
+show(0);setTimeout(lock,300)})();
+
+(()=>{const f=document.querySelector('.nt-f');if(!f)return;const n=f.querySelector('#nt-n'),m=f.querySelector('#nt-m'),c=f.querySelector('.nt-cnt'),out=f.querySelector('.nt-msg'),btn=f.querySelector('.nt-send');
+const L=()=>I18N[document.documentElement.lang]||I18N.en;
+const upd=()=>{c.textContent=m.value.length+' / 800'};m.addEventListener('input',upd);
+document.querySelectorAll('.nt-chip').forEach(ch=>ch.addEventListener('click',()=>{const t=ch.textContent.trim()+': ';if(!m.value.startsWith(t))m.value=t+m.value.replace(/^[^:]{0,60}:\s/,'');m.focus();m.setSelectionRange(m.value.length,m.value.length);upd()}));
+f.addEventListener('submit',e=>{e.preventDefault();const txt=m.value.trim();if(txt.length<3){out.textContent=L().nt_empty;out.className='nt-msg err';m.focus();return}
+ const who=n.value.trim();const body=txt+(who?'\n\n— '+who:'');const href='mailto:pa.aguilera96@gmail.com?subject='+encodeURIComponent(L().nt_subj+(who?' · '+who:''))+'&body='+encodeURIComponent(body);
+ btn.classList.remove('fly');void btn.offsetWidth;btn.classList.add('fly');out.textContent=L().nt_ok;out.className='nt-msg';setTimeout(()=>{location.href=href},450)});
+const ph=()=>{m.placeholder=L().nt_ph};const o=window.wkLang;window.wkLang=l=>{if(o)o(l);ph()};ph()})();
+
+(()=>{const cv=document.getElementById('eie');if(!cv)return;const cx=cv.getContext('2d'),lab=document.getElementById('eiec');let W=0,H=0,dpr=1;
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
+// phases: raw (15 spread answers), catalog (3 answers), contract (1 answer + refusals at the gate)
+const RAW=[-.92,-.74,-.58,-.44,-.31,-.2,-.12,-.05,0,.07,.15,.27,.41,.6,.85],ERR=new Set([0,1,2,12,13,14]);
+const PH=[{k:'raw',d:6500,t:'raw schema · 3.56 bits · ~15 answers',c:'#fbbf24'},{k:'cat',d:5000,t:'catalog with duplicates · 0.90 bits',c:'#fb923c'},{k:'con',d:6500,t:'governed contract · 0 bits · 1 answer',c:'#34d399'}];
+let ph=0,t0=0,parts=[],dots=[],lastSpawn=0;
+const gx=()=>W*.47,ax=()=>W*.86,qy=()=>H*.56,span=()=>H*.32;
+function pick(){const P=PH[ph].k;if(P==='raw'){const i=Math.floor(Math.random()*RAW.length);return{y:RAW[i],kind:i===8?'gold':ERR.has(i)?'grain':'def'}}
+ if(P==='cat'){const r=Math.random();return r<.8?{y:0,kind:'gold'}:r<.9?{y:-.12,kind:'def'}:{y:.15,kind:'def'}}
+ return Math.random()<.14?{y:0,kind:'ref'}:{y:0,kind:'gold'}}
+function spawn(now){const p=pick();parts.push({t:now,cy:p.y,y:p.y+(Math.random()-.5)*.025,kind:p.kind,o:(Math.random()-.5)*.6,dur:1500+Math.random()*500})}
+const colr=k=>k==='gold'?'52,211,153':k==='grain'?'255,77,109':k==='ref'?'255,77,109':'251,191,36';
+function bez(a,b,c,d,u){const v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d}
+function draw(now){if(!t0)t0=now;let el=now-t0;if(el>PH[ph].d){ph=(ph+1)%PH.length;t0=now;el=0;dots=[];parts=[]}
+ const P=PH[ph];lab.textContent=P.t;lab.style.color=P.c;
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ const qx=W*.1,Q=qy(),A=ax(),G=gx(),S=span();
+ // answer axis
+ cx.strokeStyle='rgba(148,163,184,.35)';cx.lineWidth=1;cx.beginPath();cx.moveTo(A,Q-S-6);cx.lineTo(A,Q+S+6);cx.stroke();
+ cx.strokeStyle='rgba(52,211,153,.7)';cx.beginPath();cx.moveTo(A-8,Q);cx.lineTo(A+8,Q);cx.stroke();
+ cx.font='9px JetBrains Mono,monospace';cx.fillStyle='rgba(52,211,153,.85)';cx.textAlign='left';cx.fillText('gold',A+11,Q+3);
+ cx.fillStyle='rgba(159,179,200,.7)';cx.textAlign='center';cx.fillText('answers',A,Q+S+18);
+ // question node
+ cx.beginPath();for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3;cx[k?'lineTo':'moveTo'](qx+11*Math.cos(a),Q+11*Math.sin(a))}cx.closePath();cx.fillStyle='rgba(5,8,15,.9)';cx.fill();cx.strokeStyle='rgba(34,211,238,.9)';cx.lineWidth=1.4;cx.stroke();
+ cx.fillStyle='#e0f7ff';cx.font='bold 11px JetBrains Mono,monospace';cx.fillText('?',qx,Q+4);cx.font='9px JetBrains Mono,monospace';cx.fillStyle='rgba(159,179,200,.75)';cx.fillText('question',qx,Q+S*.75+16);
+ // contract gate
+ const ga=P.k==='raw'?0:1;if(ga){cx.fillStyle=P.k==='con'?'rgba(34,211,238,.9)':'rgba(59,130,246,.6)';cx.shadowColor='#22d3ee';cx.shadowBlur=P.k==='con'?10:0;cx.fillRect(G-2,Q-S*.75,4,S*1.5);cx.shadowBlur=0;cx.fillStyle='rgba(159,179,200,.75)';cx.fillText(P.k==='con'?'contract':'catalog',G,Q+S*.75+16)}
+ // spawn
+ if(el<P.d-1800&&now-lastSpawn>(P.k==='raw'?70:90)){spawn(now);lastSpawn=now}
+ // particles
+ parts=parts.filter(p=>{const u=Math.min(1,(now-p.t)/p.dur);const ty=Q+p.y*S;
+  let x,y;if(P.k!=='raw'){if(u<.5){const v=u/.5;x=bez(qx,qx+(G-qx)*.4,G-(G-qx)*.3,G,v);y=bez(Q,Q+p.o*S,Q+p.o*S*.5,Q+(p.kind==='ref'?p.o*S*.4:0),v)}
+    else{if(p.kind==='ref'){const k=(u-.5)/.5;x=G-6-k*10;y=Q+p.o*S*.4;cx.fillStyle=`rgba(255,77,109,${1-k})`;cx.font='bold 12px JetBrains Mono,monospace';cx.fillText('⊥',x-6,y+4);if(u>=1)return false;return true}
+     const v=(u-.5)/.5;x=bez(G,G+(A-G)*.4,A-(A-G)*.3,A,v);y=bez(Q,Q,ty,ty,v)}}
+  else{x=bez(qx,qx+(A-qx)*.35,A-(A-qx)*.35,A,u);y=bez(Q,Q+p.o*S*1.4,ty,ty,u)}
+  cx.fillStyle=`rgba(${colr(p.kind)},.95)`;cx.beginPath();cx.arc(x,y,2,0,7);cx.fill();
+  if(u>=1){dots.push({y:ty,cy:p.cy,kind:p.kind,t:now});if(dots.length>140)dots.shift();return false}return true});
+ // landed answers
+ for(const d of dots){const age=Math.min(1,(now-d.t)/400);cx.fillStyle=`rgba(${colr(d.kind)},${.35+.5*age})`;cx.beginPath();cx.arc(A+(d.kind==='gold'?0:0),d.y,3.2,0,7);cx.fill()}
+ // distinct answers count
+ const n=new Set(dots.map(d=>d.cy)).size;cx.textAlign='left';cx.font='10px JetBrains Mono,monospace';cx.fillStyle='rgba(224,247,255,.85)';cx.fillText(n+(n===1?' distinct answer':' distinct answers'),12,H-12);cx.textAlign='center'}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=false;
+function loop(now){if(!vis)return;draw(now);requestAnimationFrame(loop)}
+size();addEventListener('resize',()=>size());
+if(rm){ph=2;draw(performance.now());return}
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;size();requestAnimationFrame(loop)}vis=v},{threshold:.1}).observe(cv)})();
+
+(()=>{const nav=document.querySelector('.top nav'),tg=nav&&nav.querySelector('.nav-tg');if(!tg)return;tg.addEventListener('click',()=>{const o=nav.classList.toggle('open');tg.setAttribute('aria-expanded',o)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');tg.setAttribute('aria-expanded','false')}))})();
+
+/* GitHub: set on:true once the profile is up to date; add a repo URL per project to show its "View code" button */
+const GH={on:false,user:'paguilera-96',repos:{semantic:'',energy:''}};window.GH=GH;
+(()=>{const c=document.getElementById('gh-card');if(GH.on&&c){c.href='https://github.com/'+GH.user;c.target='_blank';c.rel='noopener';c.classList.remove('gh-pending');c.removeAttribute('aria-disabled');const t=c.querySelector('.gh-soon');if(t)t.remove()}
+ document.querySelectorAll('[data-gh]').forEach(b=>{const u=GH.on&&GH.repos[b.dataset.gh];if(u&&/^https:\/\/github\.com\//.test(u)){b.href=u;b.hidden=false}})})();
+</script>
+</body>
+</html>
