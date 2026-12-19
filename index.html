@@ -541,6 +541,8 @@ a.wk-gh:hover{background:rgba(34,211,238,.16);border-color:#22d3ee}
 .vx-seg{flex:1;height:6px;border:0;padding:0;border-radius:3px;background:#1e293b;cursor:pointer;overflow:hidden;position:relative}
 .vx-seg:hover{background:#334155}
 .vx-seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#22d3ee,#818cf8)}
+.vx-snd{width:40px;height:40px;border-radius:50%;border:1px solid #334155;background:transparent;color:#e8eef6;font-size:16px;cursor:pointer;flex:none}
+.vx-snd:hover{border-color:#67e8f9}.vx-snd[hidden]{display:none}
 .vx-tm{font:500 12px "JetBrains Mono",ui-monospace,monospace;color:#94a1b4;min-width:82px;text-align:right}
 .vx-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;background:transparent!important;color:#67e8f9!important;border:1px solid rgba(34,211,238,.55)!important}
 .vx-btn:hover{background:rgba(34,211,238,.1)!important;border-color:#67e8f9!important}
@@ -1363,13 +1365,28 @@ sl:[
    for(let i=0;i<11;i++){const x=490+i*80,on=det[ri].includes(i),b=ph(t,1.5+ri*3+i*.15,2+ri*3+i*.15);dot(c,x,rowY[ri],22,on?(ri?C.cy:C.am):'rgba(30,41,59,.9)',a*(on?b:1),on?14*b:0);if(!on)c.save(),c.strokeStyle=C.dim,c.globalAlpha=a,c.lineWidth=2,c.beginPath(),c.arc(x,rowY[ri],22,0,7),c.stroke(),c.restore()}
    tx(c,(ri?'10':'2')+' / 11',1420,rowY[ri],{c:ri?C.cy2:C.am,sz:30,w:700,a:ph(t,3+ri*3,4+ri*3)})})}]};
 const DUR=13,NS=7,TOT=DUR*NS;
+
+// ---------- narration (browser speech synthesis) ----------
+const SY=window.speechSynthesis,HAS=!!(SY&&window.SpeechSynthesisUtterance);let voiceOn=true,speaking=false,utt=null,vlist=[];
+try{const v=localStorage.getItem('vxVoice');if(v==='0')voiceOn=false}catch(e){}
+function loadV(){if(HAS)vlist=SY.getVoices()||[]}if(HAS){loadV();SY.addEventListener&&SY.addEventListener('voiceschanged',loadV)}
+const LOC={en:'en',es:'es',fr:'fr'},PREF=/(natural|neural|premium|enhanced|google|siri|samantha|daniel|karen|moira|serena|monica|mónica|paulina|jorge|thomas|amelie|amélie|audrey|aurelie|microsoft (aria|jenny|guy|elvira|alvaro|denise|henri))/i;
+function pickV(l){const c=vlist.filter(v=>(v.lang||'').toLowerCase().startsWith(LOC[l]));if(!c.length)return null;
+ const sc=v=>(PREF.test(v.name)?4:0)+(/natural|neural|premium|enhanced/i.test(v.name)?3:0)+(v.localService?0:1)+((l==='en'&&/en-(gb|us)/i.test(v.lang))||(l==='es'&&/es-es/i.test(v.lang))||(l==='fr'&&/fr-fr/i.test(v.lang))?1:0);
+ return c.sort((a,b)=>sc(b)-sc(a))[0]}
+const canVoice=()=>HAS&&(vlist.length===0||!!pickV(lang()));
+function hush(){if(!HAS)return;speaking=false;utt=null;try{SY.cancel()}catch(e){}}
+function say(k){hush();if(!voiceOn||!HAS||!cur)return;const l=lang(),v=pickV(l);if(vlist.length&&!v)return;
+ const txt=T('vx_'+cur.id+'_'+(k+1)+'_h')+'. '+T('vx_'+cur.id+'_'+(k+1)+'_p');const u=new SpeechSynthesisUtterance(txt);u.lang=v?v.lang:({en:'en-GB',es:'es-ES',fr:'fr-FR'})[l];if(v)try{u.voice=v}catch(e){};u.rate=l==='en'?1.02:1.04;u.pitch=1;
+ u.onend=u.onerror=()=>{if(utt===u){speaking=false;utt=null}};utt=u;speaking=true;setTimeout(()=>{if(utt===u)SY.speak(u)},350)}
+function setVoice(on){voiceOn=on;try{localStorage.setItem('vxVoice',on?'1':'0')}catch(e){}const b=ov.querySelector('.vx-snd');b.textContent=on?'🔊':'🔇';b.setAttribute('aria-pressed',on);if(!on)hush();else if(playing)say(Math.min(NS-1,Math.floor(pos/DUR)))}
 // ---------- player ----------
 let ov,cv,cx,cap,hd,bar,tm,pp,cur=null,t0=0,pos=0,playing=false,raf=0,lastFocus=null;
 function build(){ov=document.createElement('div');ov.id='vx';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.hidden=true;
- ov.innerHTML='<div class="vx-box"><div class="vx-top"><span class="vx-title"></span><button class="vx-x" aria-label="Close">✕</button></div><div class="vx-stage"><canvas></canvas><div class="vx-cap"><div class="vx-n"></div><h3 class="vx-h"></h3><p class="vx-p"></p></div><div class="vx-end"><button class="vx-replay"></button><a class="vx-read" target="_blank" rel="noopener"></a></div></div><div class="vx-ctl"><button class="vx-pp"></button><div class="vx-bar"></div><span class="vx-tm"></span></div></div>';
+ ov.innerHTML='<div class="vx-box"><div class="vx-top"><span class="vx-title"></span><button class="vx-x" aria-label="Close">✕</button></div><div class="vx-stage"><canvas></canvas><div class="vx-cap"><div class="vx-n"></div><h3 class="vx-h"></h3><p class="vx-p"></p></div><div class="vx-end"><button class="vx-replay"></button><a class="vx-read" target="_blank" rel="noopener"></a></div></div><div class="vx-ctl"><button class="vx-pp"></button><button class="vx-snd" aria-label="Voice"></button><div class="vx-bar"></div><span class="vx-tm"></span></div></div>';
  document.body.appendChild(ov);cv=ov.querySelector('canvas');cx=cv.getContext('2d');cap=ov.querySelector('.vx-cap');bar=ov.querySelector('.vx-bar');tm=ov.querySelector('.vx-tm');pp=ov.querySelector('.vx-pp');
  for(let i=0;i<NS;i++){const s=document.createElement('button');s.className='vx-seg';s.innerHTML='<i></i>';s.onclick=()=>{seek(i*DUR+.01)};bar.appendChild(s)}
- ov.querySelector('.vx-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});pp.onclick=()=>playing?pause():play();ov.querySelector('.vx-replay').onclick=()=>{seek(0);play()};
+ ov.querySelector('.vx-x').onclick=close;const sb=ov.querySelector('.vx-snd');if(!HAS)sb.hidden=true;sb.onclick=()=>setVoice(!voiceOn);ov.addEventListener('click',e=>{if(e.target===ov)close()});pp.onclick=()=>playing?pause():play();ov.querySelector('.vx-replay').onclick=()=>{seek(0);play()};
  addEventListener('keydown',e=>{if(ov.hidden)return;if(e.key==='Escape')close();else if(e.key===' '){e.preventDefault();playing?pause():play()}else if(e.key==='ArrowRight')seek(Math.min(TOT-.01,(Math.floor(pos/DUR)+1)*DUR+.01));else if(e.key==='ArrowLeft')seek(Math.max(0,(Math.floor(pos/DUR)-(pos%DUR<1.5?1:0))*DUR+.01))});
  addEventListener('resize',()=>{if(!ov.hidden)size()})}
 function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;draw()}
@@ -1381,14 +1398,18 @@ function draw(){if(!cur)return;const k=Math.min(NS-1,Math.floor(pos/DUR)),t=pos-
   ov.querySelector('.vx-replay').textContent='↻ '+T('vx_replay');const rd=ov.querySelector('.vx-read');rd.textContent=T(cur.id==='hmc'?'vx_read_th':'vx_read')+' →';rd.href=cur.href}
  [...bar.children].forEach((s,i)=>s.firstChild.style.width=(cl((pos-i*DUR)/DUR)*100)+'%');const f=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');tm.textContent=f(pos)+' / '+f(TOT);
  ov.classList.toggle('ended',pos>=TOT-.02)}
-function loop(now){raf=0;if(!playing)return;pos=Math.min(TOT,(now-t0)/1000);if(pos>=TOT){pos=TOT;pause()}draw();if(playing)raf=requestAnimationFrame(loop)}
-function play(){if(pos>=TOT-.02)pos=0;playing=true;t0=performance.now()-pos*1000;pp.textContent='❚❚';pp.setAttribute('aria-label',T('vx_pause'));ov.classList.remove('ended');if(!raf)raf=requestAnimationFrame(loop)}
-function pause(){playing=false;pp.textContent='▶';pp.setAttribute('aria-label',T('vx_play'));draw()}
-function seek(p){pos=p;t0=performance.now()-pos*1000;lastScene=-1;draw()}
-function open(id,href,btn){if(!ov)build();cur={id,href};lastFocus=btn;ov.hidden=false;document.documentElement.style.overflow='hidden';lastScene=-1;size();seek(0);play();ov.querySelector('.vx-pp').focus()}
-function close(){pause();ov.hidden=true;document.documentElement.style.overflow='';if(lastFocus)lastFocus.focus()}
+let spoken=-1;
+function loop(now){raf=0;if(!playing)return;let np=Math.min(TOT,(now-t0)/1000);const k=Math.min(NS-1,Math.floor(pos/DUR)),edge=(k+1)*DUR-.45;
+ if(speaking&&voiceOn&&np>edge&&pos<=edge+.001){if(!loop.h)loop.h=now;if(now-loop.h<14000){np=edge;t0=now-np*1000}else{hush()}}else loop.h=0;
+ pos=np;const k2=Math.min(NS-1,Math.floor(pos/DUR));if(k2!==spoken&&pos<TOT){spoken=k2;say(k2)}
+ if(pos>=TOT){pos=TOT;pause()}draw();if(playing)raf=requestAnimationFrame(loop)}
+function play(){if(pos>=TOT-.02)pos=0;playing=true;spoken=-1;t0=performance.now()-pos*1000;pp.textContent='❚❚';pp.setAttribute('aria-label',T('vx_pause'));ov.classList.remove('ended');if(!raf)raf=requestAnimationFrame(loop)}
+function pause(){playing=false;hush();pp.textContent='▶';pp.setAttribute('aria-label',T('vx_play'));draw()}
+function seek(p){pos=p;t0=performance.now()-pos*1000;lastScene=-1;spoken=-1;hush();draw()}
+function open(id,href,btn){if(!ov)build();cur={id,href};loadV();const sb=ov.querySelector('.vx-snd');sb.textContent=voiceOn?'🔊':'🔇';sb.setAttribute('aria-pressed',voiceOn);sb.hidden=!canVoice();lastFocus=btn;ov.hidden=false;document.documentElement.style.overflow='hidden';lastScene=-1;size();seek(0);play();ov.querySelector('.vx-pp').focus()}
+function close(){pause();hush();ov.hidden=true;document.documentElement.style.overflow='';if(lastFocus)lastFocus.focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vx]');if(!b)return;e.preventDefault();const row=b.closest('.edu-act,div');const a=b.parentElement.querySelector('a.edu-btn[href]');open(b.dataset.vx,a?a.href:'#',b)});
-const prev=window.wkLang;window.wkLang=l=>{if(prev)prev(l);if(ov&&!ov.hidden){lastScene=-1;draw()}};
+const prev=window.wkLang;window.wkLang=l=>{if(prev)prev(l);if(ov&&!ov.hidden){lastScene=-1;draw();if(playing){spoken=-1}}};
 })();
 </script>
 </body>
