@@ -1507,5 +1507,24 @@ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;
 <script>(()=>{const k=document.querySelector('.kstrip');if(!k)return;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const run=()=>{k.classList.add('in');if(still)return;k.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now(),d=1100;const f=now=>{const u=Math.min(1,(now-t0)/d),e=1-Math.pow(1-u,3);b.textContent=Math.round(n*e);if(u<1)requestAnimationFrame(f)};b.textContent='0';requestAnimationFrame(f)})};
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){run();o.disconnect()}},{threshold:.4}).observe(k)})();</script>
+<script data-goatcounter="https://paguilera.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  function ev(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+  var R=[['#cv','cv-download'],['.i-in','linkedin'],['.i-mail','email'],['.i-tel','phone'],['#gh-card','github-profile'],
+         ['.gh-code','github-repo'],['#thesis','read-thesis'],['.vx-btn','explainer-video'],['.lf-cta','lets-talk'],
+         ['.wk-c','project'],['[data-l]','language']];
+  document.addEventListener('click',function(e){
+    for(var i=0;i<R.length;i++){var el=e.target.closest(R[i][0]);if(!el)continue;var n=R[i][1];
+      if(n==='github-repo')n+='-'+(el.dataset.gh||'');
+      if(n==='explainer-video')n+='-'+(el.dataset.vx||'');
+      if(n==='project')n+='-'+(el.dataset.p||'');
+      if(n==='language')n+='-'+(el.dataset.l||'');
+      ev(n);return}
+    var a=e.target.closest('a.edu-btn[href$=".pdf"]');if(a)ev('read-'+a.getAttribute('href').split('/').pop().replace('.pdf','').replace('Pablo_Aguilera_',''));
+  },true);
+  document.addEventListener('submit',function(e){if(e.target.closest('.nt-f'))ev('contact-form')},true);
+})();
+</script>
 </body>
 </html>
